@@ -203,7 +203,7 @@ export const PISTACHIO_DISHES = [
   "price": 120.0,
   "image_url": "/images/menu/turkey-and-cheese-960.webp",
   "is_available": true,
-  "is_featured": true,
+  "is_featured": false,
   "is_hidden": false,
   "tags": [
    "popular"
@@ -219,7 +219,7 @@ export const PISTACHIO_DISHES = [
   "price": 100.0,
   "image_url": "/images/menu/pesto-halloumi-960.webp",
   "is_available": true,
-  "is_featured": true,
+  "is_featured": false,
   "is_hidden": false,
   "tags": [
    "popular"
@@ -1995,7 +1995,7 @@ export const PISTACHIO_DISHES = [
   "price": 120.0,
   "image_url": "/images/menu/power-bowl-960.webp",
   "is_available": true,
-  "is_featured": true,
+  "is_featured": false,
   "is_hidden": false,
   "tags": [
    "popular"

@@ -4,7 +4,7 @@ import { createOrder, openPaystack, verifyPayment } from '../services/orders.ind
 import { useCart } from '../context/CartContext';
 import { useSettings } from '../context/SettingsContext';
 import { useToast } from '../../lib/context/ToastContext';
-import { formatMoney } from '../data/products';
+import { formatMoney } from '../../lib/format';
 import { DELIVERY_ZONES, DEFAULT_DELIVERY_ZONE, getDeliveryZone } from '../config';
 
 const PHONE_REGEX = /^(?:\+?233|0)?[1-9][0-9]{7,9}$/;

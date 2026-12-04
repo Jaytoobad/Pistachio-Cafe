@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { useToast } from '../../lib/context/ToastContext';
-import { formatMoney } from '../data/products';
+import { formatMoney } from '../../lib/format';
 import { DELIVERY_ZONES, DEFAULT_DELIVERY_ZONE } from '../config';
 import SafeImg from '../components/SafeImg';
 import PlaceholderImage from '../components/PlaceholderImage';

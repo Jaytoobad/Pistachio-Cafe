@@ -148,15 +148,11 @@ export default function Home() {
 
   const visibleMenus = menus.filter((menu) => menu.is_visible !== false);
 
-  // Up to four featured dishes, never the same dish twice.
-  const featured = [];
-  const seen = new Set();
-  for (const dish of dishes) {
-    if (!dish.is_featured || seen.has(dish.id)) continue;
-    seen.add(dish.id);
-    featured.push(dish);
-    if (featured.length === 4) break;
-  }
+  // Customer favourites: randomly select up to four dishes from the redesigned
+  // menu so the section stays fresh on every visit.
+  const availableDishes = dishes.filter((d) => d.is_available !== false && !d.is_hidden);
+  const shuffled = [...availableDishes].sort(() => 0.5 - Math.random());
+  const featured = shuffled.slice(0, 4);
 
   // Only approved reviews, and only the ones with a quote to read.
   const visibleReviews = reviews.filter((review) => String(review.comment || '').trim());
