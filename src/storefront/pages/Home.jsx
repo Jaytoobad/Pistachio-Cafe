@@ -29,7 +29,8 @@ import { useReviews } from '../hooks/useReviews';
 import { currentStoreStatus } from '../hooks/useStoreStatus';
 import { submitReview } from '../services/reviews';
 import DishCard from '../components/DishCard';
-import SteamVideo from '../components/SteamVideo';
+import Hero from '../components/Hero';
+import Marquee from '../components/Marquee';
 import DishDetailModal from '../components/DishDetailModal';
 import ReviewCard from '../components/ReviewCard';
 import StarRating from '../components/StarRating';
@@ -48,7 +49,6 @@ export default function Home() {
   const { reviews } = useReviews();
 
   const [quickView, setQuickView] = useState(null);
-  const [heroSlide, setHeroSlide] = useState(0);
   const [reviewName, setReviewName] = useState('');
   const [reviewRating, setReviewRating] = useState(0);
   const [reviewText, setReviewText] = useState('');
@@ -60,19 +60,23 @@ export default function Home() {
   const todayIndex = now.getDay();
   const todayHours = hoursForDay(todayIndex);
 
-  // Photos that are really on the site. A missing one falls back to the flat
-  // pistachio tile, and the hero falls back to its green gradient.
-  const heroPhotos = [IMAGES.hero, IMAGES.heroSecond].filter(imageExists);
   const storyPhoto = imageExists(IMAGES.story) ? IMAGES.story : null;
   const menuCarouselRef = useRef(null);
 
+  // Sections fade up as they scroll into view. The hidden state is only applied
+  // once this has run, so content never stays invisible if scripting fails.
   useEffect(() => {
-    if (heroPhotos.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return undefined;
-    const timer = window.setInterval(() => {
-      setHeroSlide((current) => (current + 1) % heroPhotos.length);
-    }, 6500);
-    return () => window.clearInterval(timer);
-  }, [heroPhotos.length]);
+    if (window.matchMedia('(prefers-reduced-motion: reduce)').matches || !('IntersectionObserver' in window)) return undefined;
+    const sections = Array.from(document.querySelectorAll('.home-section'));
+    document.documentElement.classList.add('js-reveal');
+    const io = new window.IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) { entry.target.classList.add('is-in'); io.unobserve(entry.target); }
+      });
+    }, { threshold: 0.08 });
+    sections.forEach((el) => io.observe(el));
+    return () => { io.disconnect(); document.documentElement.classList.remove('js-reveal'); };
+  }, []);
 
   const scrollMenuCategories = (direction) => {
     const carousel = menuCarouselRef.current;
@@ -203,74 +207,8 @@ export default function Home() {
   return (
     <div className="home-page">
       {/* 1. Hero */}
-      <section className="home-hero" aria-labelledby="home-hero-title">
-        <div className="home-hero-media" aria-hidden="true">
-          {heroPhotos.map((photo, index) => (
-            <img
-              key={photo}
-              src={photo}
-              alt=""
-              className={index === heroSlide ? 'is-active' : undefined}
-              fetchPriority={index === 0 ? 'high' : undefined}
-              onError={(event) => { event.currentTarget.style.display = 'none'; }}
-            />
-          ))}
-        </div>
-        <div className="home-hero-overlay" aria-hidden="true" />
-        <div className="container home-hero-inner">
-          <h1 id="home-hero-title" className="home-hero-title">
-            {HOME_HERO.headline}
-          </h1>
-          <p className="home-hero-sub">{HOME_HERO.subline}</p>
-          <div className="home-hero-actions">
-            <Link to="/menu" className="btn-cafe btn-cafe-green">
-              Order now
-            </Link>
-            <Link to="/menu" className="btn-cafe btn-cafe-outline-light">
-              See the menu
-            </Link>
-          </div>
-          <p className="home-hero-status">
-            {status.isOpen ? 'Open now' : 'Closed'} &middot; Today {formatClock(todayHours.open)}&ndash;{formatClock(todayHours.close)}
-          </p>
-        </div>
-        {heroPhotos.length > 1 && (
-          <div className="home-hero-controls" role="group" aria-label={HOME_HERO.slideControlsLabel}>
-            <button
-              type="button"
-              className="home-hero-arrow"
-              aria-label={HOME_HERO.previousImage}
-              onClick={() => setHeroSlide((current) => (current - 1 + heroPhotos.length) % heroPhotos.length)}
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="m15 18-6-6 6-6" />
-              </svg>
-            </button>
-            <div className="home-hero-dots">
-              {heroPhotos.map((photo, index) => (
-                <button
-                  key={photo}
-                  type="button"
-                  className={`home-hero-dot${index === heroSlide ? ' is-active' : ''}`}
-                  aria-label={`${HOME_HERO.showImage} ${index + 1}`}
-                  aria-pressed={index === heroSlide}
-                  onClick={() => setHeroSlide(index)}
-                />
-              ))}
-            </div>
-            <button
-              type="button"
-              className="home-hero-arrow"
-              aria-label={HOME_HERO.nextImage}
-              onClick={() => setHeroSlide((current) => (current + 1) % heroPhotos.length)}
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="m9 18 6-6-6-6" />
-              </svg>
-            </button>
-          </div>
-        )}
-      </section>
+      <Hero status={status} todayHours={todayHours} />
+      <Marquee />
 
       {/* 2. Our menu */}
       <section className="home-section" aria-labelledby="home-menu-title">
@@ -294,7 +232,10 @@ export default function Home() {
             {visibleMenus.map((menu) => {
               const count = dishes.filter((dish) => dish.menu_id === menu.id).length;
               const photoPath = MENU_SECTION_IMAGES[menu.slug] || `/images/menus/${menu.slug}.jpg`;
-              const photo = localImageExists(photoPath) ? photoPath : null;
+              // Prefer a photo made for the category, then the first dish photo in it.
+              const dishPhoto = (dishes.find((dish) => dish.menu_id === menu.id && dish.image_url) || {}).image_url;
+              const smallDishPhoto = dishPhoto ? dishPhoto.replace('-960.webp', '-480.webp') : null;
+              const photo = localImageExists(photoPath) ? photoPath : (smallDishPhoto && localImageExists(smallDishPhoto) ? smallDishPhoto : null);
               return (
                 <Link key={menu.id} to={`/menu?category=${menu.slug}`} className="home-menu-tile">
                   <span className="home-menu-tile-media">
@@ -341,9 +282,6 @@ export default function Home() {
           </div>
         </div>
       </section>
-
-      {/* Steam coffee video band */}
-      <SteamVideo />
 
       {/* 4. Our story */}
       <section className="home-section" aria-labelledby="home-story-title">

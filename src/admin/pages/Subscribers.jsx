@@ -80,7 +80,7 @@ export default function Subscribers() {
       <ConfirmDialog
         open={!!deleteTarget}
         title="Remove subscriber?"
-        message={deleteTarget ? `Remove &ldquo;${deleteTarget.email || 'this subscriber'}&rdquo; from the mailing list?` : 'Remove subscriber?'}
+        message={deleteTarget ? `Remove \u201c${deleteTarget.email || 'this subscriber'}\u201d from the mailing list?` : 'Remove subscriber?'}
         confirmLabel="Remove"
         cancelLabel="Keep"
         onConfirm={doDelete}

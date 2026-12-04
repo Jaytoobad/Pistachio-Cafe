@@ -228,7 +228,7 @@ function resizeImage(dataUrl, maxDim) {
   });
 }
 
-export async function uploadDishImage(file, dishId) {
+export async function uploadDishImage(file, dishId, folder = 'dishes') {
   if (!ALLOWED_TYPES.includes(file.type)) throw new Error('Only JPG, PNG and WEBP images are supported.');
   if (file.size > MAX_BYTES) throw new Error('Image must be smaller than 5 MB.');
 
@@ -237,11 +237,36 @@ export async function uploadDishImage(file, dishId) {
 
   const bucket = supabase.storage.from('dish-images');
   const ext = file.name.split('.').pop().toLowerCase();
-  const path = `dishes/${dishId}/${Date.now()}.${ext}`;
+  const path = `${folder}/${dishId}/${Date.now()}.${ext}`;
   const { error } = await bucket.upload(path, blob, { upsert: false, contentType: file.type });
   if (error) throw error;
   return bucket.getPublicUrl(path).data.publicUrl;
 }
+
+// --- Events ---------------------------------------------------------------
+
+export const EVENT_STATUSES = ['draft', 'published', 'completed', 'cancelled'];
+
+export async function fetchEvents() {
+  const { data, error } = await supabase.from('events').select('*').order('starts_at', { ascending: false });
+  if (error) throw error;
+  return data || [];
+}
+
+export async function saveEvent(payload, id) {
+  const row = { ...payload, updated_at: new Date().toISOString() };
+  const query = id ? supabase.from('events').update(row).eq('id', id) : supabase.from('events').insert(row);
+  const { data, error } = await query.select().single();
+  if (error) throw error;
+  return data;
+}
+
+export async function deleteEvent(id) {
+  const { error } = await supabase.from('events').delete().eq('id', id);
+  if (error) throw error;
+}
+
+export const uploadEventImage = (file, eventId) => uploadDishImage(file, eventId, 'events');
 
 // --- Menu sections alias -----------------------------------------------------
 

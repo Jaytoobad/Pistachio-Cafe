@@ -19,6 +19,7 @@ const AdminDishes = lazy(() => import('./admin/pages/Dishes'));
 const AdminAddOns = lazy(() => import('./admin/pages/AddOns'));
 const AdminRiders = lazy(() => import('./admin/pages/Riders'));
 const AdminZones = lazy(() => import('./admin/pages/Zones'));
+const AdminEvents = lazy(() => import('./admin/pages/Events'));
 const AdminCustomers = lazy(() => import('./admin/pages/Customers'));
 const AdminReviews = lazy(() => import('./admin/pages/Reviews'));
 const AdminSubscribers = lazy(() => import('./admin/pages/Subscribers'));
@@ -78,6 +79,7 @@ export default function App() {
                   <Route path="addons" element={<AdminAddOns />} />
                   <Route path="riders" element={<AdminRiders />} />
                   <Route path="zones" element={<AdminZones />} />
+                  <Route path="events" element={<AdminEvents />} />
                   <Route path="customers" element={<AdminCustomers />} />
                   <Route path="reviews" element={<AdminReviews />} />
                   <Route path="subscribers" element={<AdminSubscribers />} />

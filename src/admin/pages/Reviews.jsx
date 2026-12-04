@@ -97,7 +97,7 @@ export default function Reviews() {
       <ConfirmDialog
         open={!!deleteTarget}
         title="Delete review?"
-        message={deleteTarget ? `Delete the review for &ldquo;${deleteTarget.name || 'an item'}&rdquo;?` : 'Delete review?'}
+        message={deleteTarget ? `Delete the review for \u201c${deleteTarget.name || 'an item'}\u201d?` : 'Delete review?'}
         confirmLabel="Delete"
         cancelLabel="Keep"
         onConfirm={doDelete}

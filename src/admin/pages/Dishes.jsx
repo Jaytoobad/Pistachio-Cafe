@@ -99,7 +99,7 @@ export default function Dishes() {
         <button className="btn btn-primary" onClick={() => setEditing({ ...emptyDish })}><Icon name="plus" size="16" style={{ marginRight: 6 }} /> Add dish</button>
       </div>
 
-      <ConfirmDialog open={!!deleteTarget} title="Delete dish?" message={`Delete "${deleteTarget.name}"? This cannot be undone.`} confirmLabel="Delete" cancelLabel="Keep" onConfirm={doDelete} onCancel={() => setDeleteTarget(null)} />
+      <ConfirmDialog open={!!deleteTarget} title="Delete dish?" message={`Delete "${deleteTarget?.name || "this item"}"? This cannot be undone.`} confirmLabel="Delete" cancelLabel="Keep" onConfirm={doDelete} onCancel={() => setDeleteTarget(null)} />
 
       {editing && (
         <div className="modal-overlay" onClick={() => setEditing(null)}>
@@ -166,7 +166,7 @@ export default function Dishes() {
         </div>
       )}
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(200px, 100%), 1fr))', gap: 12 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(240px, 100%), 1fr))', gap: 12 }}>
         {dishes.map((d) => (
           <div key={d.id} className="card" style={{ display: 'flex', flexDirection: 'column', gap: 8, overflow: 'hidden' }}>
             <div className="dish-media" style={{ position: 'relative', aspectRatio: '4 / 3', overflow: 'hidden', background: 'var(--color-pistachio-tint)' }}>
@@ -187,7 +187,7 @@ export default function Dishes() {
                   <span key={t} style={{ fontSize: '0.7rem', color: 'var(--color-text-muted)', border: '1px solid var(--color-border)', padding: '2px 8px', borderRadius: '100px' }}>{t}</span>
                 ))}
               </div>}
-              <div style={{ display: 'flex', gap: 8, marginTop: 6 }}>
+              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 6 }}>
                 <button className="btn btn-sm btn-outline" onClick={() => setDishAvailable(d.id, !d.is_available)}>{d.is_available ? 'Mark sold out' : 'Mark available'}</button>
                 {d.is_hidden ? <button className="btn btn-sm btn-outline" onClick={() => setDishAvailable(d.id, d.is_available)}>Unhide</button> : <button className="btn btn-sm btn-outline" onClick={() => setDishAvailable(d.id, d.is_available)}>Hide</button>}
                 <button className="btn btn-sm btn-outline" onClick={() => setEditing({ ...d, tags: Array.isArray(d.tags) ? d.tags.join(', ') : (d.tags || '') })}>Edit</button>

@@ -99,7 +99,7 @@ export default function MenuSections() {
         </div>
       )}
 
-      <ConfirmDialog open={!!deleteTarget} title="Delete menu?" message={`Delete "${deleteTarget.name}"? This cannot be undone.`} confirmLabel="Delete" cancelLabel="Keep" onConfirm={doDelete} onCancel={() => setDeleteTarget(null)} />
+      <ConfirmDialog open={!!deleteTarget} title="Delete menu?" message={`Delete "${deleteTarget?.name || "this item"}"? This cannot be undone.`} confirmLabel="Delete" cancelLabel="Keep" onConfirm={doDelete} onCancel={() => setDeleteTarget(null)} />
 
       <div className="data-table-wrap">
         <table className="data-table">

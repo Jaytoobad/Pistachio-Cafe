@@ -2,7 +2,7 @@ import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { useNavigate, useParams } from 'react-router-dom';
 import useDocumentTitle from '../../lib/hooks/useDocumentTitle';
 import { trackOrder } from '../services/tracking.index';
-import Stepper from '../components/Stepper';
+import OrderTimeline from '../components/OrderTimeline';
 import StatusPill from '../../lib/components/StatusPill';
 import { formatMoney, formatAccra } from '../../lib/format';
 import { TRACK_ORDER_PAGE } from '../data/content';
@@ -155,7 +155,7 @@ export default function Track() {
           </div>
         </div>
 
-        <Stepper currentStatus={order.status} />
+        <OrderTimeline status={order.status} fulfilment={order.fulfilment} history={order.history || []} />
 
         <div className="track-update-panel" aria-live="polite" aria-atomic="true">
           <div className="track-update-copy">

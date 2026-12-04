@@ -6,7 +6,6 @@ import { useSettings } from '../context/SettingsContext';
 import { useToast } from '../../lib/context/ToastContext';
 import { formatMoney } from '../data/products';
 import { DELIVERY_ZONES, DEFAULT_DELIVERY_ZONE, getDeliveryZone } from '../config';
-import SplitView from '../components/SplitView';
 
 const PHONE_REGEX = /^(?:\+?233|0)?[1-9][0-9]{7,9}$/;
 const EMAIL_REGEX = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -191,20 +190,13 @@ export default function Checkout() {
           Online orders are currently {acceptingOrders ? 'closed' : 'paused'}. Please try again later.
         </div>
       )}
-      <div>
+      <div className={items.length > 0 ? 'checkout-body has-sticky-bar' : 'checkout-body'}>
         <section className="page-hero">
-          <SplitView
-            imageSrc="/images/poster-three-cups-wide.jpg"
-            imageAlt="Three cups of coffee on a table"
-            imageCaption="Pay securely, track your order"
-            reverse={true}
-          >
-            <div className="container">
-              <p className="page-hero-eyebrow text-muted">Last step</p>
-              <h1 className="page-hero-title text-charcoal font-serif">Checkout &amp; order tracking</h1>
-              <p className="page-hero-desc text-muted">Pay securely with Paystack, then watch your order move from kitchen to counter in real time.</p>
-            </div>
-          </SplitView>
+          <div className="container">
+            <p className="page-hero-eyebrow">Last step</p>
+            <h1 className="page-hero-title">Checkout &amp; order tracking</h1>
+            <p className="page-hero-desc">Pay securely with Paystack, then watch your order move from kitchen to counter in real time.</p>
+          </div>
         </section>
 
         <section className="section">
@@ -370,6 +362,7 @@ export default function Checkout() {
         </section>
       </div>
 
+      {items.length > 0 && (
       <div className="checkout-sticky-bar">
         <div className="sticky-total">Total due: {formatMoney(total)}</div>
         <button
@@ -381,6 +374,7 @@ export default function Checkout() {
           {processing ? 'Processing\u2026' : 'Pay now'}
         </button>
       </div>
+      )}
     </div>
   );
 }

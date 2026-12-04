@@ -19,6 +19,12 @@ export function AuthProvider({ children }) {
   }
 
   useEffect(() => {
+    // Demo mode (no Supabase keys): there is no client, so nobody can sign in.
+    if (!supabase) {
+      setLoading(false);
+      return undefined;
+    }
+
     supabase.auth.getSession().then(({ data: { session } }) => {
       setUser(session?.user ?? null);
       loadMembership(session?.user ?? null).finally(() => setLoading(false));

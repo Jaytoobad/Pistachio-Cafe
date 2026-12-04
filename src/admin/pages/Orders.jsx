@@ -150,7 +150,7 @@ export default function Orders() {
       </div>
 
       <ConfirmDialog
-        open={!!confirm} title="Cancel order?" message={`Cancel ${confirm.order_code}? This cannot be undone.`}
+        open={!!confirm} title="Cancel order?" message={`Cancel ${confirm?.order_code || "this order"}? This cannot be undone.`}
         confirmLabel="Cancel order" cancelLabel="Keep" onConfirm={handleCancel} onCancel={() => setConfirm(null)} />
       <OrderDrawer open={drawer.open} onClose={() => setDrawer({ open: false, id: null })} orderId={drawer.id} />
 
@@ -193,7 +193,7 @@ export default function Orders() {
                     </div>
                     <div className="order-card-customer">{order.customer_name}</div>
                     <div className="order-card-items">
-                      {(order.order_items || []).map((it) => `${it.qty != null ? it.qty : it.quantity} &times; ${it.name || it.dish_name}`).join(', ') || '\u2014'}
+                      {(order.order_items || []).map((it) => `${it.qty != null ? it.qty : it.quantity} \u00d7 ${it.name || it.dish_name}`).join(', ') || '\u2014'}
                     </div>
                     <div className="order-card-meta">
                       <span className="order-card-total">{formatMoney(order.total)}</span>
@@ -202,7 +202,7 @@ export default function Orders() {
                     </div>
                     <div className="order-card-actions">
                       {order.status !== 'completed' && order.status !== 'cancelled' && (
-                        <button className="btn btn-primary btn-sm" onClick={(e) => { e.stopPropagation(); advance(order); }} disabled={order.status === 'cancelled'}>Advance to {NEXT_STATUS[order.status]}</button>
+                        <button className="btn btn-primary btn-sm" onClick={(e) => { e.stopPropagation(); advance(order); }} disabled={order.status === 'cancelled'}>Advance to {(STATUS_LABELS[NEXT_STATUS[order.status]] || '').toLowerCase()}</button>
                       )}
                       {order.status !== 'completed' && order.status !== 'cancelled' && (
                         <button className="btn btn-outline btn-sm" onClick={(e) => { e.stopPropagation(); setConfirm(order); }}>Cancel</button>
@@ -237,7 +237,7 @@ export default function Orders() {
                   <td className="cell-primary">{o.order_code}</td>
                   <td>{o.customer_name}</td>
                   <td>{o.phone}</td>
-                  <td className="cell-muted" style={{ fontSize: 0.85 }}>{(o.order_items || []).map((i) => `${i.qty != null ? i.qty : i.quantity}&times;`).join(' ')}</td>
+                  <td className="cell-muted" style={{ fontSize: 0.85 }}>{(o.order_items || []).map((i) => `${i.qty != null ? i.qty : i.quantity}\u00d7`).join(' ')}</td>
                   <td>{formatMoney(o.total)}</td>
                   <td><span className={`pill ${o.status}`}>{STATUS_LABELS[o.status] || o.status}</span></td>
                   <td className="cell-muted">{new Date(o.created_at).toLocaleString()}</td>
