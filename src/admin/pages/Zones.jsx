@@ -81,7 +81,7 @@ export default function Zones() {
         <button className="btn btn-primary" onClick={() => setEditing({ ...emptyZone })}><Icon name="plus" size="16" style={{ marginRight: 6 }} /> Add zone</button>
       </div>
 
-      <ConfirmDialog open={!!deleteTarget} title="Delete zone?" message={`Delete "${deleteTarget.name}"? This cannot be undone.`} confirmLabel="Delete" cancelLabel="Keep" onConfirm={doDelete} onCancel={() => setDeleteTarget(null)} />
+      <ConfirmDialog open={!!deleteTarget} title="Delete zone?" message={`Delete "${deleteTarget?.name || "this item"}"? This cannot be undone.`} confirmLabel="Delete" cancelLabel="Keep" onConfirm={doDelete} onCancel={() => setDeleteTarget(null)} />
 
       {editing && (
         <div className="modal-overlay" onClick={() => setEditing(null)}>

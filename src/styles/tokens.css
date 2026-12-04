@@ -4,10 +4,7 @@
    hard-code a brand colour: if a new colour is needed, add a token first.
    ========================================================================== */
 
-@import '@fontsource/cormorant-garamond/latin-400.css';
-@import '@fontsource/cormorant-garamond/latin-500.css';
-@import '@fontsource/cormorant-garamond/latin-600.css';
-@import '@fontsource/cormorant-garamond/latin-700.css';
+@import '@fontsource-variable/fraunces/wght.css';
 @import '@fontsource/work-sans/latin-400.css';
 @import '@fontsource/work-sans/latin-500.css';
 @import '@fontsource/work-sans/latin-600.css';
@@ -34,8 +31,8 @@
   --space-24: 96px;
 
   /* --- Type scale --- */
-  --text-xs: clamp(0.75rem, 0.7rem + 0.25vw, 0.8125rem);
-  --text-sm: clamp(0.875rem, 0.825rem + 0.25vw, 0.9375rem);
+  --text-xs: clamp(0.8125rem, 0.78rem + 0.2vw, 0.875rem);
+  --text-sm: clamp(0.9375rem, 0.9rem + 0.2vw, 1rem);
   --text-base: clamp(1rem, 0.95rem + 0.25vw, 1.0625rem);
   --text-lg: clamp(1.125rem, 1.05rem + 0.375vw, 1.25rem);
   --text-xl: clamp(1.25rem, 1.15rem + 0.5vw, 1.5rem);
@@ -86,7 +83,7 @@
   --color-cream-dim: #EFE8D6;
 
   /* --- Typography --- */
-  --font-display: 'Cormorant Garamond', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
+  --font-display: 'Fraunces Variable', 'Iowan Old Style', 'Palatino Linotype', Georgia, serif;
   --font-body: 'Work Sans', 'Segoe UI', sans-serif;
 
   /* --- Radii --- */

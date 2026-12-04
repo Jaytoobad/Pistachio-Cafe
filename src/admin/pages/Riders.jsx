@@ -66,7 +66,7 @@ export default function Riders() {
         <button className="btn btn-primary" onClick={() => setEditing({ ...emptyRider })}><Icon name="plus" size="16" style={{ marginRight: 6 }} /> Add rider</button>
       </div>
 
-      <ConfirmDialog open={!!deleteTarget} title="Delete rider?" message={`Delete "${deleteTarget.name}"? This cannot be undone.`} confirmLabel="Delete" cancelLabel="Keep" onConfirm={doDelete} onCancel={() => setDeleteTarget(null)} />
+      <ConfirmDialog open={!!deleteTarget} title="Delete rider?" message={`Delete "${deleteTarget?.name || "this item"}"? This cannot be undone.`} confirmLabel="Delete" cancelLabel="Keep" onConfirm={doDelete} onCancel={() => setDeleteTarget(null)} />
 
       {editing && (
         <div className="modal-overlay" onClick={() => setEditing(null)}>

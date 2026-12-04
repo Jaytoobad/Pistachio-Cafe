@@ -3,9 +3,7 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { signIn } from '../../lib/services/auth';
 import PasswordInput from '../../lib/components/PasswordInput';
 import { useToast } from '../../lib/context/ToastContext';
-import Icon from '../components/Icon';
-
-const LOGO_SVG = '<path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/>';
+import SeedIcon from '../../storefront/components/SeedIcon';
 
 export default function Login() {
   const [email, setEmail] = useState('');
@@ -38,12 +36,21 @@ export default function Login() {
   return (
     <div className="auth-page">
       <meta name="robots" content="noindex" />
-      <form className="auth-form" onSubmit={handleSubmit} noValidate>
-        <div className="auth-brand">
-          <svg className="auth-logo" viewBox="0 0 24 24" width="36" height="36" fill="none" stroke="var(--color-pistachio)" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" dangerouslySetInnerHTML={{ __html: LOGO_SVG }} />
-          <span className="auth-wordmark">Pistachio Caf\u00e9</span>
+      <aside className="auth-art" aria-hidden="true">
+        <div className="auth-arch">
+          <img src="/images/hero/hero-pistachio-cup.jpg" alt="" width="768" height="768" />
         </div>
-        <h1>Staff sign in</h1>
+        <SeedIcon className="auth-seed s1" size={34} />
+        <SeedIcon className="auth-seed s2" size={22} />
+        <SeedIcon className="auth-seed s3" size={44} />
+        <SeedIcon className="auth-seed s4" size={26} />
+        <p className="auth-art-line">Elegance you can taste</p>
+      </aside>
+
+      <form className="auth-form" onSubmit={handleSubmit} noValidate>
+        <img className="auth-logo-img" src="/images/brand/logo.svg" alt="Pistachio Caf&eacute;" />
+        <h1>Welcome back</h1>
+        <p className="auth-lead">Sign in to see today&rsquo;s orders and keep the menu fresh.</p>
         <div className="form-group">
           <label htmlFor="admin-email">Email address</label>
           <input id="admin-email" name="email" type="email" autoComplete="username" required value={email} onChange={(e) => setEmail(e.target.value)} className="field-input" />

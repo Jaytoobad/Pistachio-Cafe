@@ -1,0 +1,3138 @@
+{
+ "source": "Pistachio_Ghana.pdf (print of the Pistachio Ghana menu site, 16 pages)",
+ "currency_note": "Prices are printed as GHS in the source and shown as GH₵ on the site.",
+ "categories": [
+  {
+   "slug": "starters",
+   "name": "Starters",
+   "sort_order": 0
+  },
+  {
+   "slug": "sandwiches",
+   "name": "Sandwiches",
+   "sort_order": 1
+  },
+  {
+   "slug": "manakeesh",
+   "name": "Manakeesh",
+   "sort_order": 2
+  },
+  {
+   "slug": "wraps",
+   "name": "Wraps",
+   "sort_order": 3
+  },
+  {
+   "slug": "bakery-and-pastries",
+   "name": "Bakery & Pastries",
+   "sort_order": 4
+  },
+  {
+   "slug": "kids-meal",
+   "name": "Kids Meal",
+   "sort_order": 5
+  },
+  {
+   "slug": "kernels",
+   "name": "Kernels",
+   "sort_order": 6
+  },
+  {
+   "slug": "assorted-chocolates",
+   "name": "Assorted Chocolates",
+   "sort_order": 7
+  },
+  {
+   "slug": "pizzas",
+   "name": "Pizzas",
+   "sort_order": 8
+  },
+  {
+   "slug": "salads",
+   "name": "Salads",
+   "sort_order": 9
+  },
+  {
+   "slug": "espresso-coffee-and-more",
+   "name": "Espresso Coffee And More",
+   "sort_order": 10
+  },
+  {
+   "slug": "ice-drinks",
+   "name": "Ice Drinks",
+   "sort_order": 11
+  },
+  {
+   "slug": "frappe",
+   "name": "Frappe",
+   "sort_order": 12
+  },
+  {
+   "slug": "smoothies",
+   "name": "Smoothies",
+   "sort_order": 13
+  },
+  {
+   "slug": "fresh-juices",
+   "name": "Fresh Juices",
+   "sort_order": 14
+  },
+  {
+   "slug": "milkshakes",
+   "name": "Milkshakes",
+   "sort_order": 15
+  },
+  {
+   "slug": "beverages",
+   "name": "Beverages",
+   "sort_order": 16
+  },
+  {
+   "slug": "hookah",
+   "name": "Hookah",
+   "sort_order": 17
+  },
+  {
+   "slug": "crepes-pancakes-and-icecream",
+   "name": "Crepes, Pancakes And Icecream",
+   "sort_order": 18
+  },
+  {
+   "slug": "mojito",
+   "name": "Mojito",
+   "sort_order": 19
+  },
+  {
+   "slug": "healthy-picks",
+   "name": "Healthy Picks",
+   "sort_order": 20
+  }
+ ],
+ "items": [
+  {
+   "category": "Sandwiches",
+   "name": "Hotdog Sandwich",
+   "description": "Classic hotdog sandwich, cheddar cheese, Jalapeños, natchos, bbq sauce and special homemade sauce",
+   "prices": [
+    {
+     "label": null,
+     "amount": 125.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 1,
+   "image_xref": 50,
+   "image_size": [
+    1024,
+    1536
+   ],
+   "price_note": null,
+   "source_name": "Hotdog Sandwich",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Sandwiches",
+   "name": "Hotdog Combo",
+   "description": "classic hotdog sandwich, half portion fries and side dip",
+   "prices": [
+    {
+     "label": null,
+     "amount": 150.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 1,
+   "image_xref": 52,
+   "image_size": [
+    1024,
+    1536
+   ],
+   "price_note": null,
+   "source_name": "Hotdog Combo",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Sandwiches",
+   "name": "Tuna",
+   "description": "Classic tuna mix with mayo, served with fresh lettuce and pickles",
+   "prices": [
+    {
+     "label": null,
+     "amount": 120.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 1,
+   "image_xref": 53,
+   "image_size": [
+    367,
+    346
+   ],
+   "price_note": null,
+   "source_name": "Tuna",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Sandwiches",
+   "name": "Turkey & Cheese",
+   "description": "Sliced Smoked turkey with cheese, mayo, corn, iceberg lettuce, and pickles",
+   "prices": [
+    {
+     "label": null,
+     "amount": 120.0,
+     "note": null
+    }
+   ],
+   "popular": true,
+   "page": 1,
+   "image_xref": 54,
+   "image_size": [
+    360,
+    371
+   ],
+   "price_note": null,
+   "source_name": "Turkey & Cheese",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Sandwiches",
+   "name": "Pesto Halloumi",
+   "description": "Grilled Halloumi with pesto sauce, tomatoes, and cucumber",
+   "prices": [
+    {
+     "label": null,
+     "amount": 100.0,
+     "note": null
+    }
+   ],
+   "popular": true,
+   "page": 1,
+   "image_xref": 55,
+   "image_size": [
+    217,
+    224
+   ],
+   "price_note": null,
+   "source_name": "Pesto Halloumi",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Sandwiches",
+   "name": "Feta Cheese",
+   "description": "Feta cheese mix with zaatar and basil, served with fresh mint, cucumber, tomatoes, and olives",
+   "prices": [
+    {
+     "label": null,
+     "amount": 100.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 1,
+   "image_xref": 56,
+   "image_size": [
+    169,
+    196
+   ],
+   "price_note": null,
+   "source_name": "Feta Cheese",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Manakeesh",
+   "name": "Zaatar",
+   "description": "Zaatar mixed with sesame, sumac, and oil",
+   "prices": [
+    {
+     "label": "L",
+     "amount": 50.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 2,
+   "image_xref": 182,
+   "image_size": [
+    550,
+    380
+   ],
+   "price_note": null,
+   "source_name": "Zaatar",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Manakeesh",
+   "name": "Cheese",
+   "description": "Akkawi cheese spread on dough & baked to perfection",
+   "prices": [
+    {
+     "label": "L",
+     "amount": 80.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 2,
+   "image_xref": 183,
+   "image_size": [
+    330,
+    287
+   ],
+   "price_note": null,
+   "source_name": "Cheese",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Manakeesh",
+   "name": "Turkey + Cheese",
+   "description": "Turkey and cheese mix",
+   "prices": [
+    {
+     "label": "L",
+     "amount": 100.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 2,
+   "image_xref": 184,
+   "image_size": [
+    342,
+    337
+   ],
+   "price_note": null,
+   "source_name": "Turkey + Cheese",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Manakeesh",
+   "name": "Zaatar + Cheese",
+   "description": "Zaatar and akkawi cheese mix, Lebanese traditional cocktail",
+   "prices": [
+    {
+     "label": "L",
+     "amount": 80.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 2,
+   "image_xref": 185,
+   "image_size": [
+    385,
+    346
+   ],
+   "price_note": null,
+   "source_name": "Zaatar + Cheese",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Manakeesh",
+   "name": "Tomato + Onion",
+   "description": "Tomato and onion mix",
+   "prices": [
+    {
+     "label": "L",
+     "amount": 90.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 2,
+   "image_xref": 186,
+   "image_size": [
+    338,
+    272
+   ],
+   "price_note": null,
+   "source_name": "Tomato + Onion",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Manakeesh",
+   "name": "Tomato + Onion + Cheese",
+   "description": "Tomato, onion and cheese mix",
+   "prices": [
+    {
+     "label": "L",
+     "amount": 120.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 2,
+   "image_xref": 186,
+   "image_size": [
+    338,
+    272
+   ],
+   "price_note": null,
+   "source_name": "Tomato + Onion + Cheese",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Manakeesh",
+   "name": "Sambousek Meat",
+   "description": "Meat-filled pastry",
+   "prices": [
+    {
+     "label": null,
+     "amount": 12.0,
+     "note": "(mini (per pc))"
+    }
+   ],
+   "popular": false,
+   "page": 2,
+   "image_xref": 188,
+   "image_size": [
+    227,
+    267
+   ],
+   "price_note": null,
+   "source_name": "Sambousek Meat",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Manakeesh",
+   "name": "Sambousek Cheese",
+   "description": "Cheese-filled pastry",
+   "prices": [
+    {
+     "label": null,
+     "amount": 12.0,
+     "note": "(mini (per pc))"
+    }
+   ],
+   "popular": false,
+   "page": 2,
+   "image_xref": 188,
+   "image_size": [
+    227,
+    267
+   ],
+   "price_note": null,
+   "source_name": "Sambousek Cheese",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Manakeesh",
+   "name": "Cheese Roll",
+   "description": "Rolled cheese pastry",
+   "prices": [
+    {
+     "label": null,
+     "amount": 12.0,
+     "note": "(mini (per pc))"
+    }
+   ],
+   "popular": false,
+   "page": 2,
+   "image_xref": 189,
+   "image_size": [
+    282,
+    272
+   ],
+   "price_note": null,
+   "source_name": "Cheese Roll",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Manakeesh",
+   "name": "Kibbe",
+   "description": "Traditional Lebanese kibbe",
+   "prices": [
+    {
+     "label": null,
+     "amount": 18.0,
+     "note": "(mini (per pc))"
+    }
+   ],
+   "popular": false,
+   "page": 3,
+   "image_xref": 246,
+   "image_size": [
+    351,
+    328
+   ],
+   "price_note": null,
+   "source_name": "Kibbe",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Bakery & Pastries",
+   "name": "Plain Croissant",
+   "description": "Classic buttery French croissant",
+   "prices": [
+    {
+     "label": null,
+     "amount": 45.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 3,
+   "image_xref": 247,
+   "image_size": [
+    1287,
+    1029
+   ],
+   "price_note": null,
+   "source_name": "Plain Croissant",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Bakery & Pastries",
+   "name": "Chocolate Muffin",
+   "description": "Rich chocolate muffin",
+   "prices": [
+    {
+     "label": null,
+     "amount": 50.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 3,
+   "image_xref": 248,
+   "image_size": [
+    261,
+    263
+   ],
+   "price_note": null,
+   "source_name": "Chocolate Muffin",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Bakery & Pastries",
+   "name": "Cheese Croissant",
+   "description": "Buttery croissant filled with cheese",
+   "prices": [
+    {
+     "label": null,
+     "amount": 50.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 3,
+   "image_xref": 249,
+   "image_size": [
+    1287,
+    1716
+   ],
+   "price_note": null,
+   "source_name": "Cheese Croissant",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Bakery & Pastries",
+   "name": "Chocolate Croissant",
+   "description": "Classic chocolate-filled croissant",
+   "prices": [
+    {
+     "label": null,
+     "amount": 50.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 3,
+   "image_xref": 250,
+   "image_size": [
+    268,
+    260
+   ],
+   "price_note": null,
+   "source_name": "Chocolate Croissant",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Bakery & Pastries",
+   "name": "Pistachio Croissant",
+   "description": "Premium croissant with pistachio cream",
+   "prices": [
+    {
+     "label": null,
+     "amount": 55.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 3,
+   "image_xref": 251,
+   "image_size": [
+    453,
+    409
+   ],
+   "price_note": null,
+   "source_name": "Pistachio Croissant",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Bakery & Pastries",
+   "name": "Red Velvet Cake",
+   "description": "Classic red velvet with cream cheese frosting",
+   "prices": [
+    {
+     "label": null,
+     "amount": 65.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 3,
+   "image_xref": 252,
+   "image_size": [
+    399,
+    274
+   ],
+   "price_note": null,
+   "source_name": "Red Velvet Cake",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Bakery & Pastries",
+   "name": "Carrot Cake",
+   "description": "Moist carrot cake with cream cheese frosting",
+   "prices": [
+    {
+     "label": null,
+     "amount": 65.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 3,
+   "image_xref": 253,
+   "image_size": [
+    469,
+    416
+   ],
+   "price_note": null,
+   "source_name": "Carrot Cake",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Bakery & Pastries",
+   "name": "Brownies",
+   "description": "Fudgy chocolate brownies",
+   "prices": [
+    {
+     "label": null,
+     "amount": 60.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 3,
+   "image_xref": 254,
+   "image_size": [
+    1287,
+    1930
+   ],
+   "price_note": null,
+   "source_name": "Brownies",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Bakery & Pastries",
+   "name": "Cheese Cake",
+   "description": "Creamy cheesecake",
+   "prices": [
+    {
+     "label": null,
+     "amount": 50.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 4,
+   "image_xref": 320,
+   "image_size": [
+    252,
+    234
+   ],
+   "price_note": null,
+   "source_name": "Cheese Cake",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Bakery & Pastries",
+   "name": "Custard",
+   "description": "Creamy custard dessert",
+   "prices": [
+    {
+     "label": null,
+     "amount": 50.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 4,
+   "image_xref": 307,
+   "image_size": [
+    216,
+    197
+   ],
+   "price_note": null,
+   "source_name": "Custard (When Available)",
+   "when_available": true,
+   "spicy": false
+  },
+  {
+   "category": "Bakery & Pastries",
+   "name": "English Cake",
+   "description": "Traditional English fruit cake",
+   "prices": [
+    {
+     "label": null,
+     "amount": 50.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 4,
+   "image_xref": 308,
+   "image_size": [
+    192,
+    164
+   ],
+   "price_note": null,
+   "source_name": "English Cake (When Available)",
+   "when_available": true,
+   "spicy": false
+  },
+  {
+   "category": "Bakery & Pastries",
+   "name": "Cinnamon Cake",
+   "description": "Spiced cinnamon cake",
+   "prices": [
+    {
+     "label": null,
+     "amount": 50.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 4,
+   "image_xref": null,
+   "image_size": null,
+   "price_note": null,
+   "source_name": "Cinnamon Cake (When Available)",
+   "when_available": true,
+   "spicy": false
+  },
+  {
+   "category": "Bakery & Pastries",
+   "name": "Cake Delights (per piece)",
+   "description": "Assorted miniature cake selections",
+   "prices": [
+    {
+     "label": null,
+     "amount": 85.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 4,
+   "image_xref": 310,
+   "image_size": [
+    357,
+    327
+   ],
+   "price_note": null,
+   "source_name": "Cake Delights (per piece)",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Kids Meal",
+   "name": "Chicken Nuggets Kids Meal",
+   "description": "5 pcs nuggets, fries, dolait yogurt, ketchup dip and a little surprise",
+   "prices": [
+    {
+     "label": null,
+     "amount": 100.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 4,
+   "image_xref": 311,
+   "image_size": [
+    1254,
+    1254
+   ],
+   "price_note": null,
+   "source_name": "Chicken Nuggets Kids Meal",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Kernels",
+   "name": "Freshly Roasted Kernels",
+   "description": "",
+   "prices": [],
+   "popular": false,
+   "page": 4,
+   "image_xref": 312,
+   "image_size": [
+    260,
+    242
+   ],
+   "price_note": "Visit our store to customize your own order",
+   "source_name": "Freshly Roasted Kernels",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Assorted Chocolates",
+   "name": "Assorted Chocolate Delights",
+   "description": "",
+   "prices": [],
+   "popular": false,
+   "page": 4,
+   "image_xref": 313,
+   "image_size": [
+    454,
+    428
+   ],
+   "price_note": "Visit our store to customize your own order",
+   "source_name": "Assorted Chocolate Delights",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Pizzas",
+   "name": "Margarita Pizza",
+   "description": "Tomato sauce, mozzarella cheese, fresh basil",
+   "prices": [
+    {
+     "label": "M",
+     "amount": 120.0,
+     "note": null
+    },
+    {
+     "label": "L",
+     "amount": 140.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 5,
+   "image_xref": 378,
+   "image_size": [
+    400,
+    267
+   ],
+   "price_note": null,
+   "source_name": "Margarita Pizza",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Pizzas",
+   "name": "Veggie Pizza",
+   "description": "Green pepper, cheese, mushroom, olives, onion, corn, tomato sauce",
+   "prices": [
+    {
+     "label": "M",
+     "amount": 130.0,
+     "note": null
+    },
+    {
+     "label": "L",
+     "amount": 160.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 5,
+   "image_xref": 380,
+   "image_size": [
+    366,
+    332
+   ],
+   "price_note": null,
+   "source_name": "Veggie Pizza",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Pizzas",
+   "name": "Pepperoni Pizza",
+   "description": "Pepperoni slices, tomato sauce, cheese",
+   "prices": [
+    {
+     "label": "M",
+     "amount": 150.0,
+     "note": null
+    },
+    {
+     "label": "L",
+     "amount": 180.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 5,
+   "image_xref": 381,
+   "image_size": [
+    459,
+    427
+   ],
+   "price_note": null,
+   "source_name": "Pepperoni Pizza",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Pizzas",
+   "name": "Lebanese Pizza",
+   "description": "Smoked turkey, cheese, olives, green pepper, corn, tomato sauce",
+   "prices": [
+    {
+     "label": "M",
+     "amount": 150.0,
+     "note": null
+    },
+    {
+     "label": "L",
+     "amount": 180.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 5,
+   "image_xref": 382,
+   "image_size": [
+    417,
+    464
+   ],
+   "price_note": null,
+   "source_name": "Lebanese Pizza",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Pizzas",
+   "name": "Tuna Pizza",
+   "description": "Tomato sauce, corn, green pepper, onion, cheese, olives, tuna",
+   "prices": [
+    {
+     "label": "M",
+     "amount": 150.0,
+     "note": null
+    },
+    {
+     "label": "L",
+     "amount": 180.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 5,
+   "image_xref": 383,
+   "image_size": [
+    467,
+    516
+   ],
+   "price_note": null,
+   "source_name": "Tuna Pizza",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Salads",
+   "name": "Ghanian Salad",
+   "description": "Lettuce, cucumber, tomatoes, shredded carrots, corn, beans, and 2 boiled eggs served with a special sauce",
+   "prices": [
+    {
+     "label": null,
+     "amount": 150.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 5,
+   "image_xref": 384,
+   "image_size": [
+    735,
+    767
+   ],
+   "price_note": null,
+   "source_name": "Ghanian Salad",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Salads",
+   "name": "Haloumi Salad",
+   "description": "Lettuce, baby rocca, cucumber, tomatoes, avocado, pumpkin seeds, walnuts, corn, olives and grilled haloumi with special sauce",
+   "prices": [
+    {
+     "label": null,
+     "amount": 175.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 5,
+   "image_xref": 385,
+   "image_size": [
+    914,
+    899
+   ],
+   "price_note": null,
+   "source_name": "Haloumi Salad",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Salads",
+   "name": "Tuna Pasta Salad",
+   "description": "Fusilli pasta, tuna, green pepper, corn, carrot, iceberg, olives, lemon mayo dressing",
+   "prices": [
+    {
+     "label": null,
+     "amount": 150.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 5,
+   "image_xref": 386,
+   "image_size": [
+    456,
+    420
+   ],
+   "price_note": null,
+   "source_name": "Tuna Pasta Salad",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Salads",
+   "name": "Mexican Salad",
+   "description": "Iceberg, carrot, corn, avocado, nachos chips, red beans,olives, and spicy Mexican dressing",
+   "prices": [
+    {
+     "label": null,
+     "amount": 150.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 5,
+   "image_xref": 387,
+   "image_size": [
+    482,
+    410
+   ],
+   "price_note": null,
+   "source_name": "Mexican Salad 🌶️",
+   "when_available": false,
+   "spicy": true
+  },
+  {
+   "category": "Salads",
+   "name": "Greek Salad",
+   "description": "Roman lettuce, green pepper, cucumber, cherry tomatoes, olives, lemon oil dressing",
+   "prices": [
+    {
+     "label": null,
+     "amount": 85.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 6,
+   "image_xref": 459,
+   "image_size": [
+    354,
+    306
+   ],
+   "price_note": null,
+   "source_name": "Greek Salad (When Available)",
+   "when_available": true,
+   "spicy": false
+  },
+  {
+   "category": "Salads",
+   "name": "Extra Dressing",
+   "description": "Additional dressing portion",
+   "prices": [
+    {
+     "label": null,
+     "amount": 10.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 6,
+   "image_xref": 446,
+   "image_size": [
+    548,
+    476
+   ],
+   "price_note": null,
+   "source_name": "Extra Dressing",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Espresso Coffee And More",
+   "name": "Espresso",
+   "description": "Classic espresso shot",
+   "prices": [
+    {
+     "label": null,
+     "amount": 30.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 6,
+   "image_xref": 447,
+   "image_size": [
+    1287,
+    1931
+   ],
+   "price_note": null,
+   "source_name": "Espresso",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Espresso Coffee And More",
+   "name": "Double Espresso",
+   "description": "Two shots of espresso",
+   "prices": [
+    {
+     "label": null,
+     "amount": 40.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 6,
+   "image_xref": 447,
+   "image_size": [
+    1287,
+    1931
+   ],
+   "price_note": null,
+   "source_name": "Double Espresso",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Espresso Coffee And More",
+   "name": "Flat White",
+   "description": "Espresso with velvety steamed milk",
+   "prices": [
+    {
+     "label": null,
+     "amount": 50.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 6,
+   "image_xref": 448,
+   "image_size": [
+    1287,
+    1177
+   ],
+   "price_note": null,
+   "source_name": "Flat White",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Espresso Coffee And More",
+   "name": "Latte",
+   "description": "Espresso with steamed milk",
+   "prices": [
+    {
+     "label": null,
+     "amount": 55.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 6,
+   "image_xref": 450,
+   "image_size": [
+    1287,
+    859
+   ],
+   "price_note": null,
+   "source_name": "Latte",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Espresso Coffee And More",
+   "name": "Flavored Latte",
+   "description": "Latte with your choice of flavor",
+   "prices": [
+    {
+     "label": null,
+     "amount": 60.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 6,
+   "image_xref": 451,
+   "image_size": [
+    388,
+    414
+   ],
+   "price_note": null,
+   "source_name": "Flavored Latte",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Espresso Coffee And More",
+   "name": "Caramel Macchiato",
+   "description": "Espresso with vanilla, steamed milk, and caramel drizzle",
+   "prices": [
+    {
+     "label": null,
+     "amount": 65.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 6,
+   "image_xref": 452,
+   "image_size": [
+    1287,
+    1716
+   ],
+   "price_note": null,
+   "source_name": "Caramel Macchiato",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Espresso Coffee And More",
+   "name": "Spanish Latte",
+   "description": "Espresso with steamed milk and condensed milk",
+   "prices": [
+    {
+     "label": null,
+     "amount": 70.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 6,
+   "image_xref": 450,
+   "image_size": [
+    1287,
+    859
+   ],
+   "price_note": null,
+   "source_name": "Spanish Latte",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Espresso Coffee And More",
+   "name": "Americano",
+   "description": "Espresso with hot water",
+   "prices": [
+    {
+     "label": null,
+     "amount": 50.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 7,
+   "image_xref": 520,
+   "image_size": [
+    1287,
+    858
+   ],
+   "price_note": null,
+   "source_name": "Americano",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Espresso Coffee And More",
+   "name": "Mocha",
+   "description": "Espresso with chocolate and steamed milk",
+   "prices": [
+    {
+     "label": null,
+     "amount": 65.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 7,
+   "image_xref": 521,
+   "image_size": [
+    377,
+    327
+   ],
+   "price_note": null,
+   "source_name": "Mocha",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Espresso Coffee And More",
+   "name": "White Mocha",
+   "description": "Espresso with white chocolate and steamed milk",
+   "prices": [
+    {
+     "label": null,
+     "amount": 65.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 7,
+   "image_xref": 452,
+   "image_size": [
+    1287,
+    1716
+   ],
+   "price_note": null,
+   "source_name": "White Mocha",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Espresso Coffee And More",
+   "name": "Espresso Macchiato",
+   "description": "Espresso with a dash of foamed milk",
+   "prices": [
+    {
+     "label": null,
+     "amount": 40.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 7,
+   "image_xref": 447,
+   "image_size": [
+    1287,
+    1931
+   ],
+   "price_note": null,
+   "source_name": "Espresso Macchiato",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Espresso Coffee And More",
+   "name": "Hot Chocolate",
+   "description": "Rich hot chocolate with steamed milk",
+   "prices": [
+    {
+     "label": null,
+     "amount": 50.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 7,
+   "image_xref": 452,
+   "image_size": [
+    1287,
+    1716
+   ],
+   "price_note": null,
+   "source_name": "Hot Chocolate",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Espresso Coffee And More",
+   "name": "Cappuccino",
+   "description": "Espresso with steamed milk and foam",
+   "prices": [
+    {
+     "label": null,
+     "amount": 55.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 7,
+   "image_xref": 448,
+   "image_size": [
+    1287,
+    1177
+   ],
+   "price_note": null,
+   "source_name": "Cappuccino",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Espresso Coffee And More",
+   "name": "Matcha Latte",
+   "description": "Premium matcha green tea with steamed milk",
+   "prices": [
+    {
+     "label": null,
+     "amount": 60.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 7,
+   "image_xref": 522,
+   "image_size": [
+    1287,
+    858
+   ],
+   "price_note": null,
+   "source_name": "Matcha Latte",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Ice Drinks",
+   "name": "Iced Latte",
+   "description": "Espresso with cold milk and ice",
+   "prices": [
+    {
+     "label": null,
+     "amount": 55.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 7,
+   "image_xref": 451,
+   "image_size": [
+    388,
+    414
+   ],
+   "price_note": null,
+   "source_name": "Iced Latte",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Ice Drinks",
+   "name": "Iced Spanish Latte",
+   "description": "Espresso with cold milk, condensed milk, and ice",
+   "prices": [
+    {
+     "label": null,
+     "amount": 70.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 7,
+   "image_xref": 451,
+   "image_size": [
+    388,
+    414
+   ],
+   "price_note": null,
+   "source_name": "Iced Spanish Latte",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Ice Drinks",
+   "name": "Iced Americano",
+   "description": "Espresso with cold water and ice",
+   "prices": [
+    {
+     "label": null,
+     "amount": 50.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 8,
+   "image_xref": 520,
+   "image_size": [
+    1287,
+    858
+   ],
+   "price_note": null,
+   "source_name": "Iced Americano",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Ice Drinks",
+   "name": "Iced White Mocha",
+   "description": "Espresso with white chocolate, cold milk, and ice",
+   "prices": [
+    {
+     "label": null,
+     "amount": 65.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 8,
+   "image_xref": 452,
+   "image_size": [
+    1287,
+    1716
+   ],
+   "price_note": null,
+   "source_name": "Iced White Mocha",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Ice Drinks",
+   "name": "Iced Caramel Latte",
+   "description": "Espresso with caramel, cold milk, and ice",
+   "prices": [
+    {
+     "label": null,
+     "amount": 60.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 8,
+   "image_xref": 451,
+   "image_size": [
+    388,
+    414
+   ],
+   "price_note": null,
+   "source_name": "Iced Caramel Latte",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Ice Drinks",
+   "name": "Iced Caramel Macchiato",
+   "description": "Espresso with vanilla, cold milk, ice, and caramel drizzle",
+   "prices": [
+    {
+     "label": null,
+     "amount": 65.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 8,
+   "image_xref": 452,
+   "image_size": [
+    1287,
+    1716
+   ],
+   "price_note": null,
+   "source_name": "Iced Caramel Macchiato",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Ice Drinks",
+   "name": "Iced Matcha",
+   "description": "Premium matcha green tea with cold milk and ice",
+   "prices": [
+    {
+     "label": null,
+     "amount": 60.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 8,
+   "image_xref": 587,
+   "image_size": [
+    303,
+    361
+   ],
+   "price_note": null,
+   "source_name": "Iced Matcha",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Frappe",
+   "name": "Caramel Frappe",
+   "description": "Blended caramel coffee with ice",
+   "prices": [
+    {
+     "label": null,
+     "amount": 90.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 8,
+   "image_xref": 452,
+   "image_size": [
+    1287,
+    1716
+   ],
+   "price_note": null,
+   "source_name": "Caramel Frappe",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Frappe",
+   "name": "Mocha Frappe",
+   "description": "Blended mocha coffee with ice",
+   "prices": [
+    {
+     "label": null,
+     "amount": 90.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 8,
+   "image_xref": 588,
+   "image_size": [
+    1287,
+    1930
+   ],
+   "price_note": null,
+   "source_name": "Mocha Frappe",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Frappe",
+   "name": "Coffee Frappe",
+   "description": "Classic blended coffee with ice",
+   "prices": [
+    {
+     "label": null,
+     "amount": 75.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 8,
+   "image_xref": 589,
+   "image_size": [
+    610,
+    716
+   ],
+   "price_note": null,
+   "source_name": "Coffee Frappe",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Frappe",
+   "name": "Vanilla Frappe",
+   "description": "Blended vanilla coffee with ice",
+   "prices": [
+    {
+     "label": null,
+     "amount": 80.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 8,
+   "image_xref": 590,
+   "image_size": [
+    188,
+    257
+   ],
+   "price_note": null,
+   "source_name": "Vanilla Frappe",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Frappe",
+   "name": "Espresso Frappe",
+   "description": "Blended espresso with ice",
+   "prices": [
+    {
+     "label": null,
+     "amount": 80.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 9,
+   "image_xref": 647,
+   "image_size": [
+    254,
+    256
+   ],
+   "price_note": null,
+   "source_name": "Espresso Frappe",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Smoothies",
+   "name": "Strawberry Banana",
+   "description": "Fresh strawberries and banana blended with milk and ice",
+   "prices": [
+    {
+     "label": null,
+     "amount": 75.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 9,
+   "image_xref": 648,
+   "image_size": [
+    247,
+    339
+   ],
+   "price_note": null,
+   "source_name": "Strawberry Banana",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Smoothies",
+   "name": "Chocolate Banana",
+   "description": "Chocolate and banana blended with milk and ice",
+   "prices": [
+    {
+     "label": null,
+     "amount": 75.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 9,
+   "image_xref": 649,
+   "image_size": [
+    400,
+    424
+   ],
+   "price_note": null,
+   "source_name": "Chocolate Banana",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Smoothies",
+   "name": "Mango Passion",
+   "description": "Mango and passion fruit blended with milk and ice",
+   "prices": [
+    {
+     "label": null,
+     "amount": 75.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 9,
+   "image_xref": 650,
+   "image_size": [
+    166,
+    194
+   ],
+   "price_note": null,
+   "source_name": "Mango Passion",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Fresh Juices",
+   "name": "Orange Juice",
+   "description": "Freshly squeezed orange juice",
+   "prices": [
+    {
+     "label": null,
+     "amount": 50.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 9,
+   "image_xref": 651,
+   "image_size": [
+    1287,
+    1930
+   ],
+   "price_note": null,
+   "source_name": "Orange Juice",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Fresh Juices",
+   "name": "Pineapple",
+   "description": "Freshly squeezed pineapple juice",
+   "prices": [
+    {
+     "label": null,
+     "amount": 50.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 9,
+   "image_xref": 652,
+   "image_size": [
+    291,
+    314
+   ],
+   "price_note": null,
+   "source_name": "Pineapple",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Fresh Juices",
+   "name": "Mango Juice",
+   "description": "Freshly squeezed mango juice",
+   "prices": [
+    {
+     "label": null,
+     "amount": 60.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 9,
+   "image_xref": 653,
+   "image_size": [
+    176,
+    232
+   ],
+   "price_note": null,
+   "source_name": "Mango Juice",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Fresh Juices",
+   "name": "Bluenade",
+   "description": "Refreshing blueberry lemonade",
+   "prices": [
+    {
+     "label": null,
+     "amount": 70.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 9,
+   "image_xref": 654,
+   "image_size": [
+    356,
+    374
+   ],
+   "price_note": null,
+   "source_name": "Bluenade",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Fresh Juices",
+   "name": "Minted Lemonade",
+   "description": "Refreshing minted lemonade",
+   "prices": [
+    {
+     "label": null,
+     "amount": 70.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 9,
+   "image_xref": 655,
+   "image_size": [
+    432,
+    502
+   ],
+   "price_note": null,
+   "source_name": "Minted Lemonade",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Milkshakes",
+   "name": "Avo-Choco",
+   "description": "Avocado blended with banana, fresh milk and a spoon of honey with Nutella chocolate",
+   "prices": [
+    {
+     "label": null,
+     "amount": 120.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 10,
+   "image_xref": 715,
+   "image_size": [
+    861,
+    875
+   ],
+   "price_note": null,
+   "source_name": "Avo-Choco",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Milkshakes",
+   "name": "Chocolate Cream",
+   "description": "Rich chocolate blended with milk and whipped cream",
+   "prices": [
+    {
+     "label": null,
+     "amount": 85.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 10,
+   "image_xref": 716,
+   "image_size": [
+    303,
+    382
+   ],
+   "price_note": null,
+   "source_name": "Chocolate Cream",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Milkshakes",
+   "name": "Caramel Cream",
+   "description": "Sweet caramel blended with milk and whipped cream",
+   "prices": [
+    {
+     "label": null,
+     "amount": 85.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 10,
+   "image_xref": 717,
+   "image_size": [
+    268,
+    265
+   ],
+   "price_note": null,
+   "source_name": "Caramel Cream",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Milkshakes",
+   "name": "Vanilla Cream",
+   "description": "Classic vanilla blended with milk and whipped cream",
+   "prices": [
+    {
+     "label": null,
+     "amount": 85.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 10,
+   "image_xref": 718,
+   "image_size": [
+    236,
+    259
+   ],
+   "price_note": null,
+   "source_name": "Vanilla Cream",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Milkshakes",
+   "name": "Strawberry Cream",
+   "description": "Fresh strawberry blended with milk and whipped cream",
+   "prices": [
+    {
+     "label": null,
+     "amount": 85.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 10,
+   "image_xref": 719,
+   "image_size": [
+    236,
+    221
+   ],
+   "price_note": null,
+   "source_name": "Strawberry Cream",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Milkshakes",
+   "name": "Matcha Cream",
+   "description": "Premium matcha blended with milk and whipped cream",
+   "prices": [
+    {
+     "label": null,
+     "amount": 90.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 10,
+   "image_xref": 587,
+   "image_size": [
+    303,
+    361
+   ],
+   "price_note": null,
+   "source_name": "Matcha Cream",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Milkshakes",
+   "name": "Strawberry Matcha Cream",
+   "description": "Strawberry and matcha blended with milk and whipped cream",
+   "prices": [
+    {
+     "label": null,
+     "amount": 95.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 10,
+   "image_xref": 719,
+   "image_size": [
+    236,
+    221
+   ],
+   "price_note": null,
+   "source_name": "Strawberry Matcha Cream",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Milkshakes",
+   "name": "Pistachio",
+   "description": "Premium pistachio blended with milk and whipped cream",
+   "prices": [
+    {
+     "label": null,
+     "amount": 120.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 10,
+   "image_xref": 720,
+   "image_size": [
+    255,
+    237
+   ],
+   "price_note": null,
+   "source_name": "Pistachio",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Milkshakes",
+   "name": "Strawberry Milkshake",
+   "description": "Strawberry milkshake drink",
+   "prices": [
+    {
+     "label": null,
+     "amount": 90.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 10,
+   "image_xref": 721,
+   "image_size": [
+    288,
+    393
+   ],
+   "price_note": null,
+   "source_name": "Strawberry Milkshake",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Milkshakes",
+   "name": "Blueberry Milkshake",
+   "description": "Blueberry milkshake drink",
+   "prices": [
+    {
+     "label": null,
+     "amount": 90.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 11,
+   "image_xref": 781,
+   "image_size": [
+    1075,
+    1464
+   ],
+   "price_note": null,
+   "source_name": "Blueberry Milkshake",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Beverages",
+   "name": "Redbull",
+   "description": "Energy drink",
+   "prices": [
+    {
+     "label": null,
+     "amount": 45.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 11,
+   "image_xref": 782,
+   "image_size": [
+    191,
+    238
+   ],
+   "price_note": null,
+   "source_name": "Redbull",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Beverages",
+   "name": "San Pellegrino",
+   "description": "Italian sparkling fruit beverage",
+   "prices": [
+    {
+     "label": null,
+     "amount": 40.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 11,
+   "image_xref": 783,
+   "image_size": [
+    182,
+    229
+   ],
+   "price_note": null,
+   "source_name": "San Pellegrino",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Beverages",
+   "name": "Water",
+   "description": "Still mineral water",
+   "prices": [
+    {
+     "label": null,
+     "amount": 10.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 11,
+   "image_xref": 784,
+   "image_size": [
+    422,
+    448
+   ],
+   "price_note": null,
+   "source_name": "Water",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Beverages",
+   "name": "Soft Drinks",
+   "description": "Assorted carbonated beverages",
+   "prices": [
+    {
+     "label": null,
+     "amount": 30.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 11,
+   "image_xref": 785,
+   "image_size": [
+    1287,
+    1609
+   ],
+   "price_note": null,
+   "source_name": "Soft Drinks",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Beverages",
+   "name": "Sparkling Water 330ml Glass",
+   "description": "Sparkling mineral water in glass bottle",
+   "prices": [
+    {
+     "label": null,
+     "amount": 25.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 11,
+   "image_xref": 786,
+   "image_size": [
+    1287,
+    721
+   ],
+   "price_note": null,
+   "source_name": "Sparkling Water 330ml Glass",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Beverages",
+   "name": "Sparkling Water 750ml Glass",
+   "description": "Large sparkling mineral water in glass bottle",
+   "prices": [
+    {
+     "label": null,
+     "amount": 40.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 11,
+   "image_xref": 786,
+   "image_size": [
+    1287,
+    721
+   ],
+   "price_note": null,
+   "source_name": "Sparkling Water 750ml Glass",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Hookah",
+   "name": "Two Apples",
+   "description": "Classic double apple flavor hookah",
+   "prices": [
+    {
+     "label": null,
+     "amount": 140.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 11,
+   "image_xref": 787,
+   "image_size": [
+    327,
+    261
+   ],
+   "price_note": null,
+   "source_name": "Two Apples",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Hookah",
+   "name": "Lemon & Mint",
+   "description": "Refreshing lemon mint hookah",
+   "prices": [
+    {
+     "label": null,
+     "amount": 140.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 11,
+   "image_xref": 788,
+   "image_size": [
+    392,
+    300
+   ],
+   "price_note": null,
+   "source_name": "Lemon & Mint",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Hookah",
+   "name": "Grape & Mint",
+   "description": "Sweet grape with mint hookah",
+   "prices": [
+    {
+     "label": null,
+     "amount": 140.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 12,
+   "image_xref": 848,
+   "image_size": [
+    206,
+    171
+   ],
+   "price_note": null,
+   "source_name": "Grape & Mint",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Hookah",
+   "name": "Love",
+   "description": "Special love flavor blend hookah",
+   "prices": [
+    {
+     "label": null,
+     "amount": 140.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 12,
+   "image_xref": null,
+   "image_size": null,
+   "price_note": null,
+   "source_name": "Love",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Crepes, Pancakes And Icecream",
+   "name": "Pancake Heaven",
+   "description": "10 mini pancakes with mango and seasonal fruits, served with our premium pistachio and nutella sauce",
+   "prices": [
+    {
+     "label": null,
+     "amount": 150.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 12,
+   "image_xref": 850,
+   "image_size": [
+    1239,
+    1269
+   ],
+   "price_note": null,
+   "source_name": "Pancake Heaven",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Crepes, Pancakes And Icecream",
+   "name": "Oreo Fudge",
+   "description": "Layers of oreo icecream, crunchy cornflakes, chocolate brownies, and nutella chocolate with whipping cream topping",
+   "prices": [
+    {
+     "label": null,
+     "amount": 120.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 12,
+   "image_xref": 851,
+   "image_size": [
+    937,
+    976
+   ],
+   "price_note": null,
+   "source_name": "Oreo Fudge",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Crepes, Pancakes And Icecream",
+   "name": "Pistachio Sweet Cloud",
+   "description": "Cloudy cotton candy sweet with icecream scoop with pistachio drizzle",
+   "prices": [
+    {
+     "label": null,
+     "amount": 100.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 12,
+   "image_xref": 852,
+   "image_size": [
+    848,
+    653
+   ],
+   "price_note": null,
+   "source_name": "Pistachio Sweet Cloud",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Crepes, Pancakes And Icecream",
+   "name": "Bubble Waffle Plate",
+   "description": "Bubble waffle plate with icecream scoop and chocolate drizzle",
+   "prices": [
+    {
+     "label": null,
+     "amount": 120.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 12,
+   "image_xref": 853,
+   "image_size": [
+    839,
+    793
+   ],
+   "price_note": null,
+   "source_name": "Bubble Waffle Plate",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Crepes, Pancakes And Icecream",
+   "name": "Bubble Waffle Cone",
+   "description": "Bubble waffle cone with icecream scoop and chocolate drizzle",
+   "prices": [
+    {
+     "label": null,
+     "amount": 120.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 12,
+   "image_xref": 854,
+   "image_size": [
+    839,
+    802
+   ],
+   "price_note": null,
+   "source_name": "Bubble Waffle Cone",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Crepes, Pancakes And Icecream",
+   "name": "Fettuccini Crepe",
+   "description": "Fettucini crepe icecream scoop and syrup drizzles",
+   "prices": [
+    {
+     "label": null,
+     "amount": 120.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 12,
+   "image_xref": 855,
+   "image_size": [
+    841,
+    927
+   ],
+   "price_note": null,
+   "source_name": "Fettuccini Crepe",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Crepes, Pancakes And Icecream",
+   "name": "Pistachio Royal Fold - 2 scoops",
+   "description": "Crepe folds with pistachio icecream filling",
+   "prices": [
+    {
+     "label": null,
+     "amount": 150.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 12,
+   "image_xref": 856,
+   "image_size": [
+    956,
+    811
+   ],
+   "price_note": null,
+   "source_name": "Pistachio Royal Fold - 2 scoops",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Crepes, Pancakes And Icecream",
+   "name": "Pistachio Royal Fold - 3 scoops",
+   "description": "Crepe folds with pistachio icecream filling",
+   "prices": [
+    {
+     "label": null,
+     "amount": 200.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 13,
+   "image_xref": 856,
+   "image_size": [
+    956,
+    811
+   ],
+   "price_note": null,
+   "source_name": "Pistachio Royal Fold - 3 scoops",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Crepes, Pancakes And Icecream",
+   "name": "Sushi Crepe",
+   "description": "Sushi crepe with banana and nutella filling and syrup topping of your choice",
+   "prices": [
+    {
+     "label": null,
+     "amount": 120.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 13,
+   "image_xref": 916,
+   "image_size": [
+    610,
+    493
+   ],
+   "price_note": null,
+   "source_name": "Sushi Crepe",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Crepes, Pancakes And Icecream",
+   "name": "Brownie Melt",
+   "description": "Layers of brownie and white chocolate ice cream, topped with whipped cream and chocolate drizzle",
+   "prices": [
+    {
+     "label": null,
+     "amount": 120.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 13,
+   "image_xref": 917,
+   "image_size": [
+    1122,
+    1402
+   ],
+   "price_note": null,
+   "source_name": "Brownie Melt",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Crepes, Pancakes And Icecream",
+   "name": "Italian Ice Cream Scoop",
+   "description": "Premium Italian gelato per scoop",
+   "prices": [
+    {
+     "label": null,
+     "amount": 40.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 13,
+   "image_xref": 918,
+   "image_size": [
+    382,
+    373
+   ],
+   "price_note": null,
+   "source_name": "Italian Ice Cream Scoop",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Crepes, Pancakes And Icecream",
+   "name": "Merry Cream Cone",
+   "description": "Ice cream served in a cone",
+   "prices": [
+    {
+     "label": null,
+     "amount": 45.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 13,
+   "image_xref": 919,
+   "image_size": [
+    364,
+    429
+   ],
+   "price_note": null,
+   "source_name": "Merry Cream Cone",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Crepes, Pancakes And Icecream",
+   "name": "Ice Cream",
+   "description": "Premium ice cream by weight",
+   "prices": [
+    {
+     "label": "1/2 kg",
+     "amount": 240.0,
+     "note": null
+    },
+    {
+     "label": "1 kg",
+     "amount": 460.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 13,
+   "image_xref": 920,
+   "image_size": [
+    1080,
+    720
+   ],
+   "price_note": null,
+   "source_name": "Ice Cream",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Crepes, Pancakes And Icecream",
+   "name": "Add Toppings",
+   "description": "Extra toppings for your ice cream",
+   "prices": [
+    {
+     "label": null,
+     "amount": 15.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 13,
+   "image_xref": 922,
+   "image_size": [
+    213,
+    188
+   ],
+   "price_note": null,
+   "source_name": "Add Toppings",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Crepes, Pancakes And Icecream",
+   "name": "Extra Cone",
+   "description": "Additional cone",
+   "prices": [
+    {
+     "label": null,
+     "amount": 15.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 13,
+   "image_xref": 923,
+   "image_size": [
+    256,
+    267
+   ],
+   "price_note": null,
+   "source_name": "Extra Cone",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Wraps",
+   "name": "Chicken Supreme Combo",
+   "description": "Crispy chicken, smoked turkey, tomato, lettuce, chopped pickels, cheddar cheese, with special homemade sauce wrapped in tortillas bread served with half portion fries and coctail sauce",
+   "prices": [
+    {
+     "label": null,
+     "amount": 165.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 13,
+   "image_xref": 924,
+   "image_size": [
+    1448,
+    1086
+   ],
+   "price_note": null,
+   "source_name": "Chicken Supreme Combo",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Wraps",
+   "name": "Beef Wrap Sandwich",
+   "description": "Beef Patty, tomato, lettuce, cheddar cheese, with special homemade sauce wrapped in tortillas bread",
+   "prices": [
+    {
+     "label": null,
+     "amount": 125.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 14,
+   "image_xref": 984,
+   "image_size": [
+    561,
+    697
+   ],
+   "price_note": null,
+   "source_name": "Beef Wrap Sandwich",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Wraps",
+   "name": "Beef Wrap Combo",
+   "description": "Beef Wrap Sanwich with half portion fries and dip sauce",
+   "prices": [
+    {
+     "label": null,
+     "amount": 150.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 14,
+   "image_xref": 985,
+   "image_size": [
+    969,
+    914
+   ],
+   "price_note": null,
+   "source_name": "Beef Wrap Combo",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Wraps",
+   "name": "Special Turkey",
+   "description": "Smoked turkey, mayo, corn, jalapeños, mozzarella cheese, pickles, tortilla chips, with side dip",
+   "prices": [
+    {
+     "label": null,
+     "amount": 140.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 14,
+   "image_xref": 986,
+   "image_size": [
+    1374,
+    1145
+   ],
+   "price_note": null,
+   "source_name": "Special Turkey",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Wraps",
+   "name": "Zaatar",
+   "description": "Tomato, cucumber, mint, olive",
+   "prices": [
+    {
+     "label": null,
+     "amount": 60.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 14,
+   "image_xref": 987,
+   "image_size": [
+    514,
+    566
+   ],
+   "price_note": null,
+   "source_name": "Zaatar",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Wraps",
+   "name": "Cheese",
+   "description": "Tomato, cucumber, mint, olive",
+   "prices": [
+    {
+     "label": null,
+     "amount": 90.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 14,
+   "image_xref": 988,
+   "image_size": [
+    364,
+    428
+   ],
+   "price_note": null,
+   "source_name": "Cheese",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Wraps",
+   "name": "Turkey + Cheese",
+   "description": "Corn, olive, mayo",
+   "prices": [
+    {
+     "label": null,
+     "amount": 100.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 14,
+   "image_xref": 989,
+   "image_size": [
+    286,
+    375
+   ],
+   "price_note": null,
+   "source_name": "Turkey + Cheese",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Wraps",
+   "name": "Zaatar + Cheese",
+   "description": "Tomato, cucumber, mint, olive",
+   "prices": [
+    {
+     "label": null,
+     "amount": 90.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 14,
+   "image_xref": 990,
+   "image_size": [
+    485,
+    550
+   ],
+   "price_note": null,
+   "source_name": "Zaatar + Cheese",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Mojito",
+   "name": "Passion Mojito",
+   "description": "Fresh mint, lime, passion fruit, soda water",
+   "prices": [
+    {
+     "label": null,
+     "amount": 75.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 14,
+   "image_xref": 991,
+   "image_size": [
+    232,
+    282
+   ],
+   "price_note": null,
+   "source_name": "Passion Mojito",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Mojito",
+   "name": "Strawberry Mojito",
+   "description": "Fresh mint, lime, strawberry, soda water",
+   "prices": [
+    {
+     "label": null,
+     "amount": 75.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 14,
+   "image_xref": 992,
+   "image_size": [
+    252,
+    292
+   ],
+   "price_note": null,
+   "source_name": "Strawberry Mojito",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Mojito",
+   "name": "Blueberry Mojito",
+   "description": "Fresh mint, lime, blueberry, soda water",
+   "prices": [
+    {
+     "label": null,
+     "amount": 75.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 15,
+   "image_xref": 1046,
+   "image_size": [
+    237,
+    257
+   ],
+   "price_note": null,
+   "source_name": "Blueberry Mojito",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Mojito",
+   "name": "Virgin Mojito",
+   "description": "Fresh mint, lime, sugar, soda water",
+   "prices": [
+    {
+     "label": null,
+     "amount": 75.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 15,
+   "image_xref": 1047,
+   "image_size": [
+    250,
+    252
+   ],
+   "price_note": null,
+   "source_name": "Virgin Mojito",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Mojito",
+   "name": "Mango Mojito",
+   "description": "Fresh mint, lime, mango, soda water",
+   "prices": [
+    {
+     "label": null,
+     "amount": 75.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 15,
+   "image_xref": 1048,
+   "image_size": [
+    240,
+    275
+   ],
+   "price_note": null,
+   "source_name": "Mango Mojito",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Healthy Picks",
+   "name": "Haloumi Salad",
+   "description": "Lettuce, baby rocca, cucumber, tomatoes, avocado, pumpkin seeds, walnuts, corn, olives and grilled haloumi with special sauce",
+   "prices": [
+    {
+     "label": null,
+     "amount": 175.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 15,
+   "image_xref": 385,
+   "image_size": [
+    914,
+    899
+   ],
+   "price_note": null,
+   "source_name": "Haloumi Salad",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Healthy Picks",
+   "name": "Power Bowl",
+   "description": "Creamy Greek yogurt, crunchy granola, naturally sweet dates, seasonal fresh fruits, a mix of premium nuts, and coconut flakes",
+   "prices": [
+    {
+     "label": null,
+     "amount": 120.0,
+     "note": null
+    }
+   ],
+   "popular": true,
+   "page": 15,
+   "image_xref": 1049,
+   "image_size": [
+    1088,
+    1029
+   ],
+   "price_note": null,
+   "source_name": "Power Bowl",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Starters",
+   "name": "Cheesy Nachos",
+   "description": "Nachos topped with colorful bell peppers, olives, jalapeños, and melted mozzarella cheese, served with a side of cheddar cheese dip",
+   "prices": [
+    {
+     "label": null,
+     "amount": 130.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 15,
+   "image_xref": 1051,
+   "image_size": [
+    332,
+    312
+   ],
+   "price_note": null,
+   "source_name": "Cheesy Nachos",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Starters",
+   "name": "Loaded Fries",
+   "description": "Fries, breaded chicken, topped with cheddar cheese, honey mustard, cocktail sauce, bbq sauce, green onion (add Jalapeño optional)",
+   "prices": [
+    {
+     "label": null,
+     "amount": 150.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 15,
+   "image_xref": 1052,
+   "image_size": [
+    1230,
+    1278
+   ],
+   "price_note": null,
+   "source_name": "Loaded Fries",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Starters",
+   "name": "Fries Plate",
+   "description": "fries basket with ketchup dip",
+   "prices": [
+    {
+     "label": null,
+     "amount": 40.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 15,
+   "image_xref": 1053,
+   "image_size": [
+    364,
+    370
+   ],
+   "price_note": null,
+   "source_name": "Fries Plate",
+   "when_available": false,
+   "spicy": false
+  },
+  {
+   "category": "Starters",
+   "name": "Cheddar Dip",
+   "description": "Creamy melted cheddar cheese dip Instagram Phone Address Spintex, Accra, Ghana © 2026 Pistachio Ghana. All rights reserved.",
+   "prices": [
+    {
+     "label": null,
+     "amount": 20.0,
+     "note": null
+    }
+   ],
+   "popular": false,
+   "page": 16,
+   "image_xref": 1062,
+   "image_size": [
+    532,
+    507
+   ],
+   "price_note": "+233 267 888 888",
+   "source_name": "Cheddar Dip",
+   "when_available": false,
+   "spicy": false
+  }
+ ]
+}

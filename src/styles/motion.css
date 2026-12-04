@@ -1,0 +1,420 @@
+/* ============================================================================
+   Motion layer: the hero, the ticker, the page curtain, the cursor ring and
+   the phone order bar. Colours come from tokens.css only.
+   ========================================================================== */
+
+/* --- Header that floats over the hero ------------------------------------- */
+
+.site-header {
+  transition: background var(--transition-base), border-color var(--transition-base);
+}
+
+.site-header--over {
+  background: transparent;
+  border-bottom-color: transparent;
+}
+
+.site-header--over .site-nav-link,
+.site-header--over .site-icon-btn,
+.site-header--over .site-menu-btn {
+  color: var(--color-cream);
+}
+
+.site-header--over .site-nav-link:hover {
+  color: var(--color-pistachio-tint);
+}
+
+.site-header--over .site-nav-link--active {
+  color: var(--color-cream);
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+}
+
+.site-header--over .site-order-btn {
+  background: var(--color-cream);
+  color: var(--color-espresso);
+}
+
+/* --- Hero ------------------------------------------------------------------
+   One layout for every screen: the photo arch and the copy sit in one flexible
+   container. Phones stack them (photo first); wider screens put them side by
+   side. Text sizes are fluid but capped so nothing is oversized. */
+
+.px-hero {
+  --arch-h: clamp(220px, 36svh, 340px);
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: 100svh;
+  margin-top: calc(var(--site-header-height) * -1);
+  padding: calc(var(--site-header-height) + var(--space-4)) 0 calc(var(--space-8) + var(--safe-area-bottom));
+  overflow: hidden;
+  background: var(--color-sage-dark);
+  color: var(--color-cream);
+}
+
+.px-hero-glow {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(55% 55% at 76% 36%, color-mix(in srgb, var(--color-pistachio) 50%, transparent), transparent 72%),
+    radial-gradient(45% 45% at 8% 100%, color-mix(in srgb, var(--color-espresso) 55%, transparent), transparent 70%);
+}
+
+.px-seeds {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.px-seeds canvas { display: block; }
+
+.px-hero-inner {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  width: 100%;
+  max-width: 1280px;
+  margin-inline: auto;
+  padding-inline: var(--container-gutter-mobile);
+}
+
+.px-arch {
+  order: -1;
+  align-self: center;
+  flex-shrink: 0;
+  width: calc(var(--arch-h) * 0.75);
+  height: var(--arch-h);
+  border-radius: 999px 999px 24px 24px;
+  overflow: hidden;
+  background: var(--color-cream-dim);
+  box-shadow: var(--shadow-lg);
+}
+
+.px-arch-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform-origin: 50% 60%;
+}
+
+.px-hero-copy { min-width: 0; }
+
+.px-hero-status {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin: 0 0 var(--space-3);
+  padding: 7px 14px;
+  border: 1px solid color-mix(in srgb, var(--color-cream) 35%, transparent);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--color-espresso) 30%, transparent);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  backdrop-filter: blur(6px);
+}
+
+.px-dot { width: 9px; height: 9px; border-radius: 50%; background: var(--color-ochre); }
+.px-dot.is-open { background: var(--color-pistachio); animation: px-pulse 2s ease-out infinite; }
+
+@keyframes px-pulse {
+  0% { box-shadow: 0 0 0 0 color-mix(in srgb, var(--color-pistachio) 70%, transparent); }
+  100% { box-shadow: 0 0 0 10px transparent; }
+}
+
+.px-hero-title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: clamp(2.375rem, 9.5vw, 3.25rem);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+  color: var(--color-cream);
+}
+
+.px-hero-line { display: block; }
+.px-word { display: inline-block; white-space: nowrap; }
+
+/* The mask clips each letter while it rises. Padding and the matching
+   negative margin leave room for descenders such as the y and g. */
+.px-letter-mask {
+  display: inline-block;
+  overflow: hidden;
+  vertical-align: top;
+  padding: 0.04em 0.01em 0.22em;
+  margin: -0.04em -0.01em -0.22em;
+}
+
+.px-letter { display: inline-block; will-change: transform; }
+
+.px-hero-foot { display: flex; flex-direction: column; gap: var(--space-4); margin-top: var(--space-4); }
+
+.px-hero-sub {
+  max-width: 36ch;
+  margin: 0;
+  font-size: var(--text-base);
+  line-height: 1.55;
+  color: var(--color-cream-dim);
+}
+
+.px-hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
+.px-magnetic { display: inline-block; }
+
+.px-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 50px;
+  padding: 0 28px;
+  border: 1px solid transparent;
+  border-radius: 999px;
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background var(--transition-base), color var(--transition-base), border-color var(--transition-base);
+}
+
+.px-btn:focus-visible { outline: 2px solid var(--color-cream); outline-offset: 3px; }
+.px-btn-solid { background: var(--color-cream); color: var(--color-espresso); }
+.px-btn-solid:hover { background: var(--color-pistachio-tint); }
+.px-btn-ghost { border-color: color-mix(in srgb, var(--color-cream) 55%, transparent); color: var(--color-cream); }
+.px-btn-ghost:hover { background: color-mix(in srgb, var(--color-cream) 14%, transparent); }
+
+.px-scroll-hint { display: none; }
+
+/* Short phones: shrink the photo so the headline and sub text stay on screen. */
+@media (max-height: 700px) and (max-width: 899px) {
+  .px-hero { --arch-h: clamp(170px, 30svh, 240px); }
+}
+
+/* Large phones and small tablets: a little more room for the copy. */
+@media (min-width: 600px) and (max-width: 899px) {
+  .px-hero { --arch-h: clamp(260px, 38svh, 380px); }
+  .px-hero-title { font-size: clamp(2.75rem, 7vw, 3.75rem); }
+  .px-hero-sub { font-size: var(--text-lg); }
+}
+
+/* Tablets landscape and desktops: copy on the left, photo on the right. */
+@media (min-width: 900px) {
+  .px-hero { --arch-h: min(66svh, 34vw, 560px); padding-bottom: var(--space-12); }
+
+  .px-hero-inner {
+    display: grid;
+    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
+    align-items: center;
+    gap: clamp(32px, 5vw, 96px);
+    padding-inline: clamp(24px, 4vw, 64px);
+  }
+
+  .px-arch { order: 2; align-self: center; justify-self: end; }
+  .px-hero-title { font-size: clamp(3.25rem, 5.4vw, 5.5rem); line-height: 1.02; }
+  .px-hero-sub { font-size: var(--text-lg); }
+  .px-hero-foot { margin-top: var(--space-6); gap: var(--space-5); }
+
+  .px-scroll-hint {
+    position: absolute;
+    left: 50%;
+    bottom: var(--space-4);
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-2);
+    font-size: var(--text-xs);
+    color: var(--color-cream-dim);
+    transform: translateX(-50%);
+  }
+
+  .px-scroll-hint i {
+    display: block;
+    width: 1px;
+    height: 34px;
+    background: color-mix(in srgb, var(--color-cream) 70%, transparent);
+    transform-origin: top;
+    animation: px-scroll 2.2s ease-in-out infinite;
+  }
+}
+
+@keyframes px-scroll {
+  0% { transform: scaleY(0); }
+  50% { transform: scaleY(1); }
+  100% { transform: scaleY(0); transform-origin: bottom; }
+}
+
+/* --- Ticker ---------------------------------------------------------------- */
+
+.px-marquee {
+  overflow: hidden;
+  padding: var(--space-4) 0;
+  background: var(--color-pistachio);
+  color: var(--color-espresso);
+}
+
+.px-marquee-track {
+  display: flex;
+  width: max-content;
+  animation: px-marquee 42s linear infinite;
+}
+
+.px-marquee:hover .px-marquee-track {
+  animation-play-state: paused;
+}
+
+.px-marquee-row {
+  display: flex;
+  flex-shrink: 0;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.px-marquee-row li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-6);
+  padding-right: var(--space-6);
+  font-family: var(--font-display);
+  font-size: clamp(1.5rem, 3.2vw, 2.6rem);
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+.px-marquee-row svg {
+  color: var(--color-cream);
+}
+
+@keyframes px-marquee {
+  to { transform: translateX(-50%); }
+}
+
+/* --- Page curtain ---------------------------------------------------------- */
+
+.px-wipe {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: grid;
+  place-items: center;
+  background: var(--color-pistachio);
+  color: var(--color-cream);
+  border-radius: 0 0 50% 50% / 0 0 10vh 10vh;
+  pointer-events: none;
+}
+
+/* --- Cursor ring ----------------------------------------------------------- */
+
+.px-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 950;
+  width: 34px;
+  height: 34px;
+  border: 1.5px solid var(--color-pistachio);
+  border-radius: 50%;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, width 0.25s ease, height 0.25s ease, background 0.25s ease;
+}
+
+.px-cursor.is-visible {
+  opacity: 0.9;
+}
+
+.px-cursor.is-active {
+  width: 62px;
+  height: 62px;
+  background: color-mix(in srgb, var(--color-pistachio) 24%, transparent);
+}
+
+@media (hover: none), (pointer: coarse) {
+  .px-cursor {
+    display: none;
+  }
+}
+
+/* --- Phone order bar ------------------------------------------------------- */
+
+.px-orderbar {
+  display: none;
+}
+
+@media (max-width: 767px) {
+  /* The bar at the bottom of the screen does the ordering on phones. */
+  .px-hero-actions {
+    display: none;
+  }
+
+  .px-hero { padding-bottom: calc(110px + var(--safe-area-bottom)); }
+
+  .px-orderbar {
+    position: fixed;
+    right: var(--space-3);
+    bottom: calc(var(--space-3) + var(--safe-area-bottom));
+    left: var(--space-3);
+    z-index: 140;
+    display: block;
+  }
+
+  .px-orderbar-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-3);
+    width: 100%;
+    min-height: 54px;
+    padding: 0 var(--space-5);
+    border: 0;
+    border-radius: 999px;
+    background: var(--color-espresso);
+    color: var(--color-cream);
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    font-weight: 600;
+    text-decoration: none;
+    box-shadow: var(--shadow-lg);
+    cursor: pointer;
+  }
+
+  .px-orderbar-btn:focus-visible {
+    outline: 2px solid var(--color-pistachio);
+    outline-offset: 3px;
+  }
+
+  .px-orderbar-count {
+    display: inline-grid;
+    place-items: center;
+    min-width: 28px;
+    height: 28px;
+    padding: 0 8px;
+    border-radius: 999px;
+    background: var(--color-pistachio);
+    color: var(--color-espresso);
+    font-size: var(--text-sm);
+  }
+
+  .px-orderbar-total {
+    margin-left: auto;
+  }
+
+  .sf-root {
+    padding-bottom: calc(78px + var(--safe-area-bottom));
+  }
+
+  .sf-root .sf-whatsapp-fab {
+    bottom: calc(86px + var(--safe-area-bottom));
+  }
+
+  .sf-root .sf-whatsapp-fab--lifted {
+    bottom: calc(150px + var(--safe-area-bottom));
+  }
+}

@@ -19,7 +19,7 @@ export const HERO_HOURS_TEXT = 'Mon\u2013Fri 8AM\u201311PM \u00b7 Sat\u2013Sun 8
 
 // The hero. The headline is sentence case on purpose - no capital blocks.
 export const HOME_HERO = {
-  headline: 'Breakfast, brunch and the good kind of slow.',
+  headline: 'Elegance you can taste',
   subline: 'Coffee, desserts and shisha, made in our kitchen in Spintex, Accra.',
   slideControlsLabel: 'Homepage photos',
   showImage: 'Show image',
@@ -30,7 +30,7 @@ export const HOME_HERO = {
 // The "Our menu" section: one tile per menu section.
 export const HOME_MENU = {
   heading: 'Our menu',
-  intro: 'Four sections, one kitchen. Pick a section and order online for pickup or delivery.',
+  intro: 'From breakfast to desserts and drinks. Pick a section and order online for pickup or delivery.',
   carouselLabel: 'Menu categories',
   previousCategories: 'Previous menu categories',
   nextCategories: 'Next menu categories',

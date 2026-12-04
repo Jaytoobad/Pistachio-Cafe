@@ -69,7 +69,7 @@ export default function AddOns() {
         <button className="btn btn-primary" onClick={() => setEditing({ ...emptyAddon })}><Icon name="plus" size="16" style={{ marginRight: 6 }} /> Add add-on</button>
       </div>
 
-      <ConfirmDialog open={!!deleteTarget} title="Delete add-on?" message={`Delete "${deleteTarget.name}"? This cannot be undone.`} confirmLabel="Delete" cancelLabel="Keep" onConfirm={doDelete} onCancel={() => setDeleteTarget(null)} />
+      <ConfirmDialog open={!!deleteTarget} title="Delete add-on?" message={`Delete "${deleteTarget?.name || "this item"}"? This cannot be undone.`} confirmLabel="Delete" cancelLabel="Keep" onConfirm={doDelete} onCancel={() => setDeleteTarget(null)} />
 
       {editing && (
         <div className="modal-overlay" onClick={() => setEditing(null)}>
