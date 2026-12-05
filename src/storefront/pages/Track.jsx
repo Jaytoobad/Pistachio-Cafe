@@ -93,15 +93,6 @@ export default function Track() {
         <p className="sf-hero-eyebrow">{TRACK_ORDER_PAGE.eyebrow}</p>
         <h1 className="text-charcoal font-serif">{TRACK_ORDER_PAGE.heading}</h1>
         <p className="text-muted text-sm">{TRACK_ORDER_PAGE.intro}</p>
-        <svg className="track-illustration" width="240" height="180" viewBox="0 0 240 180" fill="none" aria-hidden="true">
-          <path d="M66 51h89v105H66z" fill="var(--color-cream)" stroke="var(--color-border)" strokeWidth="2" />
-          <path d="M82 75h56M82 90h41M82 120h47" stroke="var(--color-border)" strokeWidth="4" strokeLinecap="round" />
-          <path d="M155 66h13l-6.5 9zM155 87h13l-6.5 9zM155 108h13l-6.5 9zM155 129h13l-6.5 9z" fill="var(--color-bg)" />
-          <path d="M29 111h125v28a15 15 0 0 1-15 15H44a15 15 0 0 1-15-15z" fill="var(--color-surface)" stroke="var(--color-sage)" strokeWidth="3" />
-          <path d="M154 117h19a18 18 0 0 1 0 36h-27" stroke="var(--color-sage)" strokeWidth="6" strokeLinecap="round" />
-          <path d="M67 98c-5-8 5-11 0-19M91 98c-5-8 5-11 0-19M115 98c-5-8 5-11 0-19" stroke="var(--color-ochre)" strokeWidth="3" strokeLinecap="round" />
-          <path d="M31 122h121" stroke="var(--color-cream-dim)" strokeWidth="3" />
-        </svg>
       </div>
       <form className="track-form" onSubmit={handleSearch}>
         <label htmlFor="track-code">{TRACK_ORDER_PAGE.codeLabel}</label>
