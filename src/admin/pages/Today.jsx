@@ -197,7 +197,11 @@ export default function Today() {
                 <b>{rows.length}</b>
               </div>
               <div className="board-list">
-                {rows.length === 0 && <p className="board-empty">Nothing here</p>}
+                {rows.length === 0 && <div className="empty-warm" style={{ margin: 0, padding: 20, border: 0, background: 'none' }}>
+                  <div className="empty-icon" style={{ width: 40, height: 40, fontSize: 24 }}><Icon name="orders" size="20" /></div>
+                    <h3 style={{ fontSize: '0.9rem', marginBottom: 6 }}>Nothing here</h3>
+                  <p style={{ fontSize: '0.8rem', margin: 0, color: 'var(--color-text-muted)' }}>{col.hint}</p>
+                </div>}
                 {rows.map((o) => <OrderCard key={o.id} order={o} onAdvance={advance} />)}
               </div>
             </div>
@@ -220,7 +224,11 @@ export default function Today() {
 
         <section className="panel" aria-label="Best sellers today">
           <h2>Best sellers</h2>
-          {stats.top.length === 0 ? <p className="board-empty">No sales yet today</p> : (
+          {stats.top.length === 0 ? <div className="empty-warm" style={{ margin: 0, padding: 20, border: 0, background: 'none' }}>
+            <div className="empty-icon" style={{ width: 40, height: 40, fontSize: 24 }}>&#10022;</div>
+            <h3 style={{ fontSize: '0.9rem', marginBottom: 6 }}>No sales yet today</h3>
+            <p className="cell-muted" style={{ fontSize: '0.8rem' }}>As orders come in, your best sellers will rank here.</p>
+          </div> : (
             <ul className="rank">
               {stats.top.map(([name, n]) => (
                 <li key={name}>

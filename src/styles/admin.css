@@ -383,6 +383,149 @@
 .admin-shell .kanban-column { border-radius: var(--a-radius); background: color-mix(in srgb, var(--color-cream-dim) 55%, transparent); }
 .admin-shell .order-card { border: 1px solid var(--a-line); border-radius: 16px; background: #fff; box-shadow: var(--a-shadow); }
 
+/* --- Status pills: every order lifecycle step gets its own tone ---------- */
+
+.admin-shell .pill.preparing { background: color-mix(in srgb, var(--color-pistachio) 16%, #fff); color: var(--color-sage-dark); }
+.admin-shell .pill.ready { background: color-mix(in srgb, var(--color-ochre) 16%, #fff); color: var(--color-ochre-dark); }
+.admin-shell .pill.out_for_delivery { background: color-mix(in srgb, var(--color-ochre) 20%, #fff); color: var(--color-ochre-dark); }
+.admin-shell .pill.delivered { background: color-mix(in srgb, var(--color-sage) 16%, #fff); color: var(--color-sage-dark); }
+.admin-shell .pill.completed { background: color-mix(in srgb, var(--color-success) 14%, #fff); color: var(--color-success); }
+
+/* --- Selection chips for bulk actions -------------------------------------- */
+
+.admin-shell .select-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: var(--color-pistachio-tint);
+  color: var(--color-sage-dark);
+  font-size: 0.74rem;
+  font-weight: 600;
+  border: 1px solid var(--a-line);
+}
+.admin-shell .select-chip .chip-dot {
+  width: 8px; height: 8px; border-radius: 50%; background: currentColor;
+}
+.admin-shell .select-chip.all { background: color-mix(in srgb, var(--color-ochre) 12%, #fff); color: var(--color-ochre-dark); }
+.admin-shell .select-chip.pending { background: color-mix(in srgb, var(--color-ochre) 16%, #fff); color: var(--color-ochre-dark); }
+.admin-shell .select-chip.ready { background: color-mix(in srgb, var(--color-pistachio) 14%, #fff); color: var(--color-sage-dark); }
+
+/* --- Bulk action bar ------------------------------------------------------- */
+
+.admin-shell .bulk-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding: var(--space-3) var(--space-4);
+  border: 1px solid var(--a-line);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+  margin-bottom: var(--space-4);
+}
+.admin-shell .bulk-bar .bulk-count { font-size: var(--text-sm); font-weight: 600; color: var(--color-text-muted); }
+.admin-shell .bulk-bar .bulk-actions { display: flex; gap: var(--space-2); flex-wrap: wrap; }
+.admin-shell .bulk-bar .bulk-actions .btn-sm { min-height: 34px; }
+
+/* --- Selected row highlight ------------------------------------------------- */
+
+.admin-shell .data-table tbody tr.selected td { background: color-mix(in srgb, var(--color-pistachio) 12%, #fff); }
+.admin-shell .order-card.selected { border-color: var(--color-pistachio); background: color-mix(in srgb, var(--color-pistachio) 8%, #fff); }
+
+/* --- Inline edit field ----------------------------------------------------- */
+
+.admin-shell .inline-edit { display: inline-flex; align-items: center; gap: var(--space-2); }
+.admin-shell .inline-edit input { min-height: 30px; padding: 0 var(--space-2); font-size: var(--text-sm); }
+
+/* --- Warm empty states ----------------------------------------------------- */
+
+.admin-shell .empty-warm {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-16) var(--space-6);
+  text-align: center;
+  border-radius: var(--a-radius);
+  background: var(--color-surface);
+  border: 1px dashed var(--a-line);
+  margin: var(--space-4) auto;
+  max-width: 420px;
+}
+.admin-shell .empty-warm .empty-icon {
+  width: 64px; height: 64px; border-radius: 50%;
+  background: var(--color-pistachio-tint);
+  display: grid; place-items: center;
+  color: var(--color-sage-dark);
+  margin-bottom: var(--space-4);
+  font-size: 32px;
+}
+.admin-shell .empty-warm h3 { margin: 0 0 var(--space-2); font-family: var(--font-display); font-size: var(--text-xl); font-weight: 600; letter-spacing: -0.01em; }
+.admin-shell .empty-warm p { margin: 0 0 var(--space-5); color: var(--color-text-muted); font-size: var(--text-sm); line-height: 1.5; }
+
+/* --- Skeletons ------------------------------------------------------------- */
+
+.sk-pulse {
+  position: relative;
+  overflow: hidden;
+  background: color-mix(in srgb, var(--color-border) 60%, #fff);
+  border-radius: var(--radius-sm);
+}
+.sk-pulse::after {
+  content: '';
+  position: absolute; inset: 0;
+  transform: translateX(-100%);
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--color-pistachio) 20%, #fff), transparent);
+  animation: sk-shimmer 1.6s ease infinite;
+}
+@keyframes sk-shimmer { 100% { transform: translateX(100%); } }
+
+.admin-shell .sk-card {
+  border: 1px solid var(--a-line);
+  border-radius: var(--a-radius);
+  background: #fff;
+  box-shadow: var(--a-shadow);
+  overflow: hidden;
+}
+.admin-shell .sk-card-media { height: 140px; background: var(--color-pistachio-tint); }
+.admin-shell .sk-card-body { padding: var(--space-4); }
+.admin-shell .sk-line { height: 14px; border-radius: 6px; background: var(--color-pistachio-tint); margin-bottom: var(--space-2); }
+.admin-shell .sk-line.short { width: 55%; }
+.admin-shell .sk-line.med { width: 80%; }
+.admin-shell .sk-line.long { width: 100%; }
+
+.admin-shell .data-table-wrap.loading,
+.admin-shell .table-wrap.loading {
+  position: relative;
+  overflow: hidden;
+}
+.admin-shell .sk-table-row {
+  display: table-row;
+  height: 52px;
+}
+.admin-shell .sk-table-cell {
+  display: table-cell;
+  height: 52px;
+  background: var(--color-pistachio-tint);
+  border-bottom: 1px solid var(--a-line);
+}
+.admin-shell .sk-table-cell.short { width: 30%; }
+.admin-shell .sk-table-cell.med { width: 55%; }
+.admin-shell .sk-table-cell.long { width: 100%; }
+
+/* --- Today dashboard tweaks ------------------------------------------------ */
+
+.today .empty-warm { margin: var(--space-4) 0; }
+
+/* --- Phone ----------------------------------------------------------------- */
+
+@media (max-width: 899px) {
+  .admin-shell .bulk-bar { flex-direction: column; align-items: stretch; }
+  .admin-shell .bulk-bar .bulk-actions { justify-content: space-between; }
+}
+
 /* --- Today dashboard ------------------------------------------------------- */
 
 .today .kpi-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: var(--space-4); margin-bottom: var(--space-6); }

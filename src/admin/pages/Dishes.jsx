@@ -14,9 +14,11 @@ export default function Dishes() {
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
   const [editing, setEditing] = useState(null);
+  const [inlineEdit, setInlineEdit] = useState(null);
   const [saving, setSaving] = useState(false);
   const [uploading, setUploading] = useState(null);
   const [deleteTarget, setDeleteTarget] = useState(null);
+  const [selected, setSelected] = useState(new Set());
   const { showToast } = useToast();
 
   const load = useCallback(async () => {
@@ -29,6 +31,19 @@ export default function Dishes() {
   }, []);
 
   useEffect(() => { load(); }, [load]);
+
+  const toggleSelect = (id) => {
+    setSelected((cur) => {
+      const next = new Set(cur);
+      if (next.has(id)) next.delete(id); else next.add(id);
+      return next;
+    });
+  };
+  const selectAll = (checked) => {
+    const ids = new Set(dishes.map((d) => d.id));
+    setSelected(checked ? ids : new Set());
+  };
+  const isSelected = (id) => selected.has(id);
 
   async function handleSave(e) {
     e.preventDefault();
@@ -59,8 +74,41 @@ export default function Dishes() {
     try {
       await deleteDish(deleteTarget.id);
       showToast('Dish deleted'); load();
+      setSelected((cur) => { cur.delete(deleteTarget.id); return new Set(cur); });
     } catch (err) { showToast(err?.message || 'Could not delete dish.', 'error'); }
     finally { setDeleteTarget(null); }
+  }
+
+  async function bulkToggleAvailable() {
+    const ids = [...selected];
+    if (ids.length === 0) return;
+    const dish = dishes.find((d) => d.id === ids[0]);
+    const next = dish ? !dish.is_available : false;
+    try {
+      await Promise.all(ids.map((id) => setDishAvailable(id, next)));
+      showToast(`${ids.length} dish${ids.length > 1 ? 'es' : ''} marked ${next ? 'available' : 'sold out'}`);
+      setSelected(new Set()); load();
+    } catch (err) { showToast(err?.message || 'Could not update dishes.', 'error'); }
+  }
+
+  async function bulkDelete() {
+    const ids = [...selected];
+    if (ids.length === 0 || !window.confirm(`Delete ${ids.length} selected dishes?`)) return;
+    try {
+      await Promise.all(ids.map((id) => deleteDish(id)));
+      showToast(`${ids.length} dish${ids.length > 1 ? 'es' : ''} deleted`);
+      setSelected(new Set()); load();
+    } catch (err) { showToast(err?.message || 'Could not delete dishes.', 'error'); }
+  }
+
+  async function inlineSave(dish, patch) {
+    setSaving(true);
+    try {
+      await saveDish({ ...dish, ...patch }, dish.id);
+      showToast(`${dish.name} updated`);
+      setInlineEdit(null);
+    } catch (err) { showToast(err?.message || 'Could not save.', 'error'); }
+    finally { setSaving(false); }
   }
 
   async function handleImage(e, dish) {
@@ -79,6 +127,13 @@ export default function Dishes() {
 
   const menuName = (id) => menus.find((m) => m.id === id)?.name || id;
 
+  const startInlineEdit = (e, dish) => {
+    e.stopPropagation();
+    setInlineEdit({ ...dish });
+  };
+
+  const hasSelection = selected.size > 0;
+
   if (loading) return (
     <div className="page page-shell">
       <div className="page-header"><h1>Dishes</h1><p className="page-sub">Add, edit and remove dishes per menu</p></div>
@@ -96,7 +151,7 @@ export default function Dishes() {
     <div className="page page-shell">
       <div className="page-header">
         <div><h1>Dishes</h1><p className="page-sub">Add, edit and remove dishes per menu</p></div>
-        <button className="btn btn-primary" onClick={() => setEditing({ ...emptyDish })}><Icon name="plus" size="16" style={{ marginRight: 6 }} /> Add dish</button>
+        <button className="btn btn-primary" onClick={() => { setEditing({ ...emptyDish }); setInlineEdit(null); }}><Icon name="plus" size="16" style={{ marginRight: 6 }} /> Add dish</button>
       </div>
 
       <ConfirmDialog open={!!deleteTarget} title="Delete dish?" message={`Delete "${deleteTarget?.name || "this item"}"? This cannot be undone.`} confirmLabel="Delete" cancelLabel="Keep" onConfirm={doDelete} onCancel={() => setDeleteTarget(null)} />
@@ -143,7 +198,7 @@ export default function Dishes() {
                     {editing.image_url ? <img src={editing.image_url} alt="preview" /> : <span className="image-preview-empty">No image</span>}
                   </div>
                   <input type="file" accept="image/jpeg,image/png,image/webp" onChange={(e) => handleImage(e, editing)} disabled={uploading === editing.id} />
-                  {uploading === editing.id && <span style={{ fontSize: '0.78rem', color: 'var(--color-text-muted)' }}>Uploading\u2026</span>}
+                  {uploading === editing.id && <span className="field-note">Uploading...</span>}
                 </div>
                 <input value={editing.image_url || ''} onChange={(e) => setEditing({ ...editing, image_url: e.target.value })} className="field-input" placeholder="or image URL" />
                 <span className="field-note">JPG, PNG or WEBP, max 5 MB. Auto-resized to 1200px.</span>
@@ -166,37 +221,78 @@ export default function Dishes() {
         </div>
       )}
 
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(240px, 100%), 1fr))', gap: 12 }}>
-        {dishes.map((d) => (
-          <div key={d.id} className="card" style={{ display: 'flex', flexDirection: 'column', gap: 8, overflow: 'hidden' }}>
-            <div className="dish-media" style={{ position: 'relative', aspectRatio: '4 / 3', overflow: 'hidden', background: 'var(--color-pistachio-tint)' }}>
-              {d.image_url ? <img src={d.image_url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : <div className="dish-photo-missing" style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Icon name="dishes" size="24" style={{ color: 'var(--color-sage)' }} /></div>}
-              {!d.is_available && <span className="soldout-badge" style={{ position: 'absolute', top: 8, left: 8, background: 'rgba(168, 67, 75, 0.9)', color: '#fff', fontSize: '0.7rem', fontWeight: 700, padding: '2px 8px', borderRadius: 'var(--radius-sm)', textTransform: 'uppercase' }}>Sold out</span>}
-              {d.is_featured && <span className="featured-badge" style={{ position: 'absolute', top: 8, right: 8, background: 'var(--color-ochre)', color: '#fff', fontSize: '0.7rem', fontWeight: 700, padding: '2px 8px', borderRadius: 'var(--radius-sm)', textTransform: 'uppercase' }}>Featured</span>}
-            </div>
-            <div style={{ padding: 10, display: 'flex', flexDirection: 'column', gap: 6 }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8 }}>
-                <div style={{ minWidth: 0 }}>
-                  <div style={{ fontWeight: 700, color: 'var(--color-ink)', fontSize: '0.95rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{d.name}</div>
-                  <div style={{ color: 'var(--color-text-muted)', fontSize: '0.8rem', marginTop: 2 }}>{menuName(d.menu_id)}</div>
-                </div>
-                <div style={{ fontWeight: 700, color: 'var(--color-ink)' }}>{Number(d.price).toFixed(2)}</div>
-              </div>
-              {d.tags && d.tags.length && <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-                {d.tags.map((t) => (
-                  <span key={t} style={{ fontSize: '0.7rem', color: 'var(--color-text-muted)', border: '1px solid var(--color-border)', padding: '2px 8px', borderRadius: '100px' }}>{t}</span>
-                ))}
-              </div>}
-              <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 6 }}>
-                <button className="btn btn-sm btn-outline" onClick={() => setDishAvailable(d.id, !d.is_available)}>{d.is_available ? 'Mark sold out' : 'Mark available'}</button>
-                {d.is_hidden ? <button className="btn btn-sm btn-outline" onClick={() => setDishAvailable(d.id, d.is_available)}>Unhide</button> : <button className="btn btn-sm btn-outline" onClick={() => setDishAvailable(d.id, d.is_available)}>Hide</button>}
-                <button className="btn btn-sm btn-outline" onClick={() => setEditing({ ...d, tags: Array.isArray(d.tags) ? d.tags.join(', ') : (d.tags || '') })}>Edit</button>
-                <button className="btn btn-sm btn-outline" onClick={() => setDeleteTarget(d)}>Delete</button>
-              </div>
-            </div>
+      {hasSelection && (
+        <div className="bulk-bar">
+          <span className="bulk-count">{selected.size} dish{selected.size > 1 ? 'es' : ''} selected</span>
+          <div className="bulk-actions">
+            <button className="btn btn-outline btn-sm" onClick={() => selectAll(false)}>Clear selection</button>
+            <button className="btn btn-primary btn-sm" onClick={bulkToggleAvailable}>{dishes.find((d) => selected.has(d.id))?.is_available ? 'Mark selected sold out' : 'Mark selected available'}</button>
+            <button className="btn btn-danger btn-sm" onClick={bulkDelete}>Delete selected</button>
           </div>
-        ))}
-        {dishes.length === 0 && <div style={{ gridColumn: '1 / -1' }}><AdminEmptyState title="No dishes yet" description="Add your first dish." /></div>}
+        </div>
+      )}
+
+      <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.85rem', color: 'var(--color-text-muted)', marginBottom: 20 }}>
+        <input type="checkbox" checked={selected.size === dishes.length && dishes.length > 0} onChange={(e) => selectAll(e.target.checked)} />
+        <span style={{ marginLeft: 6 }}>{selected.size === dishes.length && dishes.length > 0 ? 'Select none' : 'Select all visible'}</span>
+      </label>
+
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(min(240px, 100%), 1fr))', gap: 12 }}>
+        {dishes.map((d) => {
+          const isEdit = inlineEdit?.id === d.id;
+          return (
+            <div key={d.id} className={`card${isSelected(d.id) ? ' selected' : ''}`} style={{ display: 'flex', flexDirection: 'column', gap: 8, overflow: 'hidden', position: 'relative' }}>
+              <div className="dish-media" style={{ position: 'relative', aspectRatio: '4 / 3', overflow: 'hidden', background: 'var(--color-pistachio-tint)' }}>
+                {d.image_url ? <img src={d.image_url} alt="" style={{ width: '100%', height: '100%', objectFit: 'cover' }} /> : <div className="dish-photo-missing" style={{ width: '100%', height: '100%', display: 'flex', alignItems: 'center', justifyContent: 'center' }}><Icon name="dishes" size="24" style={{ color: 'var(--color-sage)' }} /></div>}
+                {!d.is_available && <span className="soldout-badge" style={{ position: 'absolute', top: 8, left: 8, background: 'rgba(168, 67, 75, 0.9)', color: '#fff', fontSize: '0.7rem', fontWeight: 700, padding: '2px 8px', borderRadius: 'var(--radius-sm)', textTransform: 'uppercase' }}>Sold out</span>}
+                {d.is_featured && <span className="featured-badge" style={{ position: 'absolute', top: 8, right: 8, background: 'var(--color-ochre)', color: '#fff', fontSize: '0.7rem', fontWeight: 700, padding: '2px 8px', borderRadius: 'var(--radius-sm)', textTransform: 'uppercase' }}>Featured</span>}
+                <input type="checkbox" style={{ position: 'absolute', top: 8, right: 8, zIndex: 10, width: 18, height: 18 }} checked={isSelected(d.id)} onChange={(e) => { e.stopPropagation(); toggleSelect(d.id); }} />
+              </div>
+              <div style={{ padding: 10, display: 'flex', flexDirection: 'column', gap: 6 }}>
+                {isEdit ? (
+                  <div style={{ display: 'flex', flexDirection: 'column', gap: 8 }}>
+                    <div style={{ display: 'flex', gap: 8 }}>
+                      <input className="inline-edit" value={d.name} onChange={(e) => setInlineEdit({ ...d, name: e.target.value })} />
+                      <input className="inline-edit" type="number" step="0.01" value={d.price === '' ? '' : d.price} onChange={(e) => setInlineEdit({ ...d, price: e.target.value })} />
+                    </div>
+                    <div style={{ display: 'flex', gap: 8 }}>
+                      <button className="btn btn-sm btn-primary" onClick={() => inlineSave(d, { name: d.name, price: Number(d.price || 0) })} disabled={saving}>Save</button>
+                      <button className="btn btn-sm btn-outline" onClick={() => setInlineEdit(null)}>Cancel</button>
+                    </div>
+                  </div>
+                ) : (
+                  <>
+                    <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'baseline', gap: 8 }}>
+                      <div style={{ minWidth: 0 }}>
+                        <div style={{ fontWeight: 700, color: 'var(--color-ink)', fontSize: '0.95rem', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', cursor: 'pointer', onClick: (e) => startInlineEdit(e, d) }}>{d.name}</div>
+                        <div style={{ color: 'var(--color-text-muted)', fontSize: '0.8rem', marginTop: 2 }}>{menuName(d.menu_id)}</div>
+                      </div>
+                      <div style={{ fontWeight: 700, color: 'var(--color-ink)' }}>{Number(d.price).toFixed(2)}</div>
+                    </div>
+                    {d.tags && d.tags.length && <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
+                      {d.tags.map((t) => (
+                        <span key={t} style={{ fontSize: '0.7rem', color: 'var(--color-text-muted)', border: '1px solid var(--color-border)', padding: '2px 8px', borderRadius: '100px' }}>{t}</span>
+                      ))}
+                    </div>}
+                    <div style={{ display: 'flex', flexWrap: 'wrap', gap: 8, marginTop: 6 }}>
+                      <button className="btn btn-sm btn-outline" onClick={(e) => { e.stopPropagation(); setDishAvailable(d.id, !d.is_available); }}>{d.is_available ? 'Mark sold out' : 'Mark available'}</button>
+                      {d.is_hidden ? <button className="btn btn-sm btn-outline" onClick={(e) => { e.stopPropagation(); setDishAvailable(d.id, d.is_available); }}>Unhide</button> : <button className="btn btn-sm btn-outline" onClick={(e) => { e.stopPropagation(); setDishAvailable(d.id, d.is_available); }}>Hide</button>}
+                      <button className="btn btn-sm btn-outline" onClick={(e) => { e.stopPropagation(); setInlineEdit({ ...d }); }}>Edit</button>
+                      <button className="btn btn-sm btn-outline" onClick={(e) => { e.stopPropagation(); setDeleteTarget(d); }}>Delete</button>
+                    </div>
+                  </>
+                )}
+              </div>
+            </div>
+          );
+        })}
+        {dishes.length === 0 && <div style={{ gridColumn: '1 / -1' }}>
+          <div className="empty-warm" style={{ margin: '0 auto' }}>
+            <div className="empty-icon"><Icon name="dishes" size="32" /></div>
+            <h3>No dishes yet</h3>
+            <p>Add your first dish so it shows up on the menu and the homepage.</p>
+          </div>
+        </div>}
       </div>
     </div>
   );

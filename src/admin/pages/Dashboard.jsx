@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
 import { fetchOrders } from '../services/admin';
 import { formatMoney, isTodayAccra } from '../../lib/format';
-import PageLoader from '../../lib/components/PageLoader';
+import { AdminSkeletonCards, AdminSkeletonText } from '../components/Skeletons';
 import StatusPill from '../../lib/components/StatusPill';
 
 export default function Dashboard() {
@@ -30,10 +30,22 @@ export default function Dashboard() {
 
   const revenueToday = useMemo(() => paidToday.reduce((sum, o) => sum + Number(o.total || 0), 0), [paidToday]);
 
-  if (loading) return <PageLoader />;
+  if (loading) return (
+    <div className="page dashboard-page">
+      <div className="page-header">
+        <div>
+          <h1>Dashboard</h1>
+          <p className="page-sub">Today at Pistachio Caf&eacute;</p>
+        </div>
+      </div>
+      <AdminSkeletonText width="30%" style={{ marginBottom: 20 }} />
+      <AdminSkeletonCards count={4} />
+      <AdminSkeletonCards count={4} />
+    </div>
+  );
   if (error) {
     return (
-      <div className="page">
+      <div className="page dashboard-page">
         <div className="page-header"><h1>Dashboard</h1></div>
         <p className="empty-state">Could not load dashboard. <button className="btn btn-outline" onClick={load}>Try again</button></p>
       </div>
@@ -71,7 +83,11 @@ export default function Dashboard() {
       <div className="section">
         <h2 className="section-title">Recent orders</h2>
         {orders.length === 0 ? (
-          <p className="empty-state">No orders yet.</p>
+          <div className="empty-warm" style={{ margin: '20 auto', padding: 30, border: 0, background: 'none' }}>
+            <div className="empty-icon" style={{ width: 40, height: 40, fontSize: 24 }}>&#10022;</div>
+            <h3 style={{ fontSize: '0.95rem', marginBottom: 6 }}>No orders yet</h3>
+            <p className="cell-muted" style={{ fontSize: '0.85rem' }}>Orders placed on the website will show up here.</p>
+          </div>
         ) : (
           <table className="data-table">
             <thead>

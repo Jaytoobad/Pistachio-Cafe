@@ -38,6 +38,76 @@ function playNewOrderSound(muted) {
   setTimeout(() => tone({ frequency: 1318.51, duration: 220 }), 120);
 }
 
+function SkeletonOrders() {
+  return (
+    <div className="page page-shell">
+      <div className="page-header"><h1>Orders</h1><p className="page-sub">Manage orders and delivery</p></div>
+      <div className="filters" style={{ marginBottom: 24 }}>
+        <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.85rem', color: 'var(--color-text-muted)' }}>
+          Status <select style={{ padding: '4px 8px', border: '1px solid var(--color-border)', borderRadius: 'var(--radius-sm)', background: '#fff' }}>
+            {[...Array(6)].map((_, i) => <option key={i} value={i}>&mdash;</option>)}
+          </select>
+        </label>
+        <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.85rem', color: 'var(--color-text-muted)' }}>
+          Search <input style={{ padding: '4px 8px', border: '1px solid var(--color-border)', borderRadius: 'var(--radius-sm)', background: '#fff' }} />
+        </label>
+      </div>
+      <div className="orders-tabs" style={{ marginBottom: 12, borderBottom: '1px solid var(--color-border)', overflowX: 'auto' }}>
+        <div style={{ display: 'flex', gap: 0, padding: '10px 0 8px' }}>
+          <button style={{ padding: '10px 16px', border: 'none', background: 'transparent', fontSize: '0.9rem', cursor: 'pointer', fontWeight: 600, color: 'var(--color-text-muted)' }}>Board</button>
+          <button style={{ padding: '10px 16px', border: 'none', background: 'transparent', fontSize: '0.9rem', cursor: 'pointer', fontWeight: 600, color: 'var(--color-text-muted)' }}>History</button>
+        </div>
+      </div>
+      <div className="kanban-board">
+        {COLUMNS.map((key) => (
+          <div key={key} className="kanban-col">
+            <div className="kanban-head">
+              <span style={{ fontSize: '0.85rem', fontWeight: 700, letterSpacing: '0.08em', textTransform: 'uppercase', color: 'var(--color-text-muted)' }}>&mdash;</span>
+              <span style={{ fontSize: '0.75rem', fontWeight: 500, color: 'var(--color-text-muted)' }}>&mdash;</span>
+            </div>
+            <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 8 }}>
+              {[...Array(4)].map((_, i) => (
+                <div key={i} className="order-card sk-pulse" style={{ height: 150, marginBottom: 8 }}>
+                  <div className="sk-line short" style={{ marginBottom: 10 }} />
+                  <div className="sk-line med" style={{ marginBottom: 6 }} />
+                  <div className="sk-line short" />
+                </div>
+              ))}
+              <div className="col-empty sk-pulse" style={{ height: 40 }} />
+            </div>
+          </div>
+        ))}
+      </div>
+      <div style={{ marginTop: 24, borderTop: '1px solid var(--color-border)', paddingTop: 16 }}>
+        <h2 style={{ fontSize: '0.9rem', color: 'var(--color-text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 10 }}>History</h2>
+        <div className="data-table-wrap loading">
+          <table className="data-table">
+            <thead>
+              <tr>
+                {[...Array(8)].map((_, i) => <th key={i}><div className="sk-line med" style={{ height: 14 }} /></th>)}
+              </tr>
+            </thead>
+            <tbody>
+              {[...Array(5)].map((_, r) => (
+                <tr key={r} className="sk-table-row">
+                  <td className="sk-table-cell short" />
+                  <td className="sk-table-cell med" />
+                  <td className="sk-table-cell short" />
+                  <td className="sk-table-cell short" />
+                  <td className="sk-table-cell short" />
+                  <td className="sk-table-cell short" />
+                  <td className="sk-table-cell short" />
+                  <td className="sk-table-cell short" />
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 export default function Orders() {
   const navigate = useNavigate();
   const { showToast } = useToast();
@@ -50,6 +120,7 @@ export default function Orders() {
   const [flashing, setFlashing] = useState(false);
   const [confirm, setConfirm] = useState(null);
   const [drawer, setDrawer] = useState({ open: false, id: null });
+  const [selected, setSelected] = useState(new Set());
   const channelRef = useRef(null);
   const badgeRef = useRef(null);
 
@@ -92,6 +163,19 @@ export default function Orders() {
     return () => supabase.removeChannel(channel);
   }, [muted, orders.length, showToast]);
 
+  const toggleSelect = (id) => {
+    setSelected((cur) => {
+      const next = new Set(cur);
+      if (next.has(id)) next.delete(id); else next.add(id);
+      return next;
+    });
+  };
+  const selectAll = (checked) => {
+    const ids = new Set(filtered.map((o) => o.id));
+    setSelected(checked ? ids : new Set());
+  };
+  const isSelected = (id) => selected.has(id);
+
   const filtered = orders.filter((o) => {
     if (statusFilter !== 'all' && o.status !== statusFilter) return false;
     const term = search.toLowerCase().trim();
@@ -113,6 +197,36 @@ export default function Orders() {
     }
   };
 
+  const bulkAdvance = async () => {
+    const ids = [...selected];
+    if (ids.length === 0) return;
+    try {
+      await Promise.all(ids.map((id) => {
+        const order = orders.find((o) => o.id === id);
+        const next = order && NEXT_STATUS[order.status];
+        return next ? updateOrderStatus(id, next, `Bulk moved to ${STATUS_LABELS[next]}`) : Promise.resolve();
+      }));
+      showToast(`${ids.length} order${ids.length > 1 ? 's' : ''} moved ahead`);
+      setSelected(new Set());
+      load();
+    } catch (err) {
+      showToast(err?.message || 'Could not update orders.', 'error');
+    }
+  };
+
+  const bulkCancel = async () => {
+    const ids = [...selected];
+    if (ids.length === 0 || !window.confirm(`Cancel ${ids.length} selected orders?`)) return;
+    try {
+      await Promise.all(ids.map((id) => cancelOrder(id, 'Bulk cancelled from orders board.')));
+      showToast(`${ids.length} order${ids.length > 1 ? 's' : ''} cancelled`);
+      setSelected(new Set());
+      load();
+    } catch (err) {
+      showToast(err?.message || 'Could not cancel orders.', 'error');
+    }
+  };
+
   const handleCancel = async () => {
     if (!confirm) return;
     try {
@@ -126,18 +240,15 @@ export default function Orders() {
 
   const openDrawer = (id) => setDrawer({ open: true, id });
 
-  if (loading) return (
-    <div className="page page-shell">
-      <div className="page-header"><h1>Orders</h1><p className="page-sub">Manage orders and delivery</p></div>
-      <div style={{ padding: 40 }}><div className="sk-text" style={{ width: 120, height: 16 }} /></div>
-    </div>
-  );
+  if (loading) return <SkeletonOrders />;
   if (loadError) return (
     <div className="page page-shell">
       <div className="page-header"><h1>Orders</h1><p className="page-sub">Manage orders and delivery</p></div>
       <AdminErrorState message="Could not load orders." onRetry={load} />
     </div>
   );
+
+  const hasSelection = selected.size > 0;
 
   return (
     <div className="page page-shell">
@@ -154,7 +265,22 @@ export default function Orders() {
         confirmLabel="Cancel order" cancelLabel="Keep" onConfirm={handleCancel} onCancel={() => setConfirm(null)} />
       <OrderDrawer open={drawer.open} onClose={() => setDrawer({ open: false, id: null })} orderId={drawer.id} />
 
+      {hasSelection && (
+        <div className="bulk-bar">
+          <span className="bulk-count">{selected.size} order{selected.size > 1 ? 's' : ''} selected</span>
+          <div className="bulk-actions">
+            <button className="btn btn-outline btn-sm" onClick={() => selectAll(false)}>Clear selection</button>
+            <button className="btn btn-primary btn-sm" onClick={bulkAdvance} disabled={activeOrders.filter((o) => selected.has(o.id)).length === 0}>Advance selected</button>
+            <button className="btn btn-danger btn-sm" onClick={bulkCancel}>Cancel selected</button>
+          </div>
+        </div>
+      )}
+
       <div className="filters">
+        <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.85rem', color: 'var(--color-text-muted)' }}>
+          <input type="checkbox" checked={selected.size === filtered.length && filtered.length > 0} onChange={(e) => selectAll(e.target.checked)} />
+          <span style={{ marginLeft: 6 }}>{selected.size === filtered.length && filtered.length > 0 ? 'Select none' : 'Select all visible'}</span>
+        </label>
         <label style={{ display: 'flex', alignItems: 'center', gap: 8, fontSize: '0.85rem', color: 'var(--color-text-muted)' }}>
           Status <select value={statusFilter} onChange={(e) => setStatusFilter(e.target.value)} style={{ padding: '4px 8px', border: '1px solid var(--color-border)', borderRadius: 'var(--radius-sm)', background: '#fff' }}>
             <option value="all">All statuses</option>
@@ -186,8 +312,9 @@ export default function Orders() {
               </div>
               <div style={{ flex: 1, display: 'flex', flexDirection: 'column', gap: 8 }}>
                 {colOrders.map((order) => (
-                  <div key={order.id} className="order-card" onClick={() => openDrawer(order.id)}>
-                    <div className="order-card-head">
+                  <div key={order.id} className={`order-card${isSelected(order.id) ? ' selected' : ''}`} onClick={(e) => { e.stopPropagation(); toggleSelect(order.id); }}>
+                    <div style={{ display: 'flex', alignItems: 'center', gap: 6, marginBottom: 6 }}>
+                      <input type="checkbox" checked={isSelected(order.id)} onChange={() => toggleSelect(order.id)} style={{ width: 18, height: 18 }} />
                       <span className="order-code">{order.order_code}</span>
                       <span className="pill" style={{ background: order.payment_status === 'paid' ? '#E8F0E4' : '#F1ECE9', color: order.payment_status === 'paid' ? 'var(--color-success)' : '#6B5F5A' }}>{order.payment_status === 'paid' ? 'Paid' : 'Pending'}</span>
                     </div>
@@ -216,7 +343,13 @@ export default function Orders() {
           );
         })}
       </div>
-      {activeOrders.length === 0 && <p className="empty-state" style={{ textAlign: 'center', padding: 20 }}>No active orders.</p>}
+      {activeOrders.length === 0 && (
+        <div className="empty-warm">
+          <div className="empty-icon"><Icon name="orders" size="32" /></div>
+          <h3>No active orders right now</h3>
+          <p>Everything that came in today has been handed off. New paid orders will appear here as they come in.</p>
+        </div>
+      )}
 
       <div style={{ marginTop: 24, borderTop: '1px solid var(--color-border)', paddingTop: 16 }}>
         <h2 style={{ fontSize: '0.9rem', color: 'var(--color-text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 10 }}>History</h2>
@@ -233,7 +366,7 @@ export default function Orders() {
             <thead><tr><th>Order</th><th>Customer</th><th>Phone</th><th>Items</th><th>Total</th><th>Status</th><th>Placed</th><th>Actions</th></tr></thead>
             <tbody>
               {historyOrders.map((o) => (
-                <tr key={o.id}>
+                <tr key={o.id} className={isSelected(o.id) ? 'selected' : ''} onClick={(e) => { if (e.target.tagName !== 'BUTTON') toggleSelect(o.id); }}>
                   <td className="cell-primary">{o.order_code}</td>
                   <td>{o.customer_name}</td>
                   <td>{o.phone}</td>
@@ -247,7 +380,11 @@ export default function Orders() {
                 </tr>
               ))}
               {historyOrders.length === 0 && (
-                <tr><td colSpan={8} className="empty-state" style={{ padding: 30, textAlign: 'center' }}>No history yet.</td></tr>
+                <tr><td colSpan={8}><div className="empty-warm" style={{ margin: 0, padding: 30, border: 0, background: 'none' }}>
+                  <div className="empty-icon" style={{ width: 40, height: 40, fontSize: 24 }}><Icon name="report" size="20" /></div>
+                  <h3 style={{ fontSize: '0.95rem' }}>No history yet</h3>
+                  <p style={{ fontSize: '0.85rem', margin: 0 }}>Completed and cancelled orders will show here.</p>
+                </div></td></tr>
               )}
             </tbody>
           </table>
