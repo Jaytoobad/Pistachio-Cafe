@@ -22,6 +22,7 @@ export default function Events() {
   const [events, setEvents] = useState([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
+  const [loadErrorMessage, setLoadErrorMessage] = useState(null);
   const [editing, setEditing] = useState(null);
   const [errors, setErrors] = useState({});
   const [saving, setSaving] = useState(false);
@@ -30,8 +31,8 @@ export default function Events() {
   const { showToast } = useToast();
 
   const load = useCallback(async () => {
-    setLoading(true); setLoadError(false);
-    try { setEvents(await fetchEvents()); } catch { setLoadError(true); } finally { setLoading(false); }
+    setLoading(true); setLoadError(false); setLoadErrorMessage(null);
+    try { setEvents(await fetchEvents()); } catch (err) { setLoadError(true); setLoadErrorMessage(err?.message || 'Events could not be loaded.'); } finally { setLoading(false); }
   }, []);
   useEffect(() => { load(); }, [load]);
 
@@ -97,7 +98,7 @@ export default function Events() {
   if (loading) return <PageLoader />;
   if (loadError) return (
     <div className="page page-shell">
-      <AdminErrorState message="Events could not be loaded. If you have not created the events table yet, run supabase/optional/20261128_events.sql first." onRetry={load} />
+      <AdminErrorState message={loadErrorMessage || 'Events could not be loaded.'} onRetry={load} />
     </div>
   );
 
