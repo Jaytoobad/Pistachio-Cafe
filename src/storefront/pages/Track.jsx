@@ -93,6 +93,7 @@ export default function Track() {
         <p className="sf-hero-eyebrow">{TRACK_ORDER_PAGE.eyebrow}</p>
         <h1 className="text-charcoal font-serif">{TRACK_ORDER_PAGE.heading}</h1>
         <p className="text-muted text-sm">{TRACK_ORDER_PAGE.intro}</p>
+        <img src="/images/track-order-hero.jpg" alt="Pistachio Caf&eacute; pickup order" className="track-illustration" />
       </div>
       <form className="track-form" onSubmit={handleSearch}>
         <label htmlFor="track-code">{TRACK_ORDER_PAGE.codeLabel}</label>
