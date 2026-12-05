@@ -150,7 +150,7 @@ export default function Home() {
 
   // Customer favourites: randomly select up to four dishes from the redesigned
   // menu so the section stays fresh on every visit.
-  const availableDishes = dishes.filter((d) => d.is_available !== false && !d.is_hidden);
+  const availableDishes = dishes.filter((d) => d && d.is_available !== false && !d.is_hidden);
   const shuffled = [...availableDishes].sort(() => 0.5 - Math.random());
   const featured = shuffled.slice(0, 4);
 

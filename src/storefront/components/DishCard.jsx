@@ -31,6 +31,7 @@ function badgesFor(dish) {
 // `variants` (optional) is a list of { dish, label } size choices. The card
 // shows the chosen size's price and adds that exact dish to the cart.
 export default function DishCard({ dish, variants = null, sizeLabel = null, displayName = null, onAdd, onQuickView }) {
+  if (!dish || !dish.id) return null;
   const { items, updateQty, remove } = useCart();
   const [photoBroken, setPhotoBroken] = useState(false);
   const [chosen, setChosen] = useState(0);

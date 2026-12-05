@@ -17,6 +17,7 @@ export function groupDishes(dishes) {
   const entries = [];
   const byBase = new Map();
   dishes.forEach((dish) => {
+    if (!dish) return;
     const { base, size } = splitSize(dish.name);
     const key = `${dish.menu_id}::${base}`;
     if (size && byBase.has(key)) {

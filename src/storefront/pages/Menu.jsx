@@ -45,7 +45,7 @@ export default function Menu() {
 
   const q = query.trim().toLowerCase();
   const visibleDishes = useMemo(
-    () => dishes.filter((d) => !q || `${d.name} ${d.description || ''}`.toLowerCase().includes(q)),
+    () => dishes.filter((d) => d && (!q || `${d.name} ${d.description || ''}`.toLowerCase().includes(q))),
     [dishes, q],
   );
 
