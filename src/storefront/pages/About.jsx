@@ -21,7 +21,7 @@ export default function About() {
             </div>
           </div>
           <figure className="about-photo">
-            <img src={IMAGES.story} alt="Pistachio Cafe coffee cups served with a cookie and pistachios." loading="lazy" />
+            <img src={IMAGES.story} alt="Pistachio Cafe coffee cups served with a cookie and pistachios." loading="eager" />
           </figure>
         </div>
       </section>

@@ -44,15 +44,15 @@ export default function Hero({ status, todayHours }) {
 
       <div className="px-hero-inner">
         <div className="px-arch" aria-hidden="true">
-          <img
-            className="px-arch-img"
-            src={IMAGES.heroSecond}
-            alt=""
-            width="768"
-            height="768"
-            fetchPriority="high"
-            decoding="async"
-          />
+            <img
+              className="px-arch-img"
+              src={IMAGES.heroSecond}
+              alt=""
+              width="768"
+              height="768"
+              fetchPriority="high"
+              loading="eager"
+            />
         </div>
 
         <div className="px-hero-copy">
