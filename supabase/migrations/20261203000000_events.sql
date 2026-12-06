@@ -21,18 +21,27 @@ create table if not exists public.events (
 
 alter table public.events enable row level security;
 
+-- Table-level access so the anon/authenticated roles can reach the RLS policies.
+grant select on public.events to anon;
+grant select on public.events to authenticated;
+
 -- Visitors only ever see events that were published (including ones later marked
 -- completed or cancelled, so the page can say so). Drafts stay private.
+drop policy if exists "events_public_read" on public.events;
 create policy "events_public_read"
   on public.events
   for select
+  to public
   using (status in ('published', 'completed', 'cancelled'));
 
--- Active staff can read and manage everything, the same rule the riders table uses.
+-- Active staff can read and manage everything via the SECURITY DEFINER is_staff()
+-- function (bypasses the staff table's own RLS, which caused a nested-RLS 403).
+drop policy if exists "events_staff_all" on public.events;
 create policy "events_staff_all"
   on public.events
   for all
-  using (exists (select 1 from public.staff s where s.user_id = auth.uid() and s.is_active = true))
-  with check (exists (select 1 from public.staff s where s.user_id = auth.uid() and s.is_active = true));
+  to public
+  using (public.is_staff())
+  with check (public.is_staff());
 
 create index if not exists events_starts_at_idx on public.events (starts_at);
