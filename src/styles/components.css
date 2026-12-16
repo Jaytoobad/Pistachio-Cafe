@@ -2302,6 +2302,39 @@
   }
 }
 
+.visit-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-6);
+  align-items: start;
+}
+
+.visit-image {
+  margin-top: var(--space-2);
+}
+
+.visit-illustration {
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  display: block;
+  margin: 0 auto;
+}
+
+@media (min-width: 1024px) {
+  .visit-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(300px, 440px);
+    gap: var(--space-10);
+  }
+  .visit-image {
+    margin-top: 0;
+  }
+  .visit-illustration {
+    margin: 0;
+    max-width: none;
+  }
+}
+
 .sf-whatsapp-fab {
   position: fixed;
   right: 16px;
