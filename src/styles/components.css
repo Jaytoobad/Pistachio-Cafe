@@ -1066,6 +1066,168 @@
   gap: var(--space-3);
 }
 
+/* --- Dish detail modal (tap to view dish image + price + description) --- */
+
+.dish-detail-media {
+  aspect-ratio: 4 / 3;
+  width: 100%;
+  overflow: hidden;
+  border-radius: var(--radius-md);
+  background: var(--color-pistachio-tint);
+  margin-bottom: var(--space-4);
+}
+
+.dish-detail-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  display: block;
+}
+
+.dish-detail-photo-missing {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--color-text-muted);
+}
+
+.dish-detail-name {
+  margin: 0 0 var(--space-2);
+  font-size: var(--text-xl);
+  line-height: 1.2;
+}
+
+.dish-detail-price {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--color-charcoal);
+}
+
+.dish-detail-desc {
+  margin: 0 0 var(--space-6);
+  color: var(--color-text-muted);
+  line-height: 1.55;
+}
+
+.dish-detail-sizes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+
+.dish-size {
+  flex: 0 0 auto;
+  padding: 8px 14px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  font-weight: 500;
+  cursor: pointer;
+}
+
+.dish-size.is-active {
+  border-color: var(--color-primary);
+  background: var(--color-primary);
+  color: #fff;
+}
+
+.dish-size-label {
+  display: block;
+  font-size: var(--text-sm);
+}
+
+.dish-size-price {
+  display: block;
+  font-size: var(--text-xs);
+  opacity: 0.85;
+}
+
+.dish-detail-qty {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-bottom: var(--space-6);
+}
+
+.dish-detail-qty label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.dish-detail-qty-controls {
+  display: inline-flex;
+  gap: 4px;
+}
+
+.dish-detail-qty-controls button {
+  width: var(--tap-min);
+  height: var(--tap-min);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.dish-detail-qty-controls button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.dish-detail-qty-value {
+  min-width: 20px;
+  text-align: center;
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.dish-detail-field {
+  margin-bottom: var(--space-6);
+}
+
+.dish-detail-field label {
+  display: block;
+  margin-bottom: var(--space-2);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-muted);
+}
+
+.dish-detail-field textarea {
+  width: 100%;
+  min-height: 80px;
+  padding: var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: var(--color-cream);
+  color: var(--color-ink);
+  font-family: var(--font-body);
+  font-size: var(--text-sm);
+  resize: vertical;
+}
+
+.dish-detail-add {
+  width: 100%;
+  padding: var(--space-4);
+  font-size: var(--text-base);
+  font-weight: 600;
+}
+
+.dish-detail-add:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
 .modal {
   position: relative;
   width: 100%;
