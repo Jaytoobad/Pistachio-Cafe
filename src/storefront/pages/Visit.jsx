@@ -35,7 +35,7 @@ export default function Visit() {
             </div>
 
             <div className="visit-image">
-              <img src="/images/track-order-hero.jpg" alt="Pistachio Caf&eacute; visit" className="visit-illustration" />
+              <img src="/images/visit-illustration.webp" alt="Pistachio Caf&eacute; visit" className="visit-illustration" />
             </div>
           </div>
         </div>
