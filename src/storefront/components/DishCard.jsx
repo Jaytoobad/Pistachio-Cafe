@@ -30,7 +30,8 @@ function badgesFor(dish) {
 
 // `variants` (optional) is a list of { dish, label } size choices. The card
 // shows the chosen size's price and adds that exact dish to the cart.
-export default function DishCard({ dish, variants = null, sizeLabel = null, displayName = null, onAdd, onQuickView }) {
+// `compact` renders a single row (photo, name, price, add) for phone menus.
+export default function DishCard({ dish, variants = null, sizeLabel = null, displayName = null, onAdd, onQuickView, compact = false }) {
   if (!dish || !dish.id) return null;
   const { items, updateQty, remove } = useCart();
   const [photoBroken, setPhotoBroken] = useState(false);
@@ -83,7 +84,7 @@ export default function DishCard({ dish, variants = null, sizeLabel = null, disp
   ) : null;
 
   return (
-    <article className={`dish-card${soldOut ? ' dish-card--soldout' : ''}`}>
+    <article className={`dish-card${compact ? ' dish-card--compact' : ''}${soldOut ? ' dish-card--soldout' : ''}`}>
       {onQuickView ? (
         <button type="button" className="dish-media" onClick={() => onQuickView(active)} aria-label={`See details for ${name}`}>
           {photo}
@@ -95,9 +96,9 @@ export default function DishCard({ dish, variants = null, sizeLabel = null, disp
 
       <div className="dish-body">
         <h3 className="dish-name">{name}</h3>
-        {active.description && <p className="dish-desc">{active.description}</p>}
+        {active.description && !compact && <p className="dish-desc">{active.description}</p>}
 
-        {variants && (
+        {variants && !compact && (
           <div className="dish-sizes" role="radiogroup" aria-label={`Size for ${name}`}>
             {variants.map((variant, index) => (
               <button
