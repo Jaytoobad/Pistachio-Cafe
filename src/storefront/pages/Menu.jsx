@@ -33,6 +33,7 @@ export default function Menu() {
   const [query, setQuery] = useState('');
   const [quickView, setQuickView] = useState(null);
   const tabsRef = useRef(null);
+  const [activeTab, setActiveTab] = useState('all');
 
   const { dishes } = useDishes(null);
   const { menus } = useMenus();
@@ -61,6 +62,7 @@ export default function Menu() {
     const next = new URLSearchParams(searchParams);
     if (slug === 'all') next.delete('category'); else next.set('category', slug);
     setSearchParams(next, { replace: true });
+    setActiveTab(slug);
   };
 
   // Keep the active tab in view on small screens.
@@ -68,6 +70,23 @@ export default function Menu() {
     const active = tabsRef.current && tabsRef.current.querySelector('[aria-pressed="true"]');
     if (active && active.scrollIntoView) active.scrollIntoView({ inline: 'center', block: 'nearest', behavior: 'smooth' });
   }, [category]);
+
+  // Track scrolling: highlight the category tab whose section is in view.
+  useEffect(() => {
+    if (category !== 'all') return undefined;
+    const observer = new window.IntersectionObserver((entries) => {
+      const visible = entries
+        .filter((e) => e.isIntersecting)
+        .sort((a, b) => b.boundingClientRect.y - a.boundingClientRect.y)[0];
+      if (visible) {
+        const slug = visible.target.id.replace(/^menu-/, '');
+        if (slug && activeTab !== slug) setActiveTab(slug);
+      }
+    }, { rootMargin: '-20% 0px -65% 0px', threshold: 0 });
+    const ids = sortedMenus.map((m) => `menu-${m.slug}`);
+    ids.forEach((id) => { const el = document.getElementById(id); if (el) observer.observe(el); });
+    return () => observer.disconnect();
+  }, [category, sortedMenus, activeTab]);
 
   const addToCart = (d, qty) => {
     add({ id: d.id, name: d.name, price: d.price, image_url: d.image_url || null }, qty);
@@ -92,9 +111,9 @@ export default function Menu() {
       <div className="menu-toolbar">
         <div className="container menu-toolbar-inner">
           <div className="menu-tabs" ref={tabsRef} role="group" aria-label="Menu categories">
-            <button type="button" className="filter-pill" aria-pressed={category === 'all'} onClick={() => choose('all')}>All</button>
+            <button type="button" className="filter-pill" aria-pressed={activeTab === 'all'} onClick={() => choose('all')}>All</button>
             {sortedMenus.map((m) => (
-              <button key={m.id} type="button" className="filter-pill" aria-pressed={category === m.slug} onClick={() => choose(m.slug)}>{m.name}</button>
+              <button key={m.id} type="button" className="filter-pill" aria-pressed={activeTab === m.slug} onClick={() => choose(m.slug)}>{m.name}</button>
             ))}
           </div>
           <label className="menu-search">
@@ -125,6 +144,7 @@ export default function Menu() {
                     displayName={entry.variants || entry.sizeLabel ? entry.base : null}
                     onAdd={addToCart}
                     onQuickView={setQuickView}
+                    compact
                   />
                 ))}
                 {entries.length === 0 && PISTACHIO_IN_STORE.filter((x) => x.name && IN_STORE_BY_SLUG[menu.slug] && x.menu_id === `m-${menu.slug}`).map((item) => (
@@ -154,7 +174,7 @@ export default function Menu() {
             <div className="sticky-count">{count} {count === 1 ? 'item' : 'items'}</div>
             <div className="sticky-total">{formatMoney(subtotal)}</div>
           </div>
-          <Link to="/cart" className="btn btn-accent sticky-btn">View cart</Link>
+          <Link to="/cart" className="btn btn-accent sticky-btn">View order</Link>
         </div>
       )}
     </div>

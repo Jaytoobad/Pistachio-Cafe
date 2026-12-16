@@ -268,7 +268,7 @@ export default function PistachioSeeds() {
 
     const small = window.innerWidth < 700;
     const weak = (navigator.hardwareConcurrency || 8) <= 4;
-    const count = small ? 9 : weak ? 12 : SEEDS.length;
+    const count = small ? 4 : weak ? 12 : SEEDS.length;
 
     import('three')
       .then((THREE) => {

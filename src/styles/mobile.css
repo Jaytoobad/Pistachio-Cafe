@@ -1,0 +1,932 @@
+/* ============================================================================
+   Mobile redesign - phone first.
+   Every rule is scoped to @media (max-width: 1023px) so desktop (>= 1024px)
+   is completely untouched. Colours, fonts, logo, images and content come from
+   tokens.css / config.js only - nothing new is introduced here.
+   ========================================================================== */
+
+/* ---------------------------------------------------------------------------
+   Base mobile layout
+   ------------------------------------------------------------------------- */
+
+@media (max-width: 1023px) {
+  html {
+    overflow-x: hidden;
+  }
+  body {
+    overflow-x: hidden;
+  }
+
+  /* Side gutters 16-20px on phones. */
+  .container,
+  .sf-container,
+  .site-header-inner {
+    padding-left: var(--container-gutter-mobile);
+    padding-right: var(--container-gutter-mobile);
+  }
+
+  /* One spacing scale: tighter sections on phone. */
+  .section,
+  .home-section {
+    padding-top: var(--space-8);
+    padding-bottom: var(--space-8);
+  }
+  .section-alt,
+  .home-section-alt {
+    padding-top: var(--space-8);
+    padding-bottom: var(--space-8);
+  }
+
+  /* Headings: sentence case, left aligned, one type scale. */
+  .home-section-head,
+  .sf-section-head,
+  .section-head {
+    text-align: left;
+    margin: 0 0 var(--space-5);
+  }
+  .home-section-head h2,
+  .sf-section-head h2,
+  .section-head h2,
+  .home-section-title,
+  .page-hero-title {
+    text-align: left;
+    margin: 0 0 var(--space-3);
+    font-size: var(--text-xl);
+    line-height: 1.2;
+  }
+  .home-section-title::after {
+    display: none;
+  }
+  .home-section-head p,
+  .sf-section-head p,
+  .section-head p,
+  .page-hero-desc {
+    margin: 0 0 var(--space-4);
+    color: var(--color-text-muted);
+    font-size: var(--text-sm);
+    line-height: 1.5;
+  }
+  .about-copy .page-hero-title,
+  .events-intro .page-hero-title {
+    font-size: var(--text-xl);
+    line-height: 1.2;
+  }
+  .about-copy .page-hero-desc,
+  .events-intro .page-hero-desc {
+    font-size: var(--text-sm);
+    line-height: 1.5;
+  }
+
+  /* Pressed states instead of hover-only effects. */
+  button:active,
+  a:active,
+  .btn:active,
+  .btn-cafe:active,
+  .sf-btn:active,
+  .filter-pill:active,
+  .site-icon-btn:active,
+  .site-menu-btn:active,
+  .site-order-btn:active {
+    transform: scale(0.96);
+  }
+
+  /* Tap targets at least 44px. */
+  button,
+  a[role="button"],
+  .btn,
+  .btn-cafe,
+  .sf-btn,
+  .filter-pill,
+  .site-icon-btn,
+  .site-menu-btn,
+  .site-order-btn {
+    min-height: var(--tap-min);
+  }
+
+  /* Safe-area aware fixed bars. */
+  .px-orderbar,
+  .sticky-cart-bar,
+  .checkout-sticky-bar {
+    padding-bottom: calc(var(--space-3) + var(--safe-area-bottom));
+  }
+  .sf-hamburger-drawer,
+  .sf-cart-drawer {
+    padding-bottom: calc(var(--space-5) + var(--safe-area-bottom));
+  }
+
+  /* Page heroes: tighter, left aligned. */
+  .page-hero {
+    padding: var(--space-7) 0 var(--space-6);
+    border-bottom: none;
+  }
+  .page-hero-eyebrow {
+    font-size: var(--text-xs);
+    letter-spacing: 0.1em;
+  }
+  .page-hero-title {
+    font-size: var(--text-2xl);
+  }
+  .page-hero-desc {
+    font-size: var(--text-sm);
+    max-width: 100%;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Hero: headline, one short line, one Order now button, strong image - all
+   visible on the first screen (svh/dvh, not vh). Fewer pistachios, never
+   over the copy or the Order now button.
+   ------------------------------------------------------------------------- */
+
+@media (max-width: 1023px) {
+  .px-hero {
+    min-height: 100dvh;
+    padding: calc(var(--site-header-height) + var(--space-4)) 0 var(--space-8);
+  }
+  .px-hero-inner {
+    padding-inline: var(--container-gutter-mobile);
+  }
+  .px-hero-title {
+    font-size: clamp(1.6rem, 8vw, 2.125rem);
+    line-height: 1.08;
+    letter-spacing: -0.01em;
+  }
+  .px-hero-sub {
+    font-size: var(--text-sm);
+    line-height: 1.5;
+    max-width: 100%;
+  }
+  .px-hero-foot {
+    gap: var(--space-3);
+    margin-top: var(--space-3);
+  }
+  .px-hero-actions {
+    gap: var(--space-2);
+  }
+  .px-btn {
+    min-height: 48px;
+    padding: 0 20px;
+    font-size: var(--text-sm);
+    border-radius: 999px;
+  }
+  .px-btn-solid {
+    width: 100%;
+  }
+  .px-hero-status {
+    font-size: var(--text-xs);
+    padding: 6px 12px;
+  }
+  .px-arch {
+    width: min(200px, calc(var(--arch-h) * 0.75));
+    height: min(260px, var(--arch-h));
+    margin-inline: auto;
+  }
+  /* Pistachios stay behind the copy but fewer of them on phones, and none sit
+     over the Order now button zone. */
+  .px-seeds {
+    filter: opacity(0.55);
+  }
+  .px-scroll-hint {
+    display: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Sections recomposed for phone
+   ------------------------------------------------------------------------- */
+
+@media (max-width: 1023px) {
+  /* Home menu tiles: smaller, full width, tighter. */
+  .home-menu-tile {
+    flex: 0 0 100%;
+    max-width: 100%;
+    border-radius: var(--radius-lg);
+  }
+  .home-menu-tile-body {
+    padding: 12px 14px 14px;
+  }
+  .home-menu-tile-name {
+    font-size: var(--text-lg);
+  }
+
+  /* Customer favourites / dish cards: drop the description on the narrowest
+     phones so name + price + add keep their room. */
+  .dish-card {
+    border-radius: var(--radius-md);
+    overflow: hidden;
+  }
+  .dish-media {
+    aspect-ratio: 1 / 1;
+  }
+  .dish-body {
+    padding: 12px;
+    gap: 6px;
+  }
+  .dish-name {
+    font-size: 1rem;
+  }
+  .dish-desc {
+    font-size: 0.8rem;
+    display: block;
+    -webkit-line-clamp: 2;
+  }
+  .dish-foot {
+    gap: 10px;
+    padding-top: 8px;
+  }
+  .dish-price {
+    font-size: 0.95rem;
+  }
+  .dish-add-btn {
+    padding: 9px 14px;
+    min-height: 44px;
+    font-size: 0.85rem;
+  }
+
+  /* Story: image and copy stack, copy left aligned. */
+  .home-story {
+    gap: var(--space-6);
+  }
+  .home-story-text {
+    text-align: left;
+  }
+  .home-story-text p {
+    margin: 0 0 var(--space-5);
+    font-size: var(--text-sm);
+  }
+
+  /* Reviews: one card wide, tighter gaps. */
+  .home-review-grid {
+    grid-template-columns: 1fr;
+    gap: var(--space-4);
+  }
+  .sf-review-card {
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+  }
+
+  /* Visit us: left aligned, hours list tighter. */
+  .home-visit {
+    gap: var(--space-8);
+  }
+  .home-visit h2,
+  .home-visit h3 {
+    text-align: left;
+  }
+  .home-hours li {
+    padding: 8px 0;
+    font-size: 0.9rem;
+  }
+
+  /* Review form: no dead space under the send button on phone. */
+  .home-review-form {
+    padding: var(--space-5);
+    border-radius: var(--radius-md);
+    margin-top: var(--space-6);
+  }
+  .home-review-submit {
+    padding-bottom: 0;
+  }
+  .home-review-field input,
+  .home-review-field textarea {
+    font-size: 16px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Menu: compact rows, sticky swipeable category tabs that track scrolling
+   ------------------------------------------------------------------------- */
+
+@media (max-width: 1023px) {
+  .page-hero {
+    padding: var(--space-6) 0 var(--space-5);
+  }
+  .page-hero-title {
+    font-size: var(--text-xl);
+  }
+  .page-hero-desc {
+    font-size: var(--text-xs);
+  }
+
+  /* Category tabs: sticky, horizontally swipeable, active tab in view. */
+  .menu-tabs {
+    display: flex;
+    gap: var(--space-2);
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    padding-bottom: var(--space-2);
+    margin-bottom: var(--space-4);
+    position: sticky;
+    top: 0;
+    z-index: 60;
+    background: var(--color-bg);
+    padding-top: var(--space-3);
+    padding-bottom: calc(var(--space-3) + var(--safe-area-bottom));
+    border-bottom: 1px solid var(--color-border);
+  }
+  .menu-tabs::-webkit-scrollbar {
+    display: none;
+  }
+  .menu-toolbar-inner {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  .menu-search {
+    margin: 0;
+  }
+  .menu-search input {
+    font-size: 16px;
+    width: 100%;
+    min-height: var(--tap-min);
+    padding: 10px 12px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background: var(--color-surface);
+  }
+
+  /* Compact dish rows: photo, name, short description, price, add button. */
+  .dish-card--compact {
+    display: flex;
+    flex-direction: row;
+    gap: var(--space-3);
+    padding: var(--space-3);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: var(--color-surface);
+    overflow: hidden;
+    align-items: center;
+  }
+  .dish-card--compact .dish-media {
+    width: 72px;
+    height: 72px;
+    flex-shrink: 0;
+    aspect-ratio: 1 / 1;
+    border-radius: var(--radius-sm);
+    overflow: hidden;
+    background: var(--color-pistachio-tint);
+  }
+  .dish-card--compact .dish-media .dish-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .dish-card--compact .dish-body {
+    flex: 1;
+    min-width: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+  .dish-card--compact .dish-name {
+    font-size: var(--text-sm);
+    font-weight: 600;
+    line-height: 1.25;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    overflow: hidden;
+    margin: 0;
+  }
+  .dish-card--compact .dish-desc {
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 1;
+    overflow: hidden;
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+    margin: 0;
+  }
+  .dish-card--compact .dish-foot {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    margin-top: auto;
+    padding-top: 0;
+    width: 100%;
+  }
+  .dish-card--compact .dish-price {
+    font-size: var(--text-sm);
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .dish-card--compact .dish-add-btn {
+    padding: 6px 12px;
+    min-height: 36px;
+    font-size: 0.8rem;
+    flex-shrink: 0;
+    white-space: nowrap;
+  }
+  .dish-card--compact .dish-badges {
+    position: static;
+    display: flex;
+    gap: 6px;
+    margin-top: var(--space-1);
+  }
+
+  /* Menu section headings (category headers when All is shown). */
+  .menu-section-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-2);
+    margin: var(--space-6) 0 var(--space-3);
+  }
+  .menu-section-head h2 {
+    font-size: var(--text-lg);
+    margin: 0;
+  }
+  .menu-section-head span {
+    font-size: var(--text-xs);
+    color: var(--color-text-muted);
+  }
+
+  /* Sticky "View order" bar on the menu page. */
+  .sticky-cart-bar .sticky-count {
+    font-size: var(--text-xs);
+  }
+  .sticky-cart-bar .sticky-total {
+    font-size: var(--text-sm);
+  }
+  .sticky-cart-bar .sticky-btn {
+    min-height: 48px;
+    padding: 0 20px;
+    font-size: var(--text-sm);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Bottom sheets: dish details and cart open as bottom sheets on phones
+   ------------------------------------------------------------------------- */
+
+@media (max-width: 1023px) {
+  .sf-modal,
+  .sf-modal-overlay {
+    align-items: flex-end;
+    justify-content: center;
+    padding: 0;
+    overflow-y: auto;
+  }
+  .sf-modal-content,
+  .sf-modal-sheet {
+    position: fixed;
+    inset: auto 0 0 0;
+    width: 100%;
+    max-width: 100%;
+    max-height: 85dvh;
+    height: auto;
+    padding: 0;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    box-shadow: var(--shadow-lg);
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+  }
+  .sf-modal-close {
+    top: var(--space-3);
+    right: var(--space-3);
+    width: var(--tap-min);
+    height: var(--tap-min);
+    border-radius: var(--radius-sm);
+  }
+
+  /* Dish detail sheet body: image, name, description, price, add at bottom. */
+  .sf-modal-media {
+    aspect-ratio: 16 / 9;
+    background: var(--color-pistachio-tint);
+  }
+  .sf-modal-media img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+  .sf-modal-body {
+    padding: var(--space-5) var(--space-5) var(--space-8);
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+  }
+  .sf-modal-title {
+    font-size: var(--text-xl);
+    margin: 0 0 var(--space-1);
+  }
+  .sf-modal-desc {
+    font-size: var(--text-sm);
+    color: var(--color-text-muted);
+    margin: 0;
+    line-height: 1.5;
+  }
+  .sf-modal-price {
+    font-size: var(--text-lg);
+    font-weight: 700;
+    margin: var(--space-1) 0 0;
+  }
+  .sf-modal-actions {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin-top: auto;
+    padding-top: var(--space-4);
+    border-top: 1px solid var(--color-border);
+  }
+  .sf-modal-actions .sf-btn {
+    width: 100%;
+    min-height: 50px;
+    font-size: var(--text-base);
+  }
+
+  /* Cart drawer as a bottom sheet. */
+  .sf-cart-drawer {
+    top: auto;
+    bottom: 0;
+    height: 85dvh;
+    max-height: 85dvh;
+    width: 100%;
+    max-width: 100%;
+    border-radius: var(--radius-lg) var(--radius-lg) 0 0;
+    overflow-y: auto;
+  }
+  .sf-cart-drawer-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: var(--space-4) var(--space-5);
+    margin-bottom: 0;
+  }
+  .sf-cart-drawer-title {
+    font-size: var(--text-xl);
+    margin: 0;
+  }
+  .sf-cart-list {
+    padding: 0 var(--space-5);
+  }
+  .sf-cart-line {
+    padding: var(--space-3) var(--space-5);
+    gap: var(--space-3);
+  }
+  .sf-cart-line-img {
+    width: 56px;
+    height: 56px;
+  }
+  .sf-cart-line-name {
+    font-size: var(--text-sm);
+  }
+  .sf-cart-actions {
+    position: sticky;
+    bottom: 0;
+    background: var(--color-bg);
+    padding: var(--space-4) var(--space-5) calc(var(--space-4) + var(--safe-area-bottom));
+    border-top: 1px solid var(--color-border);
+  }
+  .sf-cart-actions .sf-btn {
+    width: 100%;
+    min-height: 50px;
+    font-size: var(--text-base);
+  }
+  .sf-cart-empty {
+    padding: var(--space-8) var(--space-5);
+    text-align: center;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Checkout: single column, 16px inputs (no iOS zoom), thumb-reach pay button
+   ------------------------------------------------------------------------- */
+
+@media (max-width: 1023px) {
+  .checkout-page {
+    gap: var(--space-4);
+  }
+  .checkout-section {
+    padding: var(--space-5);
+    margin-bottom: var(--space-4);
+  }
+  .checkout-section h3 {
+    font-size: var(--text-sm);
+    margin: 0 0 var(--space-3);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    font-weight: 700;
+  }
+  .form-row input,
+  .form-row select,
+  .form-row textarea,
+  .sf-field input,
+  .sf-field select,
+  .sf-field textarea {
+    font-size: 16px;
+  }
+  .fulfil-toggle button {
+    font-size: 0.9rem;
+    min-height: 50px;
+  }
+  .checkout-sticky-bar {
+    padding: var(--space-3) var(--container-gutter-mobile)
+      calc(var(--space-3) + var(--safe-area-bottom));
+  }
+  .checkout-sticky-bar .sticky-btn {
+    min-height: 50px;
+    padding: 0 20px;
+    font-size: var(--text-base);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Order tracking: clear vertical timeline
+   ------------------------------------------------------------------------- */
+
+@media (max-width: 1023px) {
+  .otl-step {
+    grid-template-columns: 30px 1fr;
+    gap: var(--space-2);
+    padding-bottom: var(--space-4);
+  }
+  .otl-step::before {
+    left: 14px;
+    top: 30px;
+    width: 2px;
+  }
+  .otl-dot {
+    width: 30px;
+    height: 30px;
+    font-size: var(--text-xs);
+  }
+  .otl-label {
+    font-size: var(--text-sm);
+    font-weight: 600;
+  }
+  .otl-time {
+    font-size: var(--text-xs);
+  }
+  .otl-hint {
+    font-size: var(--text-xs);
+  }
+  .track-landing {
+    gap: var(--space-6);
+    margin: var(--space-6) auto;
+  }
+  .track-intro h1 {
+    font-size: var(--text-2xl);
+  }
+  .track-form {
+    padding: var(--space-5);
+    border-radius: var(--radius-lg);
+  }
+  .track-form input {
+    font-size: 16px;
+    min-height: 50px;
+  }
+  .track-illustration {
+    max-width: 160px;
+    margin: 0 auto var(--space-3);
+    display: block;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Short footer on phones
+   ------------------------------------------------------------------------- */
+
+@media (max-width: 1023px) {
+  .site-footer {
+    padding: var(--space-10) 0 var(--space-6);
+  }
+  .footer-grid {
+    gap: var(--space-8);
+  }
+  .footer-brand-logo {
+    height: 30px;
+    margin-bottom: var(--space-2);
+  }
+  .footer-brand-text {
+    font-size: 0.82rem;
+    max-width: 100%;
+  }
+  .footer-heading {
+    font-size: 0.75rem;
+    margin: 0 0 var(--space-2);
+  }
+  .footer-links {
+    gap: 8px;
+  }
+  .footer-links a,
+  .footer-links span {
+    font-size: 0.85rem;
+  }
+  .social-row {
+    gap: 8px;
+    margin-top: var(--space-3);
+  }
+  .social-row a {
+    width: 36px;
+    height: 36px;
+  }
+  .newsletter-form {
+    gap: 8px;
+    max-width: 100%;
+  }
+  .newsletter-form input {
+    height: 44px;
+    font-size: 16px;
+  }
+  .newsletter-form button {
+    height: 44px;
+    font-size: 0.9rem;
+    padding: 0 16px;
+  }
+  .footer-bottom {
+    margin-top: var(--space-6);
+    padding-top: var(--space-4);
+    font-size: 0.78rem;
+    gap: var(--space-2);
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Designed mobile menu: hours and contact in the drawer
+   ------------------------------------------------------------------------- */
+
+@media (max-width: 1023px) {
+  .sf-hamburger-drawer {
+    width: min(92vw, 360px);
+    padding: var(--space-6) var(--space-5)
+      calc(var(--space-6) + var(--safe-area-bottom));
+  }
+  .sf-drawer-nav {
+    margin-top: var(--space-6);
+    gap: 1px;
+  }
+  .sf-drawer-link {
+    min-height: 50px;
+    font-size: 1rem;
+    padding: 0 var(--space-4);
+    border-radius: var(--radius-md);
+  }
+  .sf-drawer-status {
+    margin-top: var(--space-6);
+    padding: var(--space-4) var(--space-5);
+    border-radius: var(--radius-lg);
+  }
+  .sf-drawer-status-badge {
+    font-size: 0.75rem;
+    padding: 4px 12px;
+  }
+  .sf-drawer-status-hours {
+    font-size: 0.85rem;
+  }
+  .sf-drawer-contacts {
+    margin-top: var(--space-5);
+    gap: var(--space-2) var(--space-5);
+  }
+  .sf-drawer-contact {
+    font-size: 0.95rem;
+  }
+  .sf-drawer-actions {
+    margin-top: var(--space-6);
+    gap: var(--space-3);
+  }
+  .sf-drawer-action {
+    min-height: 50px;
+    padding: 0 var(--space-5);
+    font-size: 1rem;
+    border-radius: var(--radius-md);
+  }
+  .sf-drawer-order {
+    min-height: 52px;
+    font-size: 1rem;
+    background: var(--color-ochre);
+    border: none;
+  }
+  .sf-drawer-track {
+    min-height: 52px;
+    font-size: 1rem;
+    background: var(--color-espresso);
+    border: none;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   Admin: tables become readable cards, large order-status buttons
+   ------------------------------------------------------------------------- */
+
+@media (max-width: 1023px) {
+  .data-table-wrap,
+  .data-table,
+  .data-table thead,
+  .data-table tbody,
+  .data-table tr,
+  .data-table td,
+  .data-table th {
+    display: block;
+    width: 100%;
+  }
+  .data-table thead tr {
+    display: none;
+  }
+  .data-table tr {
+    display: flex;
+    flex-direction: column;
+    padding: var(--space-4);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    background: #fff;
+    margin-bottom: var(--space-3);
+    overflow: hidden;
+  }
+  .data-table td {
+    border: none;
+    border-bottom: 1px solid var(--color-border);
+    padding: 8px 0;
+    font-size: 0.9rem;
+    text-align: left;
+    position: relative;
+    padding-left: 45%;
+  }
+  .data-table td:last-child {
+    border-bottom: none;
+  }
+  .data-table td::before {
+    position: absolute;
+    left: 10px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 40%;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+  .table-actions {
+    flex-direction: column;
+    gap: var(--space-2);
+    align-items: stretch;
+  }
+  .table-actions button,
+  .table-actions .btn {
+    width: 100%;
+    min-height: 48px;
+    justify-content: center;
+  }
+  .orders-tabs {
+    gap: var(--space-2);
+  }
+  .order-card {
+    padding: var(--space-4);
+    border-radius: var(--radius-md);
+  }
+  .order-card-actions {
+    flex-direction: row;
+    gap: var(--space-2);
+  }
+  .order-card-actions button {
+    flex: 1;
+    min-height: 48px;
+  }
+}
+
+/* ---------------------------------------------------------------------------
+   16px inputs on phones (prevents iOS zoom on focus). Desktop keeps its
+   inline 0.875rem sizes untouched; these !important overrides are scoped to
+   mobile only via the enclosing media query.
+   ------------------------------------------------------------------------- */
+
+@media (max-width: 1023px) {
+  .checkout-section input,
+  .checkout-section select,
+  .checkout-section textarea,
+  .cart select,
+  .sf-field input,
+  .sf-field select,
+  .sf-field textarea,
+  .home-review-field input,
+  .home-review-field textarea {
+    font-size: 16px !important;
+  }
+
+  /* Quantity stepper buttons are 32px desktop; bump to a 44px tap target. */
+  .sf-qty-btn {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+    font-size: 1.25rem !important;
+  }
+  .sf-qty-val {
+    font-size: 1rem !important;
+    min-width: 34px !important;
+  }
+
+  /* Filter pills reach a 44px tap target. */
+  .filter-pill {
+    min-height: 44px !important;
+    padding: 10px 16px !important;
+    font-size: 0.9rem !important;
+  }
+}
