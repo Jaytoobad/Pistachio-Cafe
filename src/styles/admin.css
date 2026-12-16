@@ -666,7 +666,7 @@
 .today { padding-bottom: calc(var(--space-12) + var(--safe-area-bottom)); }
 
 /* Cormorant's old-style figures read badly in numbers, so figures use the body font. */
-.kpi-value, .tcard-total, .rank b, .tb-count { font-family: var(--font-body); font-weight: 700; letter-spacing: -0.02em; }
+.kpi-value, .tcard-total, .rank b, .tb-count { font-family: var(--font-body); font-weight: 700; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
 .kpi-value { font-size: var(--text-2xl); }
 .kpi { min-width: 0; }
 .kpi-value { font-size: clamp(1.2rem, 1.5vw, 1.6rem); white-space: nowrap; }
