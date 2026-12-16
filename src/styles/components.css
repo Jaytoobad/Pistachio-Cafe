@@ -2138,7 +2138,7 @@
 
 .track-intro h1 {
   margin-bottom: var(--space-3);
-  font-size: var(--text-4xl);
+  font-size: var(--text-3xl);
 }
 
 .track-intro > p:not(.sf-hero-eyebrow) {
