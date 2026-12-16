@@ -36,6 +36,19 @@ export default function About() {
           <Link to="/events" className="btn btn-outline">See cafe events</Link>
         </div>
       </section>
+
+      <section className="section">
+        <div className="container cafe-gallery">
+          <h2 className="home-section-title">Moments at Pistachio</h2>
+          <div className="cafe-gallery-grid">
+            {IMAGES.cafePhotos.map((src, i) => (
+              <figure key={i} className="cafe-gallery-item">
+                <img src={src} alt="Customers enjoying time at Pistachio Cafe." loading="lazy" />
+              </figure>
+            ))}
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

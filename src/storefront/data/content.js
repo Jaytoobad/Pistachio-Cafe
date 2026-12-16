@@ -92,10 +92,10 @@ export const ABOUT_HERO = {
 // The story card under the about hero.
 export const ABOUT_STORY = {
   title: 'A neighbourhood table, done with care',
-  body: 'At Pistachio Cafe, a good day can begin with a cup of coffee and breakfast, turn into a long brunch, or find its sweet finish with dessert. Our cafe in Spintex brings these moments together in one welcoming neighbourhood spot.',
-  body2: 'Coffee, breakfast, brunch, desserts and shisha each have their place on the menu. Whether you are stopping in for a quick pick-up or settling in with friends, we want your visit to feel relaxed and thoughtfully made.',
-  body3: 'Most of our plates are prepared to order. That can mean a little extra time at the table, and it is part of serving food fresh. If you are on the way, order ahead for pickup or choose delivery across Accra.',
-  body4: 'When the weekend arrives, we keep the doors open later. We also host paint-and-sip evenings and other get-togethers, giving the neighbourhood another reason to share a table. At every hour, our aim is simple: good food, warm service and a cup worth coming back for.',
+  body: 'Pistachio Cafe is a neighbourhood kitchen in Spintex, Accra, built around one simple idea: a place where you can slow down and be looked after. From breakfast through brunch, coffee and desserts to shisha through the evening, we keep the doors open so there is always a seat for you.',
+  body2: 'Most of our plates are prepared to order. That can mean a little extra time at the table, and it is part of serving food fresh. Whether you are stopping in for a quick pick-up coffee or settling in with friends over brunch, we want your visit to feel relaxed and thoughtfully made.',
+  body3: 'Coffee, breakfast, brunch, desserts and shisha each have their place on the menu. Our kitchen stays open through the day, and at the weekend we stay open late, hosting paint-and-sip evenings and other get-togethers that give the neighbourhood another reason to share a table.',
+  body4: 'When we serve our clients, we aim for three things. First, food that tastes like it was made for someone you care about - fresh, unhurried and honest. Second, warm service that remembers your name and your usual order. And third, a space that feels like it belongs to the neighbourhood, whether you are here alone with a book or with a whole table of friends. That is the cup worth coming back for.',
 };
 
 export const EVENTS_PAGE = {

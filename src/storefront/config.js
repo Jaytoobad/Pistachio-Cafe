@@ -134,6 +134,8 @@ export const IMAGES = {
   heroCoffee: '/images/hero-coffee-beans.jpg',
   // Story photo for the home page.
   story: '/images/about/story-cafe.jpg',
+  // Home page "Our story" section image - one of the new cafe photos.
+  homeStory: '/images/cafe/cafe-1.webp',
   // TODO: final about image
   about: '/images/about-marble-bag.jpg',
   // TODO: final menu imagery
@@ -142,6 +144,13 @@ export const IMAGES = {
   // Generic dish placeholder when a dish has no image_url.
   // TODO: final placeholder asset
   placeholder: '/images/placeholder-cup-pistachios.jpg',
+  // Cafe interior and customer photos for the Our Story page.
+  cafePhotos: [
+    '/images/cafe/cafe-2.webp',
+    '/images/cafe/cafe-3.webp',
+    '/images/cafe/cafe-4.webp',
+    '/images/cafe/cafe-5.webp',
+  ],
 };
 
 // Menu section photos live in /public/images/menus as <slug>.jpg. Only the

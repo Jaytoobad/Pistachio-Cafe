@@ -60,7 +60,7 @@ export default function Home() {
   const todayIndex = now.getDay();
   const todayHours = hoursForDay(todayIndex);
 
-  const storyPhoto = imageExists(IMAGES.story) ? IMAGES.story : null;
+  const storyPhoto = imageExists(IMAGES.homeStory) ? IMAGES.homeStory : null;
   const menuCarouselRef = useRef(null);
 
   // Sections fade up as they scroll into view. The hidden state is only applied
