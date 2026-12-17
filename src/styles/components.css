@@ -2588,12 +2588,6 @@
   font-size: 0.85rem;
 }
 
-.cart-item-price {
-  font-size: var(--text-sm);
-  color: var(--color-text-muted);
-  white-space: nowrap;
-}
-
 .cart-item-remove {
   position: absolute;
   bottom: var(--space-3);
