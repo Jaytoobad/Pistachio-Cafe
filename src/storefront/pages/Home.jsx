@@ -1,15 +1,9 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  BRAND,
-  CONTACT,
-  DAY_LABELS,
-  HAS_PHONE,
-  HAS_WHATSAPP,
   IMAGES,
   MENU_SECTION_IMAGES,
   accraNow,
-  formatClock,
   hoursForDay,
 } from '../config';
 import {
@@ -18,7 +12,6 @@ import {
   HOME_MENU,
   HOME_REVIEWS,
   HOME_STORY,
-  HOME_VISIT,
 } from '../data/content';
 import { useCart } from '../context/CartContext';
 import { useToast } from '../../lib/context/ToastContext';
@@ -37,7 +30,6 @@ import StarRating from '../components/StarRating';
 import useDocumentTitle from '../../lib/hooks/useDocumentTitle';
 
 // Monday first, then Sunday last, the way a cafe hours board reads.
-const HOURS_ORDER = [1, 2, 3, 4, 5, 6, 0];
 
 export default function Home() {
   useDocumentTitle('Pistachio Caf\u00e9 \u2014 Breakfast, brunch and dessert in Spintex');
@@ -156,17 +148,6 @@ export default function Home() {
 
   // Only approved reviews, and only the ones with a quote to read.
   const visibleReviews = reviews.filter((review) => String(review.comment || '').trim());
-
-  const hoursRows = HOURS_ORDER.map((dayIndex) => {
-    const hours = hoursForDay(dayIndex);
-    return {
-      dayIndex,
-      label: DAY_LABELS[dayIndex],
-      open: formatClock(hours.open),
-      close: formatClock(hours.close),
-      isToday: dayIndex === todayIndex,
-    };
-  });
 
   const handleAdd = (dish, qty) => {
     add({ id: dish.id, name: dish.name, price: dish.price, image_url: dish.image_url || null }, qty);
@@ -355,49 +336,6 @@ export default function Home() {
               </button>
             </div>
           </form>
-        </div>
-      </section>
-
-      {/* 6. Visit us */}
-      <section className="home-section" aria-labelledby="home-visit-title">
-        <div className="container home-visit">
-          <div className="home-visit-address">
-            <h2 id="home-visit-title" className="home-section-title">{HOME_VISIT.heading}</h2>
-            <h3 className="home-section-title">{HOME_VISIT.addressHeading}</h3>
-            <p>{CONTACT.address}</p>
-            <p className="home-visit-actions">
-              <a href={CONTACT.mapsUrl} target="_blank" rel="noopener noreferrer" className="btn-cafe btn-cafe-primary">
-                {HOME_VISIT.directions}
-              </a>
-              <a href={BRAND.instagramUrl} target="_blank" rel="noopener noreferrer" className="home-visit-link">
-                {HOME_VISIT.instagram}
-              </a>
-              {HAS_PHONE && (
-                <a href={`tel:${CONTACT.phone.replace(/\s/g, '')}`} className="home-visit-link">
-                  {CONTACT.phone}
-                </a>
-              )}
-              {HAS_WHATSAPP && (
-                <a href={`https://wa.me/${CONTACT.whatsapp}`} target="_blank" rel="noopener noreferrer" className="home-visit-link">
-                  WhatsApp
-                </a>
-              )}
-            </p>
-          </div>
-
-          <div className="home-visit-hours">
-            <h3 className="home-section-title">{HOME_VISIT.hoursHeading}</h3>
-            <ul className="home-hours">
-              {hoursRows.map((row) => (
-                <li key={row.dayIndex} className={row.isToday ? 'home-hours-today' : undefined}>
-                  <span className="home-hours-day">{row.label}</span>
-                  <span className="home-hours-time">
-                    {row.open}&ndash;{row.close}
-                  </span>
-                </li>
-              ))}
-            </ul>
-          </div>
         </div>
       </section>
 

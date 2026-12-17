@@ -265,19 +265,6 @@
     border-radius: var(--radius-md);
   }
 
-  /* Visit us: left aligned, hours list tighter. */
-  .home-visit {
-    gap: var(--space-8);
-  }
-  .home-visit h2,
-  .home-visit h3 {
-    text-align: left;
-  }
-  .home-hours li {
-    padding: 8px 0;
-    font-size: 0.9rem;
-  }
-
   /* Review form: no dead space under the send button on phone. */
   .home-review-form {
     padding: var(--space-5);

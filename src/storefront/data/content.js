@@ -72,15 +72,6 @@ export const HOME_REVIEWS = {
   error: 'We could not send your review just now. Please try again.',
 };
 
-// The "Visit us" section.
-export const HOME_VISIT = {
-  heading: 'Visit us',
-  addressHeading: 'Where we are',
-  hoursHeading: 'When we are open',
-  directions: 'Get directions',
-  instagram: 'Instagram',
-};
-
 // --- About ------------------------------------------------------------------
 
 export const ABOUT_HERO = {
