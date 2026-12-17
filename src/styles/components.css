@@ -2589,8 +2589,8 @@
 }
 
 .cart-item-price {
-  font-family: var(--font-display);
-  font-weight: 700;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
   white-space: nowrap;
 }
 
@@ -2615,7 +2615,7 @@
   font-size: var(--text-base);
   white-space: nowrap;
   margin-left: auto;
-  align-self: center;
+  align-self: flex-start;
 }
 
 @media (max-width: 1023px) {

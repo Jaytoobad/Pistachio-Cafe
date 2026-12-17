@@ -95,7 +95,7 @@ export default function Cart() {
                           +
                         </button>
                       </div>
-                      <span className="cart-item-price">{formatMoney(item.price)}</span>
+                      <span className="cart-item-price">{formatMoney(item.price)} each</span>
                     </div>
                   </div>
                   <button
