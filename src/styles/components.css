@@ -5217,72 +5217,10 @@
   display: block;
 }
 
-/* --- Cafe gallery slider controls (mobile slideshow) --- */
+/* --- Cafe gallery slider wrapper --- */
 
 .cafe-gallery-slider {
   display: block;
-}
-
-.cafe-gallery-slider-prev,
-.cafe-gallery-slider-next {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  width: var(--tap-min);
-  height: var(--tap-min);
-  border: 1px solid var(--color-border);
-  border-radius: 50%;
-  background: var(--color-surface);
-  color: var(--color-ink);
-  cursor: pointer;
-  flex-shrink: 0;
-}
-
-.cafe-gallery-slider-prev:hover:not(:disabled),
-.cafe-gallery-slider-next:hover:not(:disabled) {
-  border-color: var(--color-sage);
-  background: var(--color-pistachio-tint);
-}
-
-.cafe-gallery-slider-prev:disabled,
-.cafe-gallery-slider-next:disabled {
-  opacity: 0.45;
-  cursor: not-allowed;
-  border-color: var(--color-border);
-}
-
-.cafe-gallery-slider-pagination {
-  display: flex;
-  justify-content: center;
-  gap: 6px;
-  margin-top: var(--space-3);
-}
-
-.cafe-gallery-slider-dot {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  border: none;
-  background: var(--color-border);
-  padding: 0;
-  cursor: pointer;
-}
-
-.cafe-gallery-slider-dot--active {
-  background: var(--color-ink);
-}
-
-.cafe-gallery-slider-dot:focus-visible {
-  outline: 2px solid var(--color-ochre);
-  outline-offset: 2px;
-}
-
-@media (min-width: 1024px) {
-  .cafe-gallery-slider-prev,
-  .cafe-gallery-slider-next,
-  .cafe-gallery-slider-pagination {
-    display: none;
-  }
 }
 
 .events-layout {

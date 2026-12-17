@@ -1,47 +1,29 @@
-import React, { useCallback, useRef, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 import { IMAGES } from '../config';
 import { ABOUT_HERO, ABOUT_STORY } from '../data/content';
 import Seo from '../components/Seo';
 
 export default function About() {
-  const galleryRef = useRef(null);
+  const timerRef = useRef(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const prefersReduced = typeof window !== 'undefined' && window.matchMedia('(prefers-reduced-motion: reduce)');
-  const scrollBehavior = prefersReduced?.matches ? 'auto' : 'smooth';
-
+  const isReduced = prefersReduced?.matches;
   const slideCount = IMAGES.cafePhotos.length;
 
-  const scrollToSlide = useCallback((index) => {
-    const track = galleryRef.current;
-    if (!track) return;
-    const slide = track.querySelector('.cafe-gallery-item');
-    if (!slide) return;
-    const gap = Number.parseFloat(window.getComputedStyle(track).gap || '0') || 0;
-    const step = slide.getBoundingClientRect().width + gap;
-    track.scrollTo({ left: Math.max(0, Math.min(index, slideCount - 1)) * step, behavior: scrollBehavior });
-  }, [slideCount, scrollBehavior]);
+  const goTo = (index) => {
+    setActiveIndex(((index % slideCount) + slideCount) % slideCount);
+  };
 
-  const onScroll = useCallback(() => {
-    const track = galleryRef.current;
-    if (!track) return;
-    const slide = track.querySelector('.cafe-gallery-item');
-    if (!slide) return;
-    const gap = Number.parseFloat(window.getComputedStyle(track).gap || '0') || 0;
-    const step = slide.getBoundingClientRect().width + gap;
-    const index = Math.round(track.scrollLeft / step);
-    setActiveIndex((current) => {
-      const next = Math.max(0, Math.min(slideCount - 1, index));
-      return next === current ? current : next;
-    });
-  }, [slideCount]);
-
-  const goTo = useCallback((index) => {
-    setActiveIndex(index);
-    scrollToSlide(index);
-  }, [scrollToSlide]);
-  const goPrev = useCallback(() => goTo(activeIndex - 1), [activeIndex, goTo]);
-  const goNext = useCallback(() => goTo(activeIndex + 1), [activeIndex, goTo]);
+  useEffect(() => {
+    if (isReduced) return;
+    timerRef.current = setInterval(() => {
+      goTo((activeIndex + 1) % slideCount);
+    }, 5000);
+    return () => {
+      if (timerRef.current) clearInterval(timerRef.current);
+    };
+  }, [activeIndex, slideCount, isReduced]);
   return (
     <div>
       <Seo title="About Us | Pistachio Cafe" description="About Pistachio Cafe in Spintex, Accra." />
@@ -78,46 +60,16 @@ export default function About() {
         <div className="container cafe-gallery">
           <h2 className="home-section-title">Moments at Pistachio</h2>
           <div className="cafe-gallery-slider">
-            <button
-              type="button"
-              className="cafe-gallery-slider-prev"
-              aria-label="Previous image"
-              disabled={activeIndex === 0}
-              onClick={goPrev}
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="m15 18-6-6 6-6" />
-              </svg>
-            </button>
-            <div className="cafe-gallery-grid" ref={galleryRef} onScroll={onScroll}>
+            <div className="cafe-gallery-grid">
               {IMAGES.cafePhotos.map((src, i) => (
-                <figure key={i} className="cafe-gallery-item">
-                  <img src={src} alt="Customers enjoying time at Pistachio Cafe." loading={i === 0 ? 'eager' : 'lazy'} />
+                <figure
+                  key={i}
+                  className={`cafe-gallery-item${i === activeIndex ? ' cafe-gallery-item--active' : ''}`}
+                >
+                  <img src={src} alt="Customers enjoying time at Pistachio Cafe." loading="eager" />
                 </figure>
               ))}
             </div>
-            <button
-              type="button"
-              className="cafe-gallery-slider-next"
-              aria-label="Next image"
-              disabled={activeIndex === slideCount - 1}
-              onClick={goNext}
-            >
-              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="m9 18 6-6-6-6" />
-              </svg>
-            </button>
-          </div>
-          <div className="cafe-gallery-slider-pagination" aria-hidden="true">
-            {IMAGES.cafePhotos.map((_, i) => (
-              <button
-                key={i}
-                type="button"
-                className={`cafe-gallery-slider-dot${i === activeIndex ? ' cafe-gallery-slider-dot--active' : ''}`}
-                aria-label={`Image ${i + 1} of ${slideCount}`}
-                onClick={() => goTo(i)}
-              />
-            ))}
           </div>
         </div>
       </section>
