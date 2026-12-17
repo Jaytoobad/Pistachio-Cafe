@@ -44,9 +44,9 @@ export const HOME_FAVOURITES = {
 // The "Our story" section. Plain copy - nothing here that we cannot stand
 // behind, and no filler.
 export const HOME_STORY = {
-  heading: 'Our story',
+  heading: 'About Us',
   body: 'Pistachio is a cafe in Spintex, Accra. We serve coffee, desserts and shisha, and we host evenings such as paint and sip. Order online for pickup or delivery, or come and sit with us.',
-  button: 'Read our story',
+  button: 'Read about us',
   eventsButton: 'Explore cafe events',
 };
 
@@ -75,7 +75,7 @@ export const HOME_REVIEWS = {
 // --- About ------------------------------------------------------------------
 
 export const ABOUT_HERO = {
-  eyebrow: 'Our story',
+  eyebrow: 'About Us',
   heading: 'Slow food, made by people who care about the details',
   body: 'Pistachio is a neighbourhood kitchen in Spintex, Accra. We cook breakfast, brunch, coffee and desserts through the day, and we stay open late at the weekend.',
 };

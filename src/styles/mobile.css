@@ -917,3 +917,44 @@
     font-size: 0.9rem !important;
   }
 }
+
+/* ---------------------------------------------------------------------------
+   Cafe gallery: horizontal scroll-snap slideshow on phones/tablets.
+   Desktop (>= 1024px) keeps the existing grid layout in components.css.
+   A sliver of the next image shows at the edge so the gallery feels swipeable.
+   ------------------------------------------------------------------------- */
+
+@media (max-width: 1023px) {
+  .cafe-gallery-slider {
+    display: flex;
+    align-items: center;
+    gap: var(--space-3);
+    margin-top: var(--space-6);
+  }
+
+  .cafe-gallery-grid {
+    display: flex;
+    flex-direction: row;
+    gap: var(--space-3);
+    margin-top: 0;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    scroll-behavior: smooth;
+    touch-action: pan-x;
+    flex: 1;
+    min-width: 0;
+  }
+
+  .cafe-gallery-grid::-webkit-scrollbar {
+    display: none;
+  }
+
+  .cafe-gallery-item {
+    flex: 0 0 auto;
+    width: min(92vw, 330px);
+    scroll-snap-align: start;
+    margin: 0;
+  }
+}

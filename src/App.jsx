@@ -107,6 +107,7 @@ export default function App() {
                   <Route path="track" element={<StoreTrack />} />
                   <Route path="track/:code" element={<StoreTrack />} />
                   <Route path="about" element={<StoreAbout />} />
+                  <Route path="our-story" element={<Navigate to="/about" replace />} />
                   <Route path="events" element={<StoreEvents />} />
                   <Route path="visit" element={<StoreVisit />} />
                   <Route path="gallery" element={<StoreGallery />} />
