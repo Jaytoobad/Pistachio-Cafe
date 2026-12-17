@@ -42,7 +42,7 @@ export default function CartDrawer({ open, onClose }) {
           <>
             <div className="sf-cart-list">
               {items.map((item) => (
-                <div key={item.dish_id} className="sf-cart-line">
+                <div key={item.dish_id} className="sf-cart-line" data-item={item.dish_id}>
                   <SafeImg
                     src={item.image_url || undefined}
                     label={item.name}
@@ -52,23 +52,24 @@ export default function CartDrawer({ open, onClose }) {
                   />
                   <div className="sf-cart-line-body">
                     <div className="sf-cart-line-name">{item.name}</div>
-                    <div className="sf-cart-line-unit">{formatMoney(item.price)} each</div>
+                    {item.notes && <div className="sf-cart-line-details">{item.notes}</div>}
+                    <div className="sf-cart-line-footer">
+                      <QuantityStepper
+                        value={item.qty}
+                        onChange={(qty) => updateQty(item.dish_id, qty)}
+                        min={1}
+                      />
+                      <span className="sf-cart-line-unit">{formatMoney(item.price)}</span>
+                    </div>
                   </div>
-                  <div className="sf-cart-line-controls">
-                    <QuantityStepper
-                      value={item.qty}
-                      onChange={(qty) => updateQty(item.dish_id, qty)}
-                      min={1}
-                    />
-                    <button
-                      type="button"
-                      className="sf-cart-line-remove"
-                      onClick={() => { remove(item.dish_id); showToast('Item removed'); }}
-                      aria-label={`Remove ${item.name}`}
-                    >
-                      Remove
-                    </button>
-                  </div>
+                  <button
+                    type="button"
+                    className="sf-cart-line-remove"
+                    onClick={() => { remove(item.dish_id); showToast('Item removed'); }}
+                    aria-label={`Remove ${item.name}`}
+                  >
+                    Remove
+                  </button>
                   <div className="sf-cart-line-total">{formatMoney(item.price * item.qty)}</div>
                 </div>
               ))}

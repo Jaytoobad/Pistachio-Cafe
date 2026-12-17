@@ -345,6 +345,10 @@
   border-radius: var(--radius-xl);
 }
 
+.rounded-md {
+  border-radius: var(--radius-md);
+}
+
 /* --- Full-bleed helpers -------------------------------------------------- */
 
 .section-full {

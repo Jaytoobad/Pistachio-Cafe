@@ -56,8 +56,8 @@ export default function Cart() {
           <div className="container">
             <div data-cart-list>
               {items.map((item) => (
-                  <div key={item.dish_id} className="cart-item card-lift" data-item={item.dish_id}>
-                  <div className="cart-item-media aspect-square overflow-hidden rounded-t-xl">
+                <div key={item.dish_id} className="cart-item card-lift" data-item={item.dish_id}>
+                  <div className="cart-item-media aspect-square overflow-hidden rounded-md">
                     <SafeImg
                       src={item.image_url}
                       label={item.name}
@@ -66,45 +66,49 @@ export default function Cart() {
                       className="w-full h-full object-cover"
                     />
                   </div>
-                  <div>
-                    <p className="cart-item-name mt-0 text-charcoal font-semibold">{item.name}</p>
-                    <p className="cart-item-cat mt-0 text-muted text-xs">{formatMoney(item.price)} each</p>
-                    <button
-                      className="cart-item-remove text-muted"
-                      onClick={() => {
-                        remove(item.dish_id);
-                        showToast('Item removed');
-                      }}
-                    >
-                      Remove
-                    </button>
-                  </div>
-                  <div className="cart-item-right">
-                    <span className="cart-item-total text-charcoal font-bold">{formatMoney(item.price * item.qty)}</span>
-                    <div className="micro-stepper">
-                      <button
-                        type="button"
-                        aria-label="Decrease quantity"
-                        onClick={() => {
-                          if (item.qty <= 1) {
-                            remove(item.dish_id);
-                          } else {
-                            updateQty(item.dish_id, item.qty - 1);
-                          }
-                        }}
-                      >
-                        &minus;
-                      </button>
-                      <span>{item.qty}</span>
-                      <button
-                        type="button"
-                        aria-label="Increase quantity"
-                        onClick={() => updateQty(item.dish_id, item.qty + 1)}
-                      >
-                        +
-                      </button>
+                  <div className="cart-item-body">
+                    <p className="cart-item-name">{item.name}</p>
+                    {item.notes && (
+                      <p className="cart-item-details">{item.notes}</p>
+                    )}
+                    <div className="cart-item-controls">
+                      <div className="micro-stepper">
+                        <button
+                          type="button"
+                          aria-label="Decrease quantity"
+                          onClick={() => {
+                            if (item.qty <= 1) {
+                              remove(item.dish_id);
+                            } else {
+                              updateQty(item.dish_id, item.qty - 1);
+                            }
+                          }}
+                        >
+                          &minus;
+                        </button>
+                        <span>{item.qty}</span>
+                        <button
+                          type="button"
+                          aria-label="Increase quantity"
+                          onClick={() => updateQty(item.dish_id, item.qty + 1)}
+                        >
+                          +
+                        </button>
+                      </div>
+                      <span className="cart-item-price">{formatMoney(item.price)}</span>
                     </div>
                   </div>
+                  <button
+                    className="cart-item-remove"
+                    onClick={() => {
+                      remove(item.dish_id);
+                      showToast('Item removed');
+                    }}
+                    aria-label={`Remove ${item.name}`}
+                  >
+                    Remove
+                  </button>
+                  <span className="cart-item-total">{formatMoney(item.price * item.qty)}</span>
                 </div>
               ))}
             </div>

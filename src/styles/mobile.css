@@ -558,8 +558,19 @@
     width: 56px;
     height: 56px;
   }
+  .sf-cart-line-body {
+    min-width: 0;
+  }
   .sf-cart-line-name {
     font-size: var(--text-sm);
+    line-height: 1.3;
+  }
+  .sf-cart-line-footer {
+    margin-top: var(--space-2);
+    gap: var(--space-2);
+  }
+  .sf-cart-line-unit {
+    font-size: 0.8rem;
   }
   .sf-cart-actions {
     position: sticky;
@@ -906,6 +917,19 @@
     font-size: 1.25rem !important;
   }
   .sf-qty-val {
+    font-size: 1rem !important;
+    min-width: 34px !important;
+  }
+
+  /* Cart page stepper: 44px tap target on phones. */
+  .micro-stepper button {
+    width: 44px !important;
+    height: 44px !important;
+    min-width: 44px !important;
+    min-height: 44px !important;
+    font-size: 1.25rem !important;
+  }
+  .micro-stepper span {
     font-size: 1rem !important;
     min-width: 34px !important;
   }
