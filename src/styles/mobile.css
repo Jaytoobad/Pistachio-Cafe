@@ -177,8 +177,8 @@
     padding: 6px 12px;
   }
   .px-arch {
-    width: min(200px, calc(var(--arch-h) * 0.75));
-    height: min(260px, var(--arch-h));
+    width: min(228px, calc(var(--arch-h) * 0.75));
+    height: min(292px, var(--arch-h));
     margin-inline: auto;
   }
   /* Pistachios stay behind the copy but fewer of them on phones, and none sit

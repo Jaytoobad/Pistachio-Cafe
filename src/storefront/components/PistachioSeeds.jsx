@@ -29,6 +29,16 @@ const FOV = 35;
 const clamp = (v, a, b) => Math.min(b, Math.max(a, v));
 const easeOutCubic = (t) => 1 - (1 - t) ** 3;
 
+// Seeded pseudo-random so each seed drifts slightly differently without
+// needing Math.random (which would reshuffle on every render).
+const lcg = (seed) => {
+  let s = seed;
+  return () => {
+    s = (s * 16807) % 2147483647;
+    return (s - 1) / 2147483646;
+  };
+};
+
 // Rounds the base of a sphere and pulls its top to a point, the way a
 // pistachio shell tapers, with a faint ridge so it is not perfectly smooth.
 function shapeShell(geometry, taper) {
@@ -87,15 +97,24 @@ function build(THREE, container, { count, still }) {
   const kernelMat = new THREE.MeshStandardMaterial({ color: 0x8cb356, roughness: 0.5 });
 
   const seeds = SEEDS.slice(0, count).map((def, index) => {
+    const r = lcg(index + 1);
+    // Gentle organic variation: slightly different start position, size and
+    // arrival delay so seeds drift naturally rather than in a pattern.
+    const jittered = {
+      ...def,
+      x: clamp(def.x + (r() - 0.5) * 0.1, -1, 1),
+      y: clamp(def.y + (r() - 0.5) * 0.1, -1, 1),
+      s: def.s * (0.9 + r() * 0.2),
+    };
     const group = new THREE.Group();
     const inner = new THREE.Group();
-    const gap = def.open ? 0.12 : 0.004;
+    const gap = jittered.open ? 0.12 : 0.004;
 
     const front = new THREE.Mesh(shellFront, shellMat);
     const back = new THREE.Mesh(shellBack, shellMat);
     front.position.z = gap;
     back.position.z = -gap;
-    if (def.open) {
+    if (jittered.open) {
       front.rotation.x = -0.1;
       back.rotation.x = 0.1;
       const kernel = new THREE.Mesh(kernelGeo, kernelMat);
@@ -107,7 +126,7 @@ function build(THREE, container, { count, still }) {
     scene.add(group);
 
     return {
-      def,
+      def: jittered,
       group,
       inner,
       phase: index * 1.7,
@@ -115,7 +134,7 @@ function build(THREE, container, { count, still }) {
       spin: { x: 0.12 + (index % 3) * 0.05, y: 0.2 + (index % 4) * 0.06, z: 0.05 + (index % 2) * 0.04 },
       tilt: { x: (index % 4) * 0.5, y: index * 0.9, z: (index % 5) * 0.35 - 0.6 },
       offset: { x: 0, y: 0 },
-      delay: 0.15 + index * 0.09,
+      delay: 0.15 + index * 0.09 + (r() - 0.5) * 0.18,
     };
   });
 
@@ -268,7 +287,7 @@ export default function PistachioSeeds() {
 
     const small = window.innerWidth < 700;
     const weak = (navigator.hardwareConcurrency || 8) <= 4;
-    const count = small ? 4 : weak ? 12 : SEEDS.length;
+    const count = small ? 7 : weak ? 12 : SEEDS.length;
 
     import('three')
       .then((THREE) => {
