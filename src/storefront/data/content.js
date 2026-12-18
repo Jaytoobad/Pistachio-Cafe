@@ -46,8 +46,6 @@ export const HOME_FAVOURITES = {
 export const HOME_STORY = {
   heading: 'About Us',
   body: 'Pistachio is a cafe in Spintex, Accra. We serve coffee, desserts and shisha, and we host evenings such as paint and sip. Order online for pickup or delivery, or come and sit with us.',
-  button: 'Read about us',
-  eventsButton: 'Explore cafe events',
 };
 
 // The steam video band: a short line about the cafe next to the steaming cup.
@@ -98,16 +96,6 @@ export const EVENTS_PAGE = {
   instagramLabel: 'Follow us on Instagram',
   visitLabel: 'Plan your visit',
 };
-
-// The four numbers on the about page. They repeat the opening hours and the
-// delivery zones, so they stay true when the owner edits config.HOURS or
-// config.DELIVERY_ZONES.
-export const ABOUT_STATS = [
-  { value: '8AM',  label: 'kitchen opens, Monday to Friday' },
-  { value: '11PM', label: 'kitchen closes on a weekday' },
-  { value: '12AM', label: 'kitchen closes at the weekend' },
-  { value: '5',     label: 'delivery zones across Accra' },
-];
 
 export const ABOUT_FAQ_DELIVERY = 'We deliver across Spintex and the surrounding Accra areas. Enter your address at checkout to see the fee and the time for your zone.';
 

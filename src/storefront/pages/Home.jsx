@@ -139,11 +139,14 @@ export default function Home() {
 
   const visibleMenus = menus.filter((menu) => menu.is_visible !== false);
 
-  // Customer favourites: randomly select up to four dishes from the redesigned
-  // menu so the section stays fresh on every visit.
+  // Customer favourites: featured dishes first, then stable sort_order, up to four.
   const availableDishes = dishes.filter((d) => d && d.is_available !== false && !d.is_hidden);
-  const shuffled = [...availableDishes].sort(() => 0.5 - Math.random());
-  const featured = shuffled.slice(0, 4);
+  const featured = [...availableDishes]
+    .sort((a, b) => {
+      if (a.is_featured === b.is_featured) return (a.sort_order || 0) - (b.sort_order || 0);
+      return b.is_featured ? 1 : -1;
+    })
+    .slice(0, 4);
 
   // Only approved reviews, and only the ones with a quote to read.
   const visibleReviews = reviews.filter((review) => String(review.comment || '').trim());
@@ -266,16 +269,10 @@ export default function Home() {
               <img src={storyPhoto} alt="" loading="lazy" onError={(event) => { event.currentTarget.style.display = 'none'; }} />
             )}
           </div>
-          <div className="home-story-text">
-            <h2 id="home-story-title" className="home-section-title">{HOME_STORY.heading}</h2>
-            <p>{HOME_STORY.body}</p>
-            <Link to="/about" className="btn-cafe btn-cafe-outline">
-              {HOME_STORY.button}
-            </Link>
-            <Link to="/events" className="btn-cafe btn-cafe-outline">
-              {HOME_STORY.eventsButton}
-            </Link>
-          </div>
+            <div className="home-story-text">
+              <h2 id="home-story-title" className="home-section-title">{HOME_STORY.heading}</h2>
+              <p>{HOME_STORY.body}</p>
+            </div>
         </div>
       </section>
 
