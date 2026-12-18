@@ -103,8 +103,8 @@ export default function Menu() {
       <section className="page-hero">
         <div className="container">
           <p className="page-hero-eyebrow">The full menu</p>
-          <h1 className="page-hero-title">Made fresh, ordered your way</h1>
-          <p className="page-hero-desc">Pick what you fancy, check your order, then choose pickup or delivery at checkout.</p>
+          <h1 className="page-hero-title">Our menu</h1>
+          <p className="page-hero-desc">Breakfast, coffee, desserts, shisha and more. Order for pickup or delivery in Spintex.</p>
         </div>
       </section>
 

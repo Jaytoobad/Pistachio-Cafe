@@ -80,7 +80,7 @@ export const ABOUT_HERO = {
 
 // The story card under the about hero.
 export const ABOUT_STORY = {
-  title: 'A neighbourhood table, done with care',
+  title: 'Our story',
   body: 'Pistachio Cafe is a neighbourhood kitchen in Spintex, Accra, built around one simple idea: a place where you can slow down and be looked after. From breakfast through brunch, coffee and desserts to shisha through the evening, we keep the doors open so there is always a seat for you.',
   body2: 'Most of our plates are prepared to order. That can mean a little extra time at the table, and it is part of serving food fresh. Whether you are stopping in for a quick pick-up coffee or settling in with friends over brunch, we want your visit to feel relaxed and thoughtfully made.',
   body3: 'Coffee, breakfast, brunch, desserts and shisha each have their place on the menu. Our kitchen stays open through the day, and at the weekend we stay open late, hosting paint-and-sip evenings and other get-togethers that give the neighbourhood another reason to share a table.',
@@ -90,7 +90,7 @@ export const ABOUT_STORY = {
 export const EVENTS_PAGE = {
   eyebrow: 'Gather at Pistachio',
   heading: 'Good food, good company, a little something extra',
-  intro: 'We host paint-and-sip evenings and other get-togethers at our cafe in Spintex. New dates and booking details will be shared here and on Instagram.',
+  intro: 'We host paint-and-sip evenings and other get-togethers at our cafe in Spintex. Follow us on Instagram for dates.',
   emptyHeading: 'No upcoming dates just yet',
   emptyBody: 'Follow us on Instagram to hear when the next evening is planned.',
   instagramLabel: 'Follow us on Instagram',
