@@ -2492,6 +2492,8 @@
 
 .visit-image {
   margin-top: var(--space-2);
+  overflow: hidden;
+  border-radius: var(--radius-md);
 }
 
 .visit-illustration {
@@ -3444,6 +3446,7 @@
   width: 100%;
   height: 100%;
   object-fit: cover;
+  border-radius: var(--radius-md);
 }
 
 .home-story-text h2 {
