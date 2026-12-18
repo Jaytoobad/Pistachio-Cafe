@@ -122,7 +122,6 @@ export const PAYSTACK_PUBLIC_KEY = import.meta.env.VITE_PAYSTACK_PUBLIC_KEY || '
 // --- Image paths ------------------------------------------------------------
 // Brand images in /public are temporary placeholders and will be swapped
 // one by one later. Reference every image from here so swaps are one-liners.
-// TODO: replace each placeholder path with the final asset once it exists.
 export const IMAGES = {
   logo: '/images/brand/logo.svg',
   logoPng: '/images/brand/logo.png',
@@ -130,14 +129,11 @@ export const IMAGES = {
   // /public/images/hero as hero-1.jpg, hero-2.jpg and hero-3.jpg.
   hero: '/images/hero/hero-1.jpg',
   heroSecond: '/images/hero/hero-pistachio-cup.jpg',
-  heroImage: '/images/hero/hero.jpg',
   heroCoffee: '/images/hero-coffee-beans.jpg',
   // Story photo for the home page.
   story: '/images/about/story-cafe.jpg',
   // Home page "Our story" section image - one of the new cafe photos.
   homeStory: '/images/cafe/cafe-1.webp',
-  // TODO: final about image
-  about: '/images/about-marble-bag.jpg',
   // TODO: final menu imagery
   menu: '/images/menu-marble-closeup.jpg',
   poster: '/images/poster-three-cups-wide.jpg',
