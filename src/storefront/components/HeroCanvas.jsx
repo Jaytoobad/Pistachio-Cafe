@@ -11,6 +11,7 @@ const COLOURS = {
   shell: 0x8fa356,
   kernel: 0x7fb069,
   bg: 0x4a5b42,
+  bgLight: 0x5b7052,
 };
 
 export default function HeroCanvas({
@@ -124,6 +125,18 @@ export default function HeroCanvas({
     instancedKernel.instanceMatrix.needsUpdate = true;
     scene.add(instancedShell);
     scene.add(instancedKernel);
+
+    const counterGeo = new THREE.PlaneGeometry(60, 60);
+    const counterMat = new THREE.MeshStandardMaterial({
+      color: 0xfffdf8,
+      roughness: 0.9,
+      metalness: 0.0,
+    });
+    const counter = new THREE.Mesh(counterGeo, counterMat);
+    counter.rotation.x = -Math.PI / 2;
+    counter.position.y = mobile ? -4 : tablet ? -6 : -9;
+    counter.position.z = -5;
+    scene.add(counter);
 
     const pointerMove = (event) => {
       const rect = canvas.getBoundingClientRect();
