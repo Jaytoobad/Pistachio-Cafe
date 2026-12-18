@@ -201,7 +201,7 @@
   opacity: 0;
 }
 
-.px-hero-canvas--ready {
+.px-hero-canvas.px-hero-canvas--ready {
   opacity: 1;
   transition: opacity 0.6s ease;
 }
