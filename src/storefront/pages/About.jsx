@@ -36,7 +36,6 @@ export default function About() {
             <p className="page-hero-desc">{ABOUT_HERO.body}</p>
             <div className="about-actions">
               <Link to="/menu" className="btn btn-primary">See the menu</Link>
-              <Link to="/visit" className="btn btn-outline">Visit us</Link>
             </div>
           </div>
           <figure className="about-photo">
@@ -52,7 +51,6 @@ export default function About() {
           <p>{ABOUT_STORY.body2}</p>
           <p>{ABOUT_STORY.body3}</p>
           <p>{ABOUT_STORY.body4}</p>
-          <Link to="/events" className="btn btn-outline">See cafe events</Link>
         </div>
       </section>
 
