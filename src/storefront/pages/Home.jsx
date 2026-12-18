@@ -23,7 +23,6 @@ import { currentStoreStatus } from '../hooks/useStoreStatus';
 import { submitReview } from '../services/reviews';
 import DishCard from '../components/DishCard';
 import Hero from '../components/Hero';
-import Marquee from '../components/Marquee';
 import DishDetailModal from '../components/DishDetailModal';
 import ReviewCard from '../components/ReviewCard';
 import StarRating from '../components/StarRating';
@@ -185,7 +184,6 @@ export default function Home() {
     <div className="home-page">
       {/* 1. Hero */}
       <Hero status={status} todayHours={todayHours} />
-      <Marquee />
 
       {/* 2. Our menu */}
       <section className="home-section" aria-labelledby="home-menu-title">

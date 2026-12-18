@@ -181,14 +181,6 @@
     height: min(292px, var(--arch-h));
     margin-inline: auto;
   }
-  /* Pistachios stay behind the copy but fewer of them on phones, and none sit
-     over the Order now button zone. */
-  .px-seeds {
-    filter: opacity(0.55);
-  }
-  .px-scroll-hint {
-    display: none;
-  }
 }
 
 /* ---------------------------------------------------------------------------

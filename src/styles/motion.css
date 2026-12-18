@@ -55,24 +55,6 @@
   color: var(--color-cream);
 }
 
-.px-hero-glow {
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  background:
-    radial-gradient(55% 55% at 76% 36%, color-mix(in srgb, var(--color-pistachio) 50%, transparent), transparent 72%),
-    radial-gradient(45% 45% at 8% 100%, color-mix(in srgb, var(--color-espresso) 55%, transparent), transparent 70%);
-}
-
-.px-seeds {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-}
-
-.px-seeds canvas { display: block; }
-
 .px-hero-inner {
   position: relative;
   z-index: 2;
@@ -140,19 +122,6 @@
 }
 
 .px-hero-line { display: block; }
-.px-word { display: inline-block; white-space: nowrap; }
-
-/* The mask clips each letter while it rises. Padding and the matching
-   negative margin leave room for descenders such as the y and g. */
-.px-letter-mask {
-  display: inline-block;
-  overflow: hidden;
-  vertical-align: top;
-  padding: 0.04em 0.01em 0.22em;
-  margin: -0.04em -0.01em -0.22em;
-}
-
-.px-letter { display: inline-block; will-change: transform; }
 
 .px-hero-foot { display: flex; flex-direction: column; gap: var(--space-4); margin-top: var(--space-4); }
 
@@ -165,7 +134,6 @@
 }
 
 .px-hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
-.px-magnetic { display: inline-block; }
 
 .px-btn {
   display: inline-flex;
@@ -188,8 +156,6 @@
 .px-btn-solid:hover { background: var(--color-pistachio-tint); }
 .px-btn-ghost { border-color: color-mix(in srgb, var(--color-cream) 55%, transparent); color: var(--color-cream); }
 .px-btn-ghost:hover { background: color-mix(in srgb, var(--color-cream) 14%, transparent); }
-
-.px-scroll-hint { display: none; }
 
 /* Short phones: shrink the photo so the headline and sub text stay on screen. */
 @media (max-height: 700px) and (max-width: 899px) {
@@ -219,127 +185,6 @@
   .px-hero-title { font-size: clamp(3.25rem, 5.4vw, 5.5rem); line-height: 1.02; }
   .px-hero-sub { font-size: var(--text-lg); }
   .px-hero-foot { margin-top: var(--space-6); gap: var(--space-5); }
-
-  .px-scroll-hint {
-    position: absolute;
-    left: 50%;
-    bottom: var(--space-4);
-    z-index: 2;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--space-2);
-    font-size: var(--text-xs);
-    color: var(--color-cream-dim);
-    transform: translateX(-50%);
-  }
-
-  .px-scroll-hint i {
-    display: block;
-    width: 1px;
-    height: 34px;
-    background: color-mix(in srgb, var(--color-cream) 70%, transparent);
-    transform-origin: top;
-    animation: px-scroll 2.2s ease-in-out infinite;
-  }
-}
-
-@keyframes px-scroll {
-  0% { transform: scaleY(0); }
-  50% { transform: scaleY(1); }
-  100% { transform: scaleY(0); transform-origin: bottom; }
-}
-
-/* --- Ticker ---------------------------------------------------------------- */
-
-.px-marquee {
-  overflow: hidden;
-  padding: var(--space-4) 0;
-  background: var(--color-pistachio);
-  color: var(--color-espresso);
-}
-
-.px-marquee-track {
-  display: flex;
-  width: max-content;
-  animation: px-marquee 42s linear infinite;
-}
-
-.px-marquee:hover .px-marquee-track {
-  animation-play-state: paused;
-}
-
-.px-marquee-row {
-  display: flex;
-  flex-shrink: 0;
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.px-marquee-row li {
-  display: flex;
-  align-items: center;
-  gap: var(--space-6);
-  padding-right: var(--space-6);
-  font-family: var(--font-display);
-  font-size: clamp(1.5rem, 3.2vw, 2.6rem);
-  font-weight: 600;
-  white-space: nowrap;
-}
-
-.px-marquee-row svg {
-  color: var(--color-cream);
-}
-
-@keyframes px-marquee {
-  to { transform: translateX(-50%); }
-}
-
-/* --- Page curtain ---------------------------------------------------------- */
-
-.px-wipe {
-  position: fixed;
-  inset: 0;
-  z-index: 900;
-  display: grid;
-  place-items: center;
-  background: var(--color-pistachio);
-  color: var(--color-cream);
-  border-radius: 0 0 50% 50% / 0 0 10vh 10vh;
-  pointer-events: none;
-}
-
-/* --- Cursor ring ----------------------------------------------------------- */
-
-.px-cursor {
-  position: fixed;
-  top: 0;
-  left: 0;
-  z-index: 950;
-  width: 34px;
-  height: 34px;
-  border: 1.5px solid var(--color-pistachio);
-  border-radius: 50%;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s ease, width 0.25s ease, height 0.25s ease, background 0.25s ease;
-}
-
-.px-cursor.is-visible {
-  opacity: 0.9;
-}
-
-.px-cursor.is-active {
-  width: 62px;
-  height: 62px;
-  background: color-mix(in srgb, var(--color-pistachio) 24%, transparent);
-}
-
-@media (hover: none), (pointer: coarse) {
-  .px-cursor {
-    display: none;
-  }
 }
 
 /* --- Phone order bar ------------------------------------------------------- */

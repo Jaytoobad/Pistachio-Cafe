@@ -8,9 +8,6 @@ import CartDrawer from './CartDrawer';
 import FloatingWhatsapp from './FloatingWhatsapp';
 import SiteFooter from './SiteFooter';
 import MobileOrderBar from './MobileOrderBar';
-import SmoothScroll from '../motion/SmoothScroll';
-import PageWipe from '../motion/PageWipe';
-import Cursor from '../motion/Cursor';
 
 import { useCart } from '../context/CartContext';
 
@@ -56,9 +53,6 @@ export default function StorefrontLayout() {
 
       <FloatingWhatsapp />
       <MobileOrderBar onOpenCart={() => setCartOpen(true)} />
-      <SmoothScroll />
-      <PageWipe />
-      <Cursor />
 
       <main id="main" className="site-main">
         <Outlet />

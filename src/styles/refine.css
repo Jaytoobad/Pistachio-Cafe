@@ -60,8 +60,7 @@
 .otl { margin-bottom: var(--space-6); }
 
 
-.cart-glyph, .px-wipe-seed { display: block; }
-.px-hero-rise { will-change: transform, opacity; }
+.cart-glyph { display: block; }
 .events-loading { color: var(--color-text-muted); }
 
 /* --- Home: photo tiles for the menu categories, and section reveal -------- */
