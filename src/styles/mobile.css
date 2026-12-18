@@ -569,14 +569,12 @@
     margin-top: var(--space-2);
     gap: var(--space-2);
   }
-  .sf-cart-line-unit {
-    font-size: 0.8rem;
-  }
   .sf-cart-actions {
-    position: sticky;
-    bottom: 0;
-    background: var(--color-bg);
-    padding: var(--space-4) var(--space-5) calc(var(--space-4) + var(--safe-area-bottom));
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-2);
+    margin-top: var(--space-5);
+    padding-top: var(--space-4);
     border-top: 1px solid var(--color-border);
   }
   .sf-cart-actions .sf-btn {

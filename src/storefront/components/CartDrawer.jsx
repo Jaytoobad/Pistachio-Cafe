@@ -59,18 +59,19 @@ export default function CartDrawer({ open, onClose }) {
                         onChange={(qty) => updateQty(item.dish_id, qty)}
                         min={1}
                       />
-                      <span className="sf-cart-line-unit">{formatMoney(item.price)}</span>
                     </div>
                   </div>
-                  <button
-                    type="button"
-                    className="sf-cart-line-remove"
-                    onClick={() => { remove(item.dish_id); showToast('Item removed'); }}
-                    aria-label={`Remove ${item.name}`}
-                  >
-                    Remove
-                  </button>
-                  <div className="sf-cart-line-total">{formatMoney(item.price * item.qty)}</div>
+                  <div className="sf-cart-line-side">
+                    <div className="sf-cart-line-total">{formatMoney(item.price * item.qty)}</div>
+                    <button
+                      type="button"
+                      className="sf-cart-line-remove"
+                      onClick={() => { remove(item.dish_id); showToast('Item removed'); }}
+                      aria-label={`Remove ${item.name}`}
+                    >
+                      Remove
+                    </button>
+                  </div>
                 </div>
               ))}
             </div>
