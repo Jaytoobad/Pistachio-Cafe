@@ -90,7 +90,7 @@ export default function HeroCanvas({
 
         dummy.position.set(x, y, z);
         dummy.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
-        dummy.scale.set(s, s * 0.6 + 0.15, s);
+        dummy.scale.set(s, s, s);
         dummy.updateMatrix();
         instancedShell.setMatrixAt(i, dummy.matrix);
         shells.push({ x, y, z, s });
@@ -116,7 +116,7 @@ export default function HeroCanvas({
         if (instancedClosed) {
           dummy.position.set(x, y, z);
           dummy.rotation.set(Math.random() * Math.PI, Math.random() * Math.PI, Math.random() * Math.PI);
-          dummy.scale.set(s, s * 0.6 + 0.15, s);
+          dummy.scale.set(s, s, s);
           dummy.updateMatrix();
           instancedClosed.setMatrixAt(i, dummy.matrix);
           closeds.push({ x, y, z, s });
@@ -177,7 +177,7 @@ export default function HeroCanvas({
             dummy.rotation.y = time * speed * axis.y * 0.18 + phase;
             dummy.rotation.z = time * speed * axis.z * 0.18 + phase;
           }
-          dummy.scale.set(shell.s, shell.s * 0.6 + 0.15, shell.s);
+          dummy.scale.set(shell.s, shell.s, shell.s);
           dummy.updateMatrix();
           instancedShell.setMatrixAt(i, dummy.matrix);
 
@@ -208,7 +208,7 @@ export default function HeroCanvas({
             dummy.rotation.x = time * speed * axis.x * 0.15 + phase;
             dummy.rotation.y = time * speed * axis.y * 0.15 + phase;
             dummy.rotation.z = time * speed * axis.z * 0.15 + phase;
-            dummy.scale.set(closed.s, closed.s * 0.6 + 0.15, closed.s);
+            dummy.scale.set(closed.s, closed.s, closed.s);
           } else if (closed.y < -900) {
             dummy.position.set(0, -999, 0);
           }
