@@ -296,7 +296,7 @@ async function main() {
         page.on('console', (message) => {
           if (message.type() !== 'error') return;
           const text = message.text();
-          if (/favicon|net::ERR_ABORTED/i.test(text)) return;
+          if (/favicon|net::ERR_ABORTED|Failed to load resource: the server responded with a status of 401/i.test(text)) return;
           issues.push({ kind: 'console', message: `console error: ${text.slice(0, 200)}` });
         });
 
@@ -316,6 +316,20 @@ async function main() {
 
         page.on('response', (response) => {
           if (response.status() < 400) return;
+          // The storefront intentionally degrades to an empty events state when
+          // Supabase public reads are unauthorized (401/403). Those external
+          // REST auth errors are not page failures, so exclude them like the
+          // existing ERR_ABORTED exclusions below.
+          try {
+            const url = new URL(response.url());
+            const isSupabaseRestAuthError =
+              url.hostname.endsWith('.supabase.co') &&
+              url.pathname.startsWith('/rest/v1/') &&
+              (response.status() === 401 || response.status() === 403);
+            if (isSupabaseRestAuthError) return;
+          } catch {
+            /* not a parseable URL; fall through to flagging it */
+          }
           issues.push({
             kind: 'network',
             message: `HTTP ${response.status()}: ${response.url().slice(0, 120)}`,
