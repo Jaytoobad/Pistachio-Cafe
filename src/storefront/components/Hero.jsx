@@ -14,33 +14,47 @@ export default function Hero({ status, todayHours }) {
   const { matches: isTablet } = useMediaQuery('(min-width: 600px) and (max-width: 899px)');
 
   return (
-    <section
-      ref={rootRef}
-      className="px-hero html-full overflow-x-hidden"
-      aria-labelledby="px-hero-title"
-    >
+    <section ref={rootRef} className="px-hero" aria-labelledby="px-hero-title">
       <HeroCanvas
         reducedMotion={prefersReducedMotion}
         mobile={isMobile}
         tablet={isTablet}
       />
-      <div className="px-hero-copy">
-        <p className="px-hero-status">
-          <span className={`px-dot${status.isOpen ? ' is-open' : ''}`} aria-hidden="true" />
-          {status.isOpen ? 'Open now' : 'Closed'}, today {formatClock(todayHours.open)} to {formatClock(todayHours.close)}
-        </p>
+      <div className="px-hero-light" aria-hidden="true" />
+      <div className="px-hero-vignette" aria-hidden="true" />
+      <div className="px-hero-inner">
+        <div className="px-arch" aria-hidden="true">
+          <img
+            className="px-arch-img"
+            src={IMAGES.heroSecond}
+            alt=""
+            width="768"
+            height="768"
+            fetchPriority="high"
+            loading="eager"
+          />
+        </div>
 
-        <h1 id="px-hero-title" className="px-hero-title">
-          {HEADLINE_LINES.map((line) => (
-            <span key={line} className="px-hero-line">{line}</span>
-          ))}
-        </h1>
+        <div className="px-hero-copy">
+          <p className="px-hero-status">
+            <span className={`px-dot${status.isOpen ? ' is-open' : ''}`} aria-hidden="true" />
+            {status.isOpen ? 'Open now' : 'Closed'}, today {formatClock(todayHours.open)} to {formatClock(todayHours.close)}
+          </p>
 
-        <p className="px-hero-sub">{HOME_HERO.subline}</p>
-        <div className="px-hero-actions">
-          <Link to="/menu" className="px-btn px-btn-solid">
-            See the menu
-          </Link>
+          <h1 id="px-hero-title" className="px-hero-title" aria-label={HEADLINE_LINES.join(' ')}>
+            {HEADLINE_LINES.map((line) => (
+              <span key={line} className="px-hero-line">{line}</span>
+            ))}
+          </h1>
+
+          <div className="px-hero-foot">
+            <p className="px-hero-sub">{HOME_HERO.subline}</p>
+            <div className="px-hero-actions">
+              <Link to="/menu" className="px-btn px-btn-solid">
+                See the menu
+              </Link>
+            </div>
+          </div>
         </div>
       </div>
     </section>
