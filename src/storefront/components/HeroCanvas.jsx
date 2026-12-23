@@ -69,7 +69,7 @@ export default function HeroCanvas({ reducedMotion = false, mobile = false, tabl
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: !tier.dof, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, tier.dpr));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.05;
+    renderer.toneMappingExposure = 0.9;
     renderer.setClearColor(BG, 1);
     if (tier.shadow) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; }
 
@@ -81,7 +81,7 @@ export default function HeroCanvas({ reducedMotion = false, mobile = false, tabl
 
     /* ---------- cinematic lighting ---------- */
     // Warm golden key sunlight from the upper area (front-left).
-    const sun = new THREE.DirectionalLight(0xffd8a8, 8.5);
+    const sun = new THREE.DirectionalLight(0xffd8a8, 3.6);
     sun.position.set(-11, 16, 4);
     if (tier.shadow) {
       sun.castShadow = true; sun.shadow.mapSize.set(tier.shadow, tier.shadow);
@@ -102,10 +102,15 @@ export default function HeroCanvas({ reducedMotion = false, mobile = false, tabl
     rim.position.set(10, 12, -10);
     scene.add(rim);
 
-    scene.add(new THREE.HemisphereLight(0x5a6b4a, 0xe8dcc0, 0.55));
+    scene.add(new THREE.HemisphereLight(0x5a6b4a, 0xe8dcc0, 0.45));
 
     /* ---------- composer (depth of field on desktop) ---------- */
     let composer = null, bokeh = null;
+
+    // Paint the deep-olive backdrop immediately so the hero is never blank
+    // while the GLBs are still fetching.
+    draw();
+
     if (tier.dof) {
       composer = new EffectComposer(renderer);
       composer.addPass(new RenderPass(scene, camera));

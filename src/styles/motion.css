@@ -197,15 +197,13 @@
   z-index: 1;
   pointer-events: none;
   display: block;
-}
-
-.px-hero-canvas[aria-hidden="true"] {
-  opacity: 0;
-}
-
-.px-hero-canvas.px-hero-canvas--ready {
   opacity: 1;
-  transition: opacity 0.6s ease;
+}
+
+.px-hero-canvas--ready {
+  /* canvas is visible from first paint; this class is retained for any
+     future content fade-in and stays at full opacity. */
+  opacity: 1;
 }
 
 .px-hero-canvas--failed {
@@ -228,9 +226,9 @@
   position: absolute;
   inset: -25% -15%;
   background:
-    linear-gradient(112deg, transparent 16%, rgba(255, 216, 168, .14) 22%, transparent 30%),
-    linear-gradient(112deg, transparent 30%, rgba(255, 216, 168, .10) 36%, transparent 45%),
-    linear-gradient(112deg, transparent 50%, rgba(255, 216, 168, .11) 56%, transparent 64%);
+    linear-gradient(112deg, transparent 16%, rgba(255, 216, 168, .09) 22%, transparent 30%),
+    linear-gradient(112deg, transparent 30%, rgba(255, 216, 168, .06) 36%, transparent 45%),
+    linear-gradient(112deg, transparent 50%, rgba(255, 216, 168, .07) 56%, transparent 64%);
   filter: blur(16px);
   animation: px-shafts 14s ease-in-out infinite alternate;
 }
