@@ -1,12 +1,14 @@
 /**
  * HeroCanvas.jsx  -  Pistachio Cafe hero (drop-in replacement, same props as before)
  *
- * Scene: olive plaster wall + travertine counter (cafe-environment.glb), warm golden sun with soft shadows,
- * ~20 floating pistachios (closed / open-with-kernel / loose kernel) on three depth layers (near = big + blurry,
- * mid = sharp, far = small + hazy), gentle float + tumble, and CURSOR INTERACTION:
- * nuts are pushed away from the pointer and spun when it passes through them, then spring back.
- * Foreground props: pile.glb pistachio heap (bottom-left bowl), dark-olive fabric, glass jar (right),
- * small plant (background right) and a floating dust layer.
+ * Cinematic, photograph-like hero built entirely in Three.js. The cafe
+ * environment (cafe-environment.glb: olive plaster wall + travertine counter)
+ * uses its own real PBR textures - colours are never overridden. A warm,
+ * golden key light enters from the upper area with soft shadows, deep olive
+ * fog gives atmospheric depth, and a strong vignette + light shafts sell the
+ * look. Floating pistachios (instanced closed/open/kernel) drift at three
+ * depths and react to the cursor. Desktop gets depth-of-field; mobile uses
+ * the -lite assets, no DOF/shadows.
  *
  * Needs in /public/models/pistachio/ :
  *   closed-shell.glb  open-shell.glb  kernel.glb  cafe-environment.glb  pile.glb   (+ *-lite variants)
@@ -22,21 +24,21 @@ import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 /* ------------------------------------------------------------------ tuning knobs */
 const MODEL_BASE = '/models/pistachio/';
 const TIERS = {
-  desktop: { closed: 9, open: 7, kernel: 5, dpr: 2, shadow: 2048, dof: true, lite: false },
-  tablet:  { closed: 6, open: 4, kernel: 3, dpr: 1.75, shadow: 1024, dof: false, lite: false },
-  mobile:  { closed: 4, open: 3, kernel: 2, dpr: 1.5, shadow: 0, dof: false, lite: true },
+  desktop: { closed: 8, open: 6, kernel: 4, scattered: 6, dpr: 2, shadow: 2048, dof: true, lite: false },
+  tablet:  { closed: 5, open: 4, kernel: 2, scattered: 4, dpr: 1.75, shadow: 1024, dof: false, lite: false },
+  mobile:  { closed: 3, open: 2, kernel: 1, scattered: 3, dpr: 1.5, shadow: 0, dof: false, lite: true },
 };
-const CAMERA = { fov: 35, pos: new THREE.Vector3(0, 0.4, 14), target: new THREE.Vector3(0, 0.1, 0) };
-const ENV = { position: new THREE.Vector3(0, -4.6, -5) };
-const BG = 0x2c3a27;
+const CAMERA = { fov: 32, pos: new THREE.Vector3(0, 1.4, 10.5), target: new THREE.Vector3(0, -2.6, -8.5) };
+const ENV = { position: new THREE.Vector3(0, -3.6, -6.0) };    // countertop top at world y=-3.6, wall behind
+const BG = 0x232c1e;                                           // deep olive backdrop
 const LAYERS = [
-  { name: 'near', z: [6.5, 9.0],  scale: [0.62, 0.95], p: 0.18, spin: 0.35 },
-  { name: 'mid',  z: [-2.0, 4.0], scale: [0.30, 0.44], p: 0.62, spin: 0.55 },
-  { name: 'far',  z: [-9.0, -3.5], scale: [0.18, 0.27], p: 0.20, spin: 0.7 },
+  { name: 'near', z: [5.5, 8.5],  scale: [0.70, 1.05], p: 0.16, spin: 0.30 },
+  { name: 'mid',  z: [-1.5, 4.5], scale: [0.34, 0.50], p: 0.66, spin: 0.50 },
+  { name: 'far',  z: [-8.5, -3.5], scale: [0.20, 0.30], p: 0.18, spin: 0.75 },
 ];
-const TEXT_ZONE = { x: [-0.95, -0.02], y: [-0.5, 0.42] };
-const HOVER = { radius: 1.7, push: 20, spinKick: 16, spring: 16, damping: 4.2, maxOffset: 2.4 };
-const DOF = { focus: 13.5, aperture: 0.00022, maxblur: 0.012 };
+const TEXT_ZONE = { x: [-0.95, -0.02], y: [-0.55, 0.45] };
+const HOVER = { radius: 1.8, push: 24, spinKick: 20, spring: 18, damping: 4.4, maxOffset: 2.6 };
+const DOF = { focus: 9.5, aperture: 0.00024, maxblur: 0.014 };
 
 /* ------------------------------------------------------------------ helpers */
 function rng(seed) {
@@ -67,24 +69,40 @@ export default function HeroCanvas({ reducedMotion = false, mobile = false, tabl
     const renderer = new THREE.WebGLRenderer({ canvas, antialias: !tier.dof, powerPreference: 'high-performance' });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, tier.dpr));
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 0.95;
+    renderer.toneMappingExposure = 1.05;
     renderer.setClearColor(BG, 1);
     if (tier.shadow) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; }
 
     const scene = new THREE.Scene();
-    scene.fog = new THREE.Fog(BG, 22, 48);
-    const camera = new THREE.PerspectiveCamera(CAMERA.fov, 1, 1, 80);
+    scene.fog = new THREE.Fog(BG, 16, 46);
+    const camera = new THREE.PerspectiveCamera(CAMERA.fov, 1, 0.5, 70);
     camera.position.copy(CAMERA.pos);
+    camera.lookAt(CAMERA.target);
 
-    const sun = new THREE.DirectionalLight(0xffdcae, 3.2);
-    sun.position.set(-9, 9, 8);
+    /* ---------- cinematic lighting ---------- */
+    // Warm golden key sunlight from the upper area (front-left).
+    const sun = new THREE.DirectionalLight(0xffd8a8, 8.5);
+    sun.position.set(-11, 16, 4);
     if (tier.shadow) {
       sun.castShadow = true; sun.shadow.mapSize.set(tier.shadow, tier.shadow);
-      Object.assign(sun.shadow.camera, { left: -16, right: 16, top: 16, bottom: -16, near: 1, far: 50 });
-      sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.02; sun.shadow.radius = 5;
+      sun.shadow.camera.near = 0.5; sun.shadow.camera.far = 50;
+      sun.shadow.camera.left = -20; sun.shadow.camera.right = 20;
+      sun.shadow.camera.top = 20; sun.shadow.camera.bottom = -20;
+      sun.shadow.bias = -0.0005; sun.shadow.normalBias = 0.025; sun.shadow.radius = 6;
     }
-    scene.add(sun, sun.target);
-    scene.add(new THREE.HemisphereLight(0x8fa070, 0xe8dcc0, 0.75));
+    scene.add(sun);
+
+    // Soft fill from the opposite side so shadows stay readable.
+    const fill = new THREE.DirectionalLight(0xffffff, 0.45);
+    fill.position.set(10, 3, -8);
+    scene.add(fill);
+
+    // Rim / back light from upper-right to separate nuts from the backdrop.
+    const rim = new THREE.DirectionalLight(0xffefd9, 1.6);
+    rim.position.set(10, 12, -10);
+    scene.add(rim);
+
+    scene.add(new THREE.HemisphereLight(0x5a6b4a, 0xe8dcc0, 0.55));
 
     /* ---------- composer (depth of field on desktop) ---------- */
     let composer = null, bokeh = null;
@@ -100,6 +118,7 @@ export default function HeroCanvas({ reducedMotion = false, mobile = false, tabl
     const nuts = [];
     const groups = {};
     const loaded = [];
+    const scattered = [];           // pistachios resting on the countertop
     const pointer = { ndc: new THREE.Vector2(9, 9), prev: new THREE.Vector2(9, 9), speed: 0, active: false };
     const raycaster = new THREE.Raycaster();
     const tmp = new THREE.Vector3(), closest = new THREE.Vector3(), dir = new THREE.Vector3();
@@ -108,8 +127,82 @@ export default function HeroCanvas({ reducedMotion = false, mobile = false, tabl
     const pos0 = CAMERA.pos.clone();
 
     /* ---------- foreground props ---------- */
-    const props = {};   // name -> {obj, base: Vector3}
+    const props = {};
     const dust = { geo: null, points: null, positions: null, velocities: null, count: 0 };
+    const counterY = ENV.position.y;
+
+    function buildFabric() {
+      const geo = new THREE.PlaneGeometry(13, 7);
+      geo.rotateX(-Math.PI / 2);
+      const mat = new THREE.MeshStandardMaterial({ color: 0x354430, roughness: 0.94, metalness: 0.01 });
+      const mesh = new THREE.Mesh(geo, mat);
+      mesh.position.set(-7.2, counterY + 0.015, 0);
+      mesh.receiveShadow = true;
+      scene.add(mesh);
+      props.fabric = { obj: mesh, base: mesh.position.clone() };
+    }
+
+    function buildJar() {
+      const group = new THREE.Group();
+      const bodyGeo = new THREE.CylinderGeometry(1.5, 1.5, 4.0, 28);
+      const rimGeo = new THREE.CylinderGeometry(1.68, 1.68, 0.4, 28);
+      const lidGeo = new THREE.CylinderGeometry(1.82, 1.82, 0.28, 28);
+      const glass = new THREE.MeshPhysicalMaterial({
+        color: 0xffffff, metalness: 0.0, roughness: 0.06, transmission: 0.78, transparent: true, opacity: 0.9,
+        clearcoat: 1.0, clearcoatRoughness: 0.08, side: THREE.DoubleSide,
+      });
+      const body = new THREE.Mesh(bodyGeo, glass);
+      body.position.y = 2.0;
+      const rim = new THREE.Mesh(rimGeo, glass);
+      rim.position.y = 4.15;
+      const lid = new THREE.Mesh(lidGeo, new THREE.MeshStandardMaterial({ color: 0x3a4432, roughness: 0.4, metalness: 0.1 }));
+      lid.position.y = 4.34;
+      group.add(body, rim, lid);
+      group.position.set(11.0, counterY + 2.0, 1.5);
+      group.castShadow = false; group.receiveShadow = false;
+      scene.add(group);
+      props.jar = { obj: group, base: group.position.clone() };
+    }
+
+    function buildPlant() {
+      const group = new THREE.Group();
+      const leafMat = new THREE.MeshStandardMaterial({ color: 0x4c704c, roughness: 0.92, metalness: 0 });
+      const stemMat = new THREE.MeshStandardMaterial({ color: 0x3a543a, roughness: 0.94, metalness: 0 });
+      const stem = new THREE.Mesh(new THREE.CylinderGeometry(0.05, 0.08, 1.5, 8), stemMat);
+      stem.position.y = 0.75;
+      group.add(stem);
+      for (let i = 0; i < 7; i++) {
+        const leaf = new THREE.Mesh(new THREE.CircleGeometry(0.5, 8), leafMat);
+        const ang = (i / 7) * Math.PI * 2;
+        leaf.position.set(Math.cos(ang) * 0.6, 1.15 + Math.sin(i * 1.3) * 0.4, Math.sin(ang) * 0.6);
+        leaf.rotation.z = ang + Math.PI / 2;
+        group.add(leaf);
+      }
+      group.position.set(13.5, counterY + 0.05, -7.5);
+      group.castShadow = false; group.receiveShadow = false;
+      scene.add(group);
+      props.plant = { obj: group, base: group.position.clone() };
+    }
+
+    function buildDust() {
+      const count = tier.dof ? 140 : 70;
+      const positions = new Float32Array(count * 3);
+      const velocities = new Float32Array(count);
+      for (let i = 0; i < count; i++) {
+        positions[i * 3] = (Math.random() - 0.5) * 44;
+        positions[i * 3 + 1] = (Math.random() - 0.5) * 16;
+        positions[i * 3 + 2] = (Math.random() - 0.5) * 34;
+        velocities[i] = 0.12 + Math.random() * 0.22;
+      }
+      dust.geo = new THREE.BufferGeometry();
+      dust.geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+      const mat = new THREE.PointsMaterial({ color: 0xe8dcc0, size: tier.dof ? 0.2 : 0.16, transparent: true, opacity: 0.55, sizeAttenuation: true });
+      dust.points = new THREE.Points(dust.geo, mat);
+      dust.points.frustumCulled = false;
+      dust.points.renderOrder = 1;
+      scene.add(dust.points);
+      dust.positions = positions; dust.velocities = velocities; dust.count = count;
+    }
 
     function layout() {
       camera.updateMatrixWorld();
@@ -129,9 +222,9 @@ export default function HeroCanvas({ reducedMotion = false, mobile = false, tabl
         if (i < 2) layer = LAYERS[0]; else if (i < 4) layer = LAYERS[2];
         let x, y, tries = 0;
         do {
-          x = lerp(-1.02, 1.02, rand()); y = lerp(-0.42, 1.0, rand());
+          x = lerp(-1.02, 1.02, rand()); y = lerp(-0.5, 1.05, rand());
           const inText = x > TEXT_ZONE.x[0] && x < TEXT_ZONE.x[1] && y > TEXT_ZONE.y[0] && y < TEXT_ZONE.y[1];
-          if (!inText || (layer.name === 'near' && Math.abs(x) > 0.85) || rand() < 0.07) break;
+          if (!inText || (layer.name === 'near' && Math.abs(x) > 0.88) || rand() < 0.08) break;
         } while (++tries < 40);
         const s = lerp(layer.scale[0], layer.scale[1], rand());
         const q = new THREE.Quaternion().setFromEuler(new THREE.Euler(rand() * 6.28, rand() * 6.28, rand() * 6.28));
@@ -139,7 +232,7 @@ export default function HeroCanvas({ reducedMotion = false, mobile = false, tabl
         total[type] = (total[type] || 0);
         nuts.push({ type, idx: total[type]++, ndc: new THREE.Vector2(x, y), z: lerp(layer.z[0], layer.z[1], rand()), scale: s,
           home: new THREE.Vector3(), pos: new THREE.Vector3(), off: new THREE.Vector3(), vel: new THREE.Vector3(),
-          q, angVel: baseSpin.clone(), baseSpin, phase: rand() * 6.28, bobAmp: lerp(0.08, 0.22, rand()), layer: layer.name });
+          q, angVel: baseSpin.clone(), baseSpin, phase: rand() * 6.28, bobAmp: lerp(0.1, 0.26, rand()), layer: layer.name });
       });
       return total;
     }
@@ -167,33 +260,31 @@ export default function HeroCanvas({ reducedMotion = false, mobile = false, tabl
             dir.copy(n.pos).sub(closest); dir.z *= 0.25;
             if (dir.lengthSq() < 1e-6) dir.set(Math.random() - 0.5, Math.random() - 0.5, 0);
             dir.normalize();
-            n.vel.addScaledVector(dir, k * (HOVER.push + 14 * pointer.speed) * dt);
+            n.vel.addScaledVector(dir, k * (HOVER.push + 16 * pointer.speed) * dt);
             axis.set(dir.y, -dir.x, (Math.random() - 0.5) * 0.8).normalize();
-            n.angVel.addScaledVector(axis, k * (HOVER.spinKick + 8 * pointer.speed) * dt);
+            n.angVel.addScaledVector(axis, k * (HOVER.spinKick + 10 * pointer.speed) * dt);
           }
         }
         n.vel.addScaledVector(n.off, -HOVER.spring * dt).multiplyScalar(Math.exp(-HOVER.damping * dt));
         n.off.addScaledVector(n.vel, dt);
         if (n.off.length() > HOVER.maxOffset) n.off.setLength(HOVER.maxOffset);
-        const bob = Math.sin(time * 0.7 + n.phase) * n.bobAmp, sway = Math.cos(time * 0.45 + n.phase * 1.3) * n.bobAmp * 0.6;
+        const bob = Math.sin(time * 0.65 + n.phase) * n.bobAmp, sway = Math.cos(time * 0.4 + n.phase * 1.4) * n.bobAmp * 0.55;
         n.pos.copy(n.home).add(n.off); n.pos.y += bob; n.pos.x += sway;
-        n.angVel.lerp(n.baseSpin, 1 - Math.exp(-1.4 * dt));
+        n.angVel.lerp(n.baseSpin, 1 - Math.exp(-1.5 * dt));
         const w = n.angVel.length();
         if (w > 1e-5) { axis.copy(n.angVel).divideScalar(w); dq.setFromAxisAngle(axis, w * dt); n.q.premultiply(dq).normalize(); }
       }
-      // dust float
       if (dust.points) {
         const p = dust.positions, v = dust.velocities;
         for (let i = 0; i < dust.count; i++) {
           p[i * 3 + 1] += v[i] * dt;
-          if (p[i * 3 + 1] > 6) { p[i * 3 + 1] = -6; p[i * 3] = (Math.random() - 0.5) * 40; p[i * 3 + 2] = (Math.random() - 0.5) * 30; }
+          if (p[i * 3 + 1] > 7) { p[i * 3 + 1] = -7; p[i * 3] = (Math.random() - 0.5) * 44; p[i * 3 + 2] = (Math.random() - 0.5) * 34; }
         }
         dust.geo.attributes.position.needsUpdate = true;
       }
-      // cinematic parallax
       const px = pointer.active ? pointer.ndc.x : 0, py = pointer.active ? pointer.ndc.y : 0;
-      camera.position.x += (pos0.x + px * 0.35 - camera.position.x) * (1 - Math.exp(-2.5 * dt));
-      camera.position.y += (pos0.y + py * 0.2 - camera.position.y) * (1 - Math.exp(-2.5 * dt));
+      camera.position.x += (pos0.x + px * 0.3 - camera.position.x) * (1 - Math.exp(-2.2 * dt));
+      camera.position.y += (pos0.y + py * 0.18 - camera.position.y) * (1 - Math.exp(-2.2 * dt));
       camera.lookAt(CAMERA.target);
       writeMatrices();
     }
@@ -226,82 +317,6 @@ export default function HeroCanvas({ reducedMotion = false, mobile = false, tabl
     let visible = true;
     const io = new window.IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0 }); io.observe(canvas);
 
-    /* ---------- build foreground props ---------- */
-    const counterY = ENV.position.y;
-
-    function buildFabric() {
-      const geo = new THREE.PlaneGeometry(10, 6);
-      const mat = new THREE.MeshStandardMaterial({ color: 0x3a4a34, roughness: 0.92, metalness: 0.02 });
-      const mesh = new THREE.Mesh(geo, mat);
-      mesh.rotation.x = -Math.PI / 2;
-      mesh.position.set(-7.5, counterY + 0.01, -1);
-      mesh.receiveShadow = true;
-      scene.add(mesh);
-      props.fabric = { obj: mesh, base: mesh.position.clone() };
-    }
-
-    function buildJar() {
-      const group = new THREE.Group();
-      const bodyGeo = new THREE.CylinderGeometry(1.6, 1.6, 4.2, 24);
-      const rimGeo = new THREE.CylinderGeometry(1.75, 1.75, 0.35, 24);
-      const mat = new THREE.MeshPhysicalMaterial({
-        color: 0xffffff, metalness: 0.0, roughness: 0.08, transmission: 0.72, transparent: true, opacity: 0.85,
-        clearcoat: 1.0, clearcoatRoughness: 0.1, side: THREE.DoubleSide,
-      });
-      const body = new THREE.Mesh(bodyGeo, mat);
-      body.castShadow = false; body.receiveShadow = false;
-      const rim = new THREE.Mesh(rimGeo, mat);
-      rim.position.y = 2.1;
-      rim.castShadow = false; rim.receiveShadow = false;
-      group.add(body, rim);
-      group.position.set(10.5, counterY + 2.1, 1);
-      group.castShadow = false; group.receiveShadow = false;
-      scene.add(group);
-      props.jar = { obj: group, base: group.position.clone() };
-    }
-
-    function buildPlant() {
-      const group = new THREE.Group();
-      const leafMat = new THREE.MeshStandardMaterial({ color: 0x4a6b4a, roughness: 0.9, metalness: 0 });
-      const stemGeo = new THREE.CylinderGeometry(0.06, 0.09, 1.6, 8);
-      const stemMat = new THREE.MeshStandardMaterial({ color: 0x3a5a3a, roughness: 0.9, metalness: 0 });
-      const stem = new THREE.Mesh(stemGeo, stemMat);
-      stem.position.y = 0.8;
-      group.add(stem);
-      for (let i = 0; i < 6; i++) {
-        const leafGeo = new THREE.CircleGeometry(0.45, 8);
-        const leaf = new THREE.Mesh(leafGeo, leafMat);
-        const ang = (i / 6) * Math.PI * 2;
-        leaf.position.set(Math.cos(ang) * 0.55, 1.2 + Math.sin(i) * 0.35, Math.sin(ang) * 0.55);
-        leaf.rotation.z = ang + Math.PI / 2;
-        group.add(leaf);
-      }
-      group.position.set(13, counterY + 0.1, -8);
-      group.castShadow = false; group.receiveShadow = false;
-      scene.add(group);
-      props.plant = { obj: group, base: group.position.clone() };
-    }
-
-    function buildDust() {
-      const count = tier.dof ? 120 : 60;
-      const positions = new Float32Array(count * 3);
-      const velocities = new Float32Array(count);
-      for (let i = 0; i < count; i++) {
-        positions[i * 3] = (Math.random() - 0.5) * 40;
-        positions[i * 3 + 1] = (Math.random() - 0.5) * 14;
-        positions[i * 3 + 2] = (Math.random() - 0.5) * 30;
-        velocities[i] = 0.15 + Math.random() * 0.25;
-      }
-      dust.geo = new THREE.BufferGeometry();
-      dust.geo.setAttribute('position', new THREE.BufferAttribute(positions, 3));
-      const mat = new THREE.PointsMaterial({ color: 0xe8dcc0, size: tier.dof ? 0.18 : 0.14, transparent: true, opacity: 0.5, sizeAttenuation: true });
-      dust.points = new THREE.Points(dust.geo, mat);
-      dust.points.frustumCulled = false;
-      dust.points.renderOrder = 1;
-      scene.add(dust.points);
-      dust.positions = positions; dust.velocities = velocities; dust.count = count;
-    }
-
     /* ---------- load assets ---------- */
     const loader = new GLTFLoader();
     const load = (f) => loader.loadAsync(MODEL_BASE + f);
@@ -309,22 +324,36 @@ export default function HeroCanvas({ reducedMotion = false, mobile = false, tabl
       .then(([closed, open, kernel, env, pileGltf]) => {
         if (disposed) { [closed, open, kernel, env, pileGltf].forEach((g) => disposeScene(g.scene)); return; }
         loaded.push(closed, open, kernel, env, pileGltf);
-        // environment: strip exported light, enable shadows
+        // environment: strip exported light (we use our own), keep its PBR textures, enable shadows
         env.scene.position.copy(ENV.position);
         const dead = []; env.scene.traverse((o) => { if (o.isLight) dead.push(o); if (o.isMesh) { o.receiveShadow = true; } });
         dead.forEach((o) => o.parent.remove(o));
         scene.add(env.scene);
 
-        // pile heap (bottom-left bowl) - keep its own textured materials
-        const pileMesh = pileGltf.scene.children[0] || pileGltf.scene;
-        const pileClone = pileMesh.clone(true);
+        // pistachio heap (bottom-left bowl) - keep its real textured materials
+        const pileSource = pileGltf.scene.children[0] || pileGltf.scene;
+        const pileClone = pileSource.clone(true);
         pileClone.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
-        pileClone.position.set(-11, counterY + 0.02, 0);
-        pileClone.scale.setScalar(0.9);
+        pileClone.position.set(-9.6, counterY + 0.02, 1.0);
+        pileClone.scale.setScalar(0.85);
         scene.add(pileClone);
         props.pile = { obj: pileClone, base: pileClone.position.clone() };
 
-        // other props
+        // scattered pistachios resting on the countertop surface
+        const shellMesh = meshesOf(closed)[0];
+        for (let i = 0; i < tier.scattered; i++) {
+          const m = shellMesh.clone(true);
+          m.castShadow = true; m.receiveShadow = true;
+          const sx = lerp(-12, -4, Math.random());
+          const sz = lerp(-2, 4, Math.random());
+          m.position.set(sx, counterY + 0.12, sz);
+          m.rotation.set(Math.random() * 6.28, Math.random() * 6.28, Math.random() * 6.28);
+          const ss = 0.35 + Math.random() * 0.5;
+          m.scale.set(ss, ss * 0.85, ss);
+          scene.add(m);
+          scattered.push(m);
+        }
+
         buildFabric();
         buildJar();
         buildPlant();
@@ -364,6 +393,7 @@ export default function HeroCanvas({ reducedMotion = false, mobile = false, tabl
       loaded.forEach((g) => disposeScene(g.scene));
       [props.fabric, props.jar, props.plant, props.pile].forEach((p) => {
         if (p && p.obj) { p.obj.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) { const ms = Array.isArray(o.material) ? o.material : [o.material]; ms.forEach(m => m.dispose()); } }); scene.remove(p.obj); } });
+      scattered.forEach((m) => { m.geometry.dispose(); if (m.material) m.material.dispose(); scene.remove(m); });
       if (dust.points) { dust.geo.dispose(); dust.points.material.dispose(); scene.remove(dust.points); }
       composer && composer.dispose(); renderer.dispose();
     };
