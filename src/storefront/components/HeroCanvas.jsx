@@ -33,7 +33,7 @@ const LAYERS = [
   { name: 'far',  z: [-8.5, -3.5], scale: [0.20, 0.30], p: 0.18, spin: 0.75 },
 ];
 const TEXT_ZONE = { x: [-0.95, -0.02], y: [-0.55, 0.45] };
-const HOVER = { radius: 1.8, push: 24, spinKick: 20, spring: 18, damping: 4.4, maxOffset: 2.6 };
+const HOVER = { radius: 2.0, push: 20, spinKick: 16, spring: 20, damping: 4.6, maxOffset: 2.8 };
 
 /* ------------------------------------------------------------------ helpers */
 function rng(seed) {
@@ -260,7 +260,7 @@ export default function HeroCanvas({ reducedMotion = false, mobile = false, tabl
         n.off.addScaledVector(n.vel, dt);
         if (n.off.length() > HOVER.maxOffset) n.off.setLength(HOVER.maxOffset);
         const bob = Math.sin(time * 0.65 + n.phase) * n.bobAmp, sway = Math.cos(time * 0.4 + n.phase * 1.4) * n.bobAmp * 0.55;
-        n.pos.copy(n.home).add(n.off); n.pos.y += bob; n.pos.x += sway;
+        n.pos.copy(n.home).add(n.off); n.pos.y += bob * 0.8; n.pos.x += sway * 0.8;
         n.angVel.lerp(n.baseSpin, 1 - Math.exp(-1.5 * dt));
         const w = n.angVel.length();
         if (w > 1e-5) { axis.copy(n.angVel).divideScalar(w); dq.setFromAxisAngle(axis, w * dt); n.q.premultiply(dq).normalize(); }
@@ -297,7 +297,7 @@ export default function HeroCanvas({ reducedMotion = false, mobile = false, tabl
     }
 
     /* ---------- pointer (window: canvas sits BEHIND hero text) ---------- */
-    function onMove(e) {
+function onMove(e) {
       const r = canvas.getBoundingClientRect();
       const x = ((e.clientX - r.left) / r.width) * 2 - 1, y = -((e.clientY - r.top) / r.height) * 2 + 1;
       pointer.active = x >= -1 && x <= 1 && y >= -1 && y <= 1;
@@ -305,9 +305,31 @@ export default function HeroCanvas({ reducedMotion = false, mobile = false, tabl
       pointer.speed = Math.max(pointer.speed, pointer.prev.distanceTo(pointer.ndc) * 40);
     }
     const onLeave = () => { pointer.active = false; };
+    const onClick = (e) => {
+      const r = canvas.getBoundingClientRect();
+      const x = ((e.clientX - r.left) / r.width) * 2 - 1, y = -((e.clientY - r.top) / r.height) * 2 + 1;
+      pointer.active = x >= -1 && x <= 1 && y >= -1 && y <= 1;
+      pointer.prev.copy(pointer.ndc); pointer.ndc.set(x, y);
+      pointer.speed = Math.max(pointer.speed, 1);
+      for (const n of nuts) {
+        closest.set(0, 0, 0);
+        raycaster.ray.closestPointToPoint(n.pos, closest);
+        const d = closest.distanceTo(n.pos), R = HOVER.radius * n.scale * 2.5 * 0.5 + 0.35;
+        if (d < R) {
+          const k = 1 - d / R;
+          dir.copy(n.pos).sub(closest); dir.z *= 0.25;
+          if (dir.lengthSq() < 1e-6) dir.set(Math.random() - 0.5, Math.random() - 0.5, 0);
+          dir.normalize();
+          n.vel.addScaledVector(dir, k * HOVER.push);
+          axis.set(dir.y, -dir.x, (Math.random() - 0.5) * 0.8).normalize();
+          n.angVel.addScaledVector(axis, k * HOVER.spinKick);
+        }
+      }
+    };
     if (!reducedMotion) {
       window.addEventListener('pointermove', onMove, { passive: true });
       window.addEventListener('pointerdown', onMove, { passive: true });
+      window.addEventListener('click', onClick, { passive: true });
       document.addEventListener('pointerleave', onLeave);
     }
     const ro = new window.ResizeObserver(resize); ro.observe(canvas);
