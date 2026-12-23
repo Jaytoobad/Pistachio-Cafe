@@ -24,7 +24,7 @@ const TIERS = {
   tablet:  { closed: 4, open: 3, kernel: 1, scattered: 2, dpr: 1.75, shadow: 256, dof: false, lite: false },
   mobile:  { closed: 2, open: 1, kernel: 0, scattered: 2, dpr: 1.5, shadow: 0, dof: false, lite: true },
 };
-const CAMERA = { fov: 36, pos: new THREE.Vector3(0, 1.2, 8), target: new THREE.Vector3(0, -2, -6) };
+const CAMERA = { fov: 45, pos: new THREE.Vector3(0, 2, 16), target: new THREE.Vector3(0, -2, -8) };
 const ENV = { position: new THREE.Vector3(0, -3, -5.5) };
 const BG = 0x232c1e;
 const LAYERS = [
