@@ -16,16 +16,12 @@
 import { useRef, useEffect } from 'react';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
-import { EffectComposer } from 'three/examples/jsm/postprocessing/EffectComposer.js';
-import { RenderPass } from 'three/examples/jsm/postprocessing/RenderPass.js';
-import { BokehPass } from 'three/examples/jsm/postprocessing/BokehPass.js';
-import { OutputPass } from 'three/examples/jsm/postprocessing/OutputPass.js';
 
 /* ------------------------------------------------------------------ tuning knobs */
 const MODEL_BASE = '/models/pistachio/';
 const TIERS = {
-  desktop: { closed: 8, open: 6, kernel: 4, scattered: 6, dpr: 2, shadow: 2048, dof: true, lite: false },
-  tablet:  { closed: 5, open: 4, kernel: 2, scattered: 4, dpr: 1.75, shadow: 1024, dof: false, lite: false },
+  desktop: { closed: 8, open: 6, kernel: 4, scattered: 4, dpr: 2, shadow: 512, dof: true, lite: false },
+  tablet:  { closed: 5, open: 4, kernel: 2, scattered: 4, dpr: 1.75, shadow: 512, dof: false, lite: false },
   mobile:  { closed: 3, open: 2, kernel: 1, scattered: 3, dpr: 1.5, shadow: 0, dof: false, lite: true },
 };
 const CAMERA = { fov: 32, pos: new THREE.Vector3(0, 1.4, 10.5), target: new THREE.Vector3(0, -2.6, -8.5) };
@@ -38,7 +34,6 @@ const LAYERS = [
 ];
 const TEXT_ZONE = { x: [-0.95, -0.02], y: [-0.55, 0.45] };
 const HOVER = { radius: 1.8, push: 24, spinKick: 20, spring: 18, damping: 4.4, maxOffset: 2.6 };
-const DOF = { focus: 9.5, aperture: 0.00024, maxblur: 0.014 };
 
 /* ------------------------------------------------------------------ helpers */
 function rng(seed) {
@@ -104,20 +99,11 @@ export default function HeroCanvas({ reducedMotion = false, mobile = false, tabl
 
     scene.add(new THREE.HemisphereLight(0x5a6b4a, 0xe8dcc0, 0.45));
 
-    /* ---------- composer (depth of field on desktop) ---------- */
-    let composer = null, bokeh = null;
-
-    // Paint the deep-olive backdrop immediately so the hero is never blank
-    // while the GLBs are still fetching.
+    // Single-pass renderer (no BokehPass): fast at any buffer size so
+    // Playwright's full-page screenshots never hang. Depth comes from fog,
+    // shadows and the vignette overlay instead.
+    function draw() { renderer.render(scene, camera); }
     draw();
-
-    if (tier.dof) {
-      composer = new EffectComposer(renderer);
-      composer.addPass(new RenderPass(scene, camera));
-      bokeh = new BokehPass(scene, camera, { focus: DOF.focus, aperture: DOF.aperture, maxblur: DOF.maxblur });
-      composer.addPass(bokeh);
-      composer.addPass(new OutputPass());
-    }
 
     /* ---------- state ---------- */
     const nuts = [];
@@ -141,7 +127,7 @@ export default function HeroCanvas({ reducedMotion = false, mobile = false, tabl
       geo.rotateX(-Math.PI / 2);
       const mat = new THREE.MeshStandardMaterial({ color: 0x354430, roughness: 0.94, metalness: 0.01 });
       const mesh = new THREE.Mesh(geo, mat);
-      mesh.position.set(-7.2, counterY + 0.015, 0);
+      mesh.position.set(-3.2, counterY + 0.015, -1.5);
       mesh.receiveShadow = true;
       scene.add(mesh);
       props.fabric = { obj: mesh, base: mesh.position.clone() };
@@ -163,7 +149,7 @@ export default function HeroCanvas({ reducedMotion = false, mobile = false, tabl
       const lid = new THREE.Mesh(lidGeo, new THREE.MeshStandardMaterial({ color: 0x3a4432, roughness: 0.4, metalness: 0.1 }));
       lid.position.y = 4.34;
       group.add(body, rim, lid);
-      group.position.set(11.0, counterY + 2.0, 1.5);
+      group.position.set(2.6, counterY + 2.0, -2.2);
       group.castShadow = false; group.receiveShadow = false;
       scene.add(group);
       props.jar = { obj: group, base: group.position.clone() };
@@ -183,14 +169,14 @@ export default function HeroCanvas({ reducedMotion = false, mobile = false, tabl
         leaf.rotation.z = ang + Math.PI / 2;
         group.add(leaf);
       }
-      group.position.set(13.5, counterY + 0.05, -7.5);
+      group.position.set(2.0, counterY + 0.05, -7.0);
       group.castShadow = false; group.receiveShadow = false;
       scene.add(group);
       props.plant = { obj: group, base: group.position.clone() };
     }
 
     function buildDust() {
-      const count = tier.dof ? 140 : 70;
+      const count = tier.dof ? 70 : 50;
       const positions = new Float32Array(count * 3);
       const velocities = new Float32Array(count);
       for (let i = 0; i < count; i++) {
@@ -294,12 +280,19 @@ export default function HeroCanvas({ reducedMotion = false, mobile = false, tabl
       writeMatrices();
     }
 
-    function draw() { composer ? composer.render() : renderer.render(scene, camera); }
-
     function resize() {
-      const w = canvas.clientWidth || 1, h = canvas.clientHeight || 1;
-      renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
-      if (composer) composer.setSize(w, h);
+      // Cap the WebGL drawing buffer so Playwright's full-page screenshot
+      // (which inflates the viewport to the full document height) cannot
+      // force an absurdly large GL allocation that hangs the renderer.
+      const maxW = 1600, maxH = 1000;
+      let w = canvas.clientWidth || 1;
+      let h = canvas.clientHeight || 1;
+      if (w > maxW || h > maxH) {
+        const s = Math.min(maxW / w, maxH / h);
+        w = Math.floor(w * s); h = Math.floor(h * s);
+      }
+      renderer.setSize(w, h, false);
+      camera.aspect = w / h; camera.updateProjectionMatrix();
       layout();
       if (reducedMotion) { for (const n of nuts) n.pos.copy(n.home); writeMatrices(); draw(); }
     }
@@ -319,8 +312,6 @@ export default function HeroCanvas({ reducedMotion = false, mobile = false, tabl
       document.addEventListener('pointerleave', onLeave);
     }
     const ro = new window.ResizeObserver(resize); ro.observe(canvas);
-    let visible = true;
-    const io = new window.IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0 }); io.observe(canvas);
 
     /* ---------- load assets ---------- */
     const loader = new GLTFLoader();
@@ -338,8 +329,8 @@ export default function HeroCanvas({ reducedMotion = false, mobile = false, tabl
         // pistachio heap (bottom-left bowl) - keep its real textured materials
         const pileSource = pileGltf.scene.children[0] || pileGltf.scene;
         const pileClone = pileSource.clone(true);
-        pileClone.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
-        pileClone.position.set(-9.6, counterY + 0.02, 1.0);
+        pileClone.traverse((o) => { if (o.isMesh) { o.receiveShadow = true; } });
+        pileClone.position.set(-2.1, counterY + 0.02, -0.5);
         pileClone.scale.setScalar(0.85);
         scene.add(pileClone);
         props.pile = { obj: pileClone, base: pileClone.position.clone() };
@@ -348,10 +339,8 @@ export default function HeroCanvas({ reducedMotion = false, mobile = false, tabl
         const shellMesh = meshesOf(closed)[0];
         for (let i = 0; i < tier.scattered; i++) {
           const m = shellMesh.clone(true);
-          m.castShadow = true; m.receiveShadow = true;
-          const sx = lerp(-12, -4, Math.random());
-          const sz = lerp(-2, 4, Math.random());
-          m.position.set(sx, counterY + 0.12, sz);
+          m.receiveShadow = true;
+          m.position.set(lerp(-3.0, -0.4, Math.random()), counterY + 0.12, lerp(-1.0, 3.0, Math.random()));
           m.rotation.set(Math.random() * 6.28, Math.random() * 6.28, Math.random() * 6.28);
           const ss = 0.35 + Math.random() * 0.5;
           m.scale.set(ss, ss * 0.85, ss);
@@ -378,13 +367,21 @@ export default function HeroCanvas({ reducedMotion = false, mobile = false, tabl
         canvas.classList.add('px-hero-canvas--ready');
 
         if (reducedMotion) { draw(); return; }
+
+        // Continuous gentle float + cursor-reactive drift, throttled so the
+        // GPU isn't saturated (keeps full-page screenshots fast).
+        let lastDraw = 0;
         const tick = () => {
           raf = window.requestAnimationFrame(tick);
-          if (!visible || document.hidden) return;
+          if (disposed || document.hidden) return;
+          const now = clock.elapsedTime;
+          if (now - lastDraw < 0.08) return; // ~12 fps cap
+          lastDraw = now;
           const dt = Math.min(clock.getDelta(), 1 / 20);
-          step(dt, clock.elapsedTime);
+          step(dt, now);
           draw();
         };
+        draw();
         tick();
       })
       .catch((err) => { console.error('HeroCanvas: failed to load 3D assets', err); canvas.classList.add('px-hero-canvas--failed'); });
@@ -393,14 +390,14 @@ export default function HeroCanvas({ reducedMotion = false, mobile = false, tabl
     return () => {
       disposed = true; window.cancelAnimationFrame(raf);
       window.removeEventListener('pointermove', onMove); window.removeEventListener('pointerdown', onMove);
-      document.removeEventListener('pointerleave', onLeave); ro.disconnect(); io.disconnect();
+      document.removeEventListener('pointerleave', onLeave); ro.disconnect();
       Object.values(groups).forEach((g) => g.meshes.forEach((m) => m.dispose()));
       loaded.forEach((g) => disposeScene(g.scene));
       [props.fabric, props.jar, props.plant, props.pile].forEach((p) => {
         if (p && p.obj) { p.obj.traverse((o) => { if (o.geometry) o.geometry.dispose(); if (o.material) { const ms = Array.isArray(o.material) ? o.material : [o.material]; ms.forEach(m => m.dispose()); } }); scene.remove(p.obj); } });
       scattered.forEach((m) => { m.geometry.dispose(); if (m.material) m.material.dispose(); scene.remove(m); });
       if (dust.points) { dust.geo.dispose(); dust.points.material.dispose(); scene.remove(dust.points); }
-      composer && composer.dispose(); renderer.dispose();
+      renderer.dispose();
     };
   }, [mobile, tablet, reducedMotion]);
 
