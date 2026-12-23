@@ -36,59 +36,55 @@
   color: var(--color-espresso);
 }
 
-/* --- Hero ------------------------------------------------------------------
-   One layout for every screen: the photo arch and the copy sit in one flexible
-   container. Phones stack them (photo first); wider screens put them side by
-   side. Text sizes are fluid but capped so nothing is oversized. */
+/* --- Hero ---------------------------------------------------------------
+
+   Elegant hero with transparent canvas overlay and typographic copy.
+   The Three.js canvas sits beneath the text, rendered at full hero size.
+   Phones stack copy on hero; wider screens keep a fluid max-width.
+   ========================================================================== */
+
+/* --- Hero --------------------------------------------------------------- */
 
 .px-hero {
-  --arch-h: clamp(220px, 36svh, 340px);
   position: relative;
   isolation: isolate;
-  display: flex;
-  align-items: center;
   min-height: calc(100svh - var(--announcement-height));
   margin-top: calc(var(--site-header-height) * -1);
   padding: calc(var(--site-header-height) + var(--space-4)) 0 calc(var(--space-8) + var(--safe-area-bottom));
   overflow: hidden;
-  background: var(--color-sage-dark);
+  background: var(--color-espresso);
   color: var(--color-cream);
+  --canvas-z: 0;
 }
 
-.px-hero-inner {
-  position: relative;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  gap: var(--space-5);
-  width: 100%;
-  max-width: 1280px;
-  margin-inline: auto;
-  padding-inline: var(--container-gutter-mobile);
+.px-hero html-full {
+  overflow-x: hidden;
 }
 
-.px-arch {
-  order: -1;
-  align-self: center;
-  flex-shrink: 0;
-  width: calc(var(--arch-h) * 0.75);
-  height: var(--arch-h);
-  border-radius: 999px 999px 24px 24px;
-  overflow: hidden;
-  background: var(--color-cream-dim);
-  box-shadow: var(--shadow-lg);
-}
-
-.px-arch-img {
-  display: block;
+/* Three.js canvas &ndash; full hero background, beneath the text layer */
+.px-hero-canvas {
+  position: absolute;
+  inset: 0;
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  transform-origin: 50% 60%;
+  z-index: var(--canvas-z, 0);
+  pointer-events: none;
+  display: block;
+  opacity: 0.9;
 }
 
-.px-hero-copy { min-width: 0; }
+/* State classes kept for compatibility (JS may add/remove them) */
+.px-hero-canvas--ready { opacity: 1; }
+.px-hero-canvas--failed { opacity: 0; }
 
+/* Copy layer &ndash; sits on top of the canvas */
+.px-hero-copy {
+  min-width: 0;
+  position: relative;
+  z-index: 2;
+}
+
+/* Status line */
 .px-hero-status {
   display: inline-flex;
   align-items: center;
@@ -135,6 +131,7 @@
 
 .px-hero-actions { display: flex; flex-wrap: wrap; gap: var(--space-3); }
 
+/* Hero CTA button */
 .px-btn {
   display: inline-flex;
   align-items: center;
@@ -157,121 +154,18 @@
 .px-btn-ghost { border-color: color-mix(in srgb, var(--color-cream) 55%, transparent); color: var(--color-cream); }
 .px-btn-ghost:hover { background: color-mix(in srgb, var(--color-cream) 14%, transparent); }
 
-/* Short phones: shrink the photo so the headline and sub text stay on screen. */
+/* Reduced-height phone fallback */
 @media (max-height: 700px) and (max-width: 899px) {
-  .px-hero { --arch-h: clamp(170px, 30svh, 240px); }
-}
-
-/* Large phones and small tablets: a little more room for the copy. */
-@media (min-width: 600px) and (max-width: 899px) {
-  .px-hero { --arch-h: clamp(260px, 38svh, 380px); }
-  .px-hero-title { font-size: clamp(2.75rem, 7vw, 3.75rem); }
-  .px-hero-sub { font-size: var(--text-lg); }
-}
-
-/* Tablets landscape and desktops: copy on the left, photo on the right. */
-@media (min-width: 900px) {
-  .px-hero { --arch-h: min(66svh, 34vw, 560px); padding-bottom: var(--space-12); }
-
-  .px-hero-inner {
-    display: grid;
-    grid-template-columns: minmax(0, 1.1fr) minmax(0, 0.9fr);
-    align-items: center;
-    gap: clamp(32px, 5vw, 96px);
-    padding-inline: clamp(24px, 4vw, 64px);
-  }
-
-  .px-arch { order: 2; align-self: center; justify-self: end; }
-  .px-hero-title { font-size: clamp(3.25rem, 5.4vw, 5.5rem); line-height: 1.02; }
-  .px-hero-sub { font-size: var(--text-lg); }
-  .px-hero-foot { margin-top: var(--space-6); gap: var(--space-5); }
-}
-
-/* --- Three.js hero canvas -------------------------------------------------- */
-
-.px-hero-canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  z-index: 1;
-  pointer-events: none;
-  display: block;
-  opacity: 1;
-}
-
-.px-hero-canvas--ready {
-  /* canvas is visible from first paint; this class is retained for any
-     future content fade-in and stays at full opacity. */
-  opacity: 1;
-}
-
-.px-hero-canvas--failed {
-  opacity: 0;
-}
-
-/* Pistachio hero overlay: volumetric light shafts + vignette between the
-   canvas and the hero content. Pure CSS, no JS. */
-
-.px-hero-light {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  overflow: hidden;
-  mix-blend-mode: screen;
-}
-.px-hero-light::before, .px-hero-light::after {
-  content: "";
-  position: absolute;
-  inset: -25% -15%;
-  background:
-    linear-gradient(112deg, transparent 16%, rgba(255, 216, 168, .09) 22%, transparent 30%),
-    linear-gradient(112deg, transparent 30%, rgba(255, 216, 168, .06) 36%, transparent 45%),
-    linear-gradient(112deg, transparent 50%, rgba(255, 216, 168, .07) 56%, transparent 64%);
-  filter: blur(16px);
-  animation: px-shafts 14s ease-in-out infinite alternate;
-}
-.px-hero-light::after {
-  transform: scaleX(-1) translateX(6%);
-  opacity: .55;
-  animation-duration: 19s;
-}
-@keyframes px-shafts {
-  from { transform: translate3d(-3%, 0, 0); opacity: .8; }
-  to { transform: translate3d(3%, 1.5%, 0); opacity: 1; }
-}
-
-.px-hero-vignette {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-  pointer-events: none;
-  background:
-    radial-gradient(130% 100% at 55% 35%, transparent 50%, rgba(10, 16, 8, .72) 100%),
-    linear-gradient(90deg, rgba(12, 20, 10, .5) 0%, transparent 42%);
-}
-
-.px-hero > .px-hero-inner {
-  position: relative;
-  z-index: 2;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .px-hero-light::before, .px-hero-light::after { animation: none; }
+  .px-hero { padding-top: calc(var(--site-header-height) + var(--space-4)); }
 }
 
 /* --- Phone order bar ------------------------------------------------------- */
 
-.px-orderbar {
-  display: none;
-}
+.px-orderbar { display: none; }
 
 @media (max-width: 767px) {
   /* The bar at the bottom of the screen does the ordering on phones. */
-  .px-hero-actions {
-    display: none;
-  }
+  .px-hero-actions { display: none; }
 
   .px-hero { padding-bottom: calc(110px + var(--safe-area-bottom)); }
 
@@ -321,9 +215,7 @@
     font-size: var(--text-sm);
   }
 
-  .px-orderbar-total {
-    margin-left: auto;
-  }
+  .px-orderbar-total { margin-left: auto; }
 
   .sf-root {
     padding-bottom: calc(78px + var(--safe-area-bottom));

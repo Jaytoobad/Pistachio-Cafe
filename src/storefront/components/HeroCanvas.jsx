@@ -297,7 +297,7 @@ export default function HeroCanvas({ reducedMotion = false, mobile = false, tabl
     }
 
     /* ---------- pointer (window: canvas sits BEHIND hero text) ---------- */
-function onMove(e) {
+    function onMove(e) {
       const r = canvas.getBoundingClientRect();
       const x = ((e.clientX - r.left) / r.width) * 2 - 1, y = -((e.clientY - r.top) / r.height) * 2 + 1;
       pointer.active = x >= -1 && x <= 1 && y >= -1 && y <= 1;
