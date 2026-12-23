@@ -62,6 +62,9 @@
   --section-space-tablet: 72px;
   --section-space-desktop: 96px;
   --site-header-height: 64px;
+  /* Announcement bar is a fixed 36px strip above the header; the hero is
+     sized to end at the viewport bottom, so it is the full screen minus this. */
+  --announcement-height: 36px;
   --header-height: 72px;
   --sidebar-width: 240px;
 

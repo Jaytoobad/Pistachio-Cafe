@@ -47,7 +47,7 @@
   isolation: isolate;
   display: flex;
   align-items: center;
-  min-height: 100svh;
+  min-height: calc(100svh - var(--announcement-height));
   margin-top: calc(var(--site-header-height) * -1);
   padding: calc(var(--site-header-height) + var(--space-4)) 0 calc(var(--space-8) + var(--safe-area-bottom));
   overflow: hidden;

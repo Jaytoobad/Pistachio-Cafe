@@ -28,7 +28,7 @@ const CAMERA = { fov: 32, pos: new THREE.Vector3(0, 1.4, 10.5), target: new THRE
 const ENV = { position: new THREE.Vector3(0, -3.6, -6.0) };    // countertop top at world y=-3.6, wall behind
 const BG = 0x232c1e;                                           // deep olive backdrop
 const LAYERS = [
-  { name: 'near', z: [5.5, 8.5],  scale: [0.70, 1.05], p: 0.16, spin: 0.30 },
+  { name: 'near', z: [5.0, 6.5], scale: [0.55, 0.85], p: 0.16, spin: 0.30 },
   { name: 'mid',  z: [-1.5, 4.5], scale: [0.34, 0.50], p: 0.66, spin: 0.50 },
   { name: 'far',  z: [-8.5, -3.5], scale: [0.20, 0.30], p: 0.18, spin: 0.75 },
 ];
@@ -281,18 +281,17 @@ export default function HeroCanvas({ reducedMotion = false, mobile = false, tabl
     }
 
     function resize() {
-      // Cap the WebGL drawing buffer so Playwright's full-page screenshot
-      // (which inflates the viewport to the full document height) cannot
-      // force an absurdly large GL allocation that hangs the renderer.
-      const maxW = 1600, maxH = 1000;
+      // Match the drawing buffer to the canvas display size (clientWidth/Height)
+      // so the 3D scene renders at native resolution and with the exact aspect
+      // ratio of the visible hero - no upscaling, no cap that would downsample
+      // large desktop viewports. The canvas CSS stays 100% x 100% of the hero,
+      // so buffer == display size (times device pixel ratio). `false` keeps the
+      // CSS-driven sizing responsive while the buffer follows the real size.
       let w = canvas.clientWidth || 1;
       let h = canvas.clientHeight || 1;
-      if (w > maxW || h > maxH) {
-        const s = Math.min(maxW / w, maxH / h);
-        w = Math.floor(w * s); h = Math.floor(h * s);
-      }
       renderer.setSize(w, h, false);
-      camera.aspect = w / h; camera.updateProjectionMatrix();
+      camera.aspect = w / h;
+      camera.updateProjectionMatrix();
       layout();
       if (reducedMotion) { for (const n of nuts) n.pos.copy(n.home); writeMatrices(); draw(); }
     }
