@@ -24,6 +24,7 @@ export default function Hero({ status, todayHours }) {
         mobile={isMobile}
         tablet={isTablet}
       />
+      <div className="px-hero-overlay" aria-hidden="true" />
       <div className="px-hero-copy">
         <p className="px-hero-status">
           <span className={`px-dot${status.isOpen ? ' is-open' : ''}`} aria-hidden="true" />
