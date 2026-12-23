@@ -20,6 +20,8 @@ export default function Hero({ status, todayHours }) {
         mobile={isMobile}
         tablet={isTablet}
       />
+      <div className="px-hero-light" aria-hidden="true" />
+      <div className="px-hero-vignette" aria-hidden="true" />
       <div className="px-hero-inner">
         <div className="px-arch" aria-hidden="true">
           <img

@@ -208,6 +208,61 @@
   transition: opacity 0.6s ease;
 }
 
+.px-hero-canvas--failed {
+  opacity: 0;
+}
+
+/* Pistachio hero overlay: volumetric light shafts + vignette between the
+   canvas and the hero content. Pure CSS, no JS. */
+
+.px-hero-light {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  overflow: hidden;
+  mix-blend-mode: screen;
+}
+.px-hero-light::before, .px-hero-light::after {
+  content: "";
+  position: absolute;
+  inset: -20% -10%;
+  background:
+    linear-gradient(112deg, transparent 18%, rgba(255, 226, 170, .10) 24%, transparent 31%),
+    linear-gradient(112deg, transparent 33%, rgba(255, 226, 170, .07) 38%, transparent 46%),
+    linear-gradient(112deg, transparent 52%, rgba(255, 226, 170, .08) 57%, transparent 64%);
+  filter: blur(14px);
+  animation: px-shafts 14s ease-in-out infinite alternate;
+}
+.px-hero-light::after {
+  transform: scaleX(-1) translateX(8%);
+  opacity: .45;
+  animation-duration: 19s;
+}
+@keyframes px-shafts {
+  from { transform: translate3d(-2%, 0, 0); opacity: .75; }
+  to { transform: translate3d(2.5%, 1%, 0); opacity: 1; }
+}
+
+.px-hero-vignette {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background:
+    radial-gradient(120% 90% at 62% 40%, transparent 55%, rgba(14, 22, 12, .55) 100%),
+    linear-gradient(90deg, rgba(16, 26, 14, .38) 0%, transparent 46%);
+}
+
+.px-hero > .px-hero-inner {
+  position: relative;
+  z-index: 2;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .px-hero-light::before, .px-hero-light::after { animation: none; }
+}
+
 /* --- Phone order bar ------------------------------------------------------- */
 
 .px-orderbar {
