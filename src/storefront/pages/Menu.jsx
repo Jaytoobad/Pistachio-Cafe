@@ -144,7 +144,6 @@ export default function Menu() {
                     displayName={entry.variants || entry.sizeLabel ? entry.base : null}
                     onAdd={addToCart}
                     onQuickView={setQuickView}
-                    compact
                   />
                 ))}
                 {entries.length === 0 && PISTACHIO_IN_STORE.filter((x) => x.name && IN_STORE_BY_SLUG[menu.slug] && x.menu_id === `m-${menu.slug}`).map((item) => (
