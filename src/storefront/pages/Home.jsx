@@ -140,13 +140,15 @@ export default function Home() {
   const visibleMenus = menus.filter((menu) => menu.is_visible !== false);
 
   // Customer favourites: featured dishes first, then stable sort_order, up to four.
-  const availableDishes = dishes.filter((d) => d && d.is_available !== false && !d.is_hidden);
-  const featured = [...availableDishes]
-    .sort((a, b) => {
-      if (a.is_featured === b.is_featured) return (a.sort_order || 0) - (b.sort_order || 0);
-      return b.is_featured ? 1 : -1;
-    })
-    .slice(0, 4);
+  const availableDishes = dishes ? dishes.filter((d) => d && d.is_available !== false && !d.is_hidden) : [];
+  const featured = availableDishes.length > 0
+    ? [...availableDishes]
+        .sort((a, b) => {
+          if (a.is_featured === b.is_featured) return (a.sort_order || 0) - (b.sort_order || 0);
+          return b.is_featured ? 1 : -1;
+        })
+        .slice(0, 4)
+    : [];
 
   // Only approved reviews, and only the ones with a quote to read.
   const visibleReviews = reviews.filter((review) => String(review.comment || '').trim());
@@ -208,10 +210,10 @@ export default function Home() {
             </button>
             <div className="home-menu-grid" ref={menuCarouselRef} tabIndex={0} aria-label={HOME_MENU.carouselLabel}>
             {visibleMenus.map((menu) => {
-              const count = dishes.filter((dish) => dish.menu_id === menu.id).length;
+              const count = dishes ? dishes.filter((dish) => dish.menu_id === menu.id).length : 0;
               const photoPath = MENU_SECTION_IMAGES[menu.slug] || `/images/menus/${menu.slug}.jpg`;
               // Prefer a photo made for the category, then the first dish photo in it.
-              const dishPhoto = (dishes.find((dish) => dish.menu_id === menu.id && dish.image_url) || {}).image_url;
+              const dishPhoto = dishes ? (dishes.find((dish) => dish.menu_id === menu.id && dish.image_url) || {}).image_url : null;
               const smallDishPhoto = dishPhoto ? dishPhoto.replace('-960.webp', '-480.webp') : null;
               const photo = localImageExists(photoPath) ? photoPath : (smallDishPhoto && localImageExists(smallDishPhoto) ? smallDishPhoto : null);
               return (
