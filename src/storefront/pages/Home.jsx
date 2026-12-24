@@ -137,7 +137,7 @@ export default function Home() {
     };
   }, []);
 
-  const visibleMenus = menus.filter((menu) => menu.is_visible !== false);
+  const visibleMenus = menus ? menus.filter((menu) => menu.is_visible !== false) : [];
 
   // Customer favourites: featured dishes first, then stable sort_order, up to four.
   const availableDishes = dishes ? dishes.filter((d) => d && d.is_available !== false && !d.is_hidden) : [];
@@ -151,7 +151,7 @@ export default function Home() {
     : [];
 
   // Only approved reviews, and only the ones with a quote to read.
-  const visibleReviews = reviews.filter((review) => String(review.comment || '').trim());
+  const visibleReviews = reviews ? reviews.filter((review) => String(review.comment || '').trim()) : [];
 
   const handleAdd = (dish, qty) => {
     add({ id: dish.id, name: dish.name, price: dish.price, image_url: dish.image_url || null }, qty);
