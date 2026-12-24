@@ -1,14 +1,13 @@
 /**
- * HeroCanvas.jsx  -  Pistachio Cafe hero (elegant version)
+ * HeroCanvas.jsx  -  Pistachio Cafe hero (refined interactive version)
  *
  * Cinematic, photograph-like hero built entirely in Three.js. The cafe
  * environment (cafe-environment.glb: olive plaster wall + travertine counter)
  * uses its own real PBR textures - colours are never overridden. A warm,
  * golden key light enters from the upper area with soft shadows, deep olive
- * fog gives atmospheric depth, and a subtle vignette sells the look.
- * Floating pistachios (instanced closed/open/kernel) drift at three depths
- * and react gently to cursor position. Desktop gets soft depth-of-field;
- * mobile uses the -lite assets, no DOF/shadows.
+ * fog gives atmospheric depth. Floating pistachios (instanced closed/open/kernel)
+ * drift at three depths and react gently to cursor position. Desktop gets soft
+ * depth-of-field; mobile uses the -lite assets, no DOF/shadows.
  *
  * Needs in /public/models/pistachio/ :
  *   closed-shell.glb  open-shell.glb  kernel.glb  cafe-environment.glb  pile.glb   (+ *-lite variants)
@@ -75,8 +74,9 @@ export default function HeroCanvas({ reducedMotion = false, mobile = false, tabl
     camera.lookAt(CAMERA.target);
 
     /* ---------- cinematic lighting ---------- */
-    const sun = new THREE.DirectionalLight(0xffd8a8, 2.8);
-    sun.position.set(-10, 12, 3);
+    // Warm golden key sunlight from the upper area (front-left).
+    const sun = new THREE.DirectionalLight(0xffd8a8, 3.2);
+    sun.position.set(-11, 18, 5);
     if (tier.shadow) {
       sun.castShadow = true; sun.shadow.mapSize.set(tier.shadow, tier.shadow);
       sun.shadow.camera.near = 0.5; sun.shadow.camera.far = 30;
@@ -86,15 +86,18 @@ export default function HeroCanvas({ reducedMotion = false, mobile = false, tabl
     }
     scene.add(sun);
 
+    // Soft fill from the opposite side so shadows stay readable.
     const fill = new THREE.DirectionalLight(0xffffff, 0.35);
     fill.position.set(8, 2, -5);
     scene.add(fill);
 
+    // Rim / back light from upper-right to separate nuts from the backdrop.
     const rim = new THREE.DirectionalLight(0xffefd9, 1.2);
     rim.position.set(8, 8, -7);
     scene.add(rim);
 
-    scene.add(new THREE.HemisphereLight(0x5a6b4a, 0xe8dcc0, 0.35));
+    // Natural amber hemisphere light for subtle ambient glow.
+    scene.add(new THREE.HemisphereLight(0x6a5e52, 0xf0e8d0, 0.4));
 
     function draw() { renderer.render(scene, camera); }
     draw();
@@ -103,7 +106,7 @@ export default function HeroCanvas({ reducedMotion = false, mobile = false, tabl
     const nuts = [];
     const groups = {};
     const loaded = [];
-    const scattered = [];
+    const scattered = [];           // pistachios resting on the countertop
     const pointer = { ndc: new THREE.Vector2(9, 9), prev: new THREE.Vector2(9, 9), speed: 0, active: false };
     const raycaster = new THREE.Raycaster();
     const tmp = new THREE.Vector3(), closest = new THREE.Vector3(), dir = new THREE.Vector3();
