@@ -69,6 +69,16 @@ export default function HeroCanvas({ reducedMotion = false, mobile = false, tabl
 
     const scene = new THREE.Scene();
     scene.fog = new THREE.Fog(BG, 12, 38);
+    
+    // Floor/checkered pattern -- added immediately so its visible right away
+    const floorGeo = new THREE.PlaneGeometry(100, 100);
+    floorGeo.rotateX(-Math.PI / 2);
+    const floorMat = new THREE.MeshStandardMaterial({ color: 0x2a1f10, roughness: 0.8 });
+    const floor = new THREE.Mesh(floorGeo, floorMat);
+    floor.position.set(0, counterY - 0.5, 0);
+    floor.receiveShadow = true;
+    scene.add(floor);
+
     const camera = new THREE.PerspectiveCamera(CAMERA.fov, 1, 0.5, 70);
     camera.position.copy(CAMERA.pos);
     camera.lookAt(CAMERA.target);
