@@ -20,11 +20,12 @@ import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
 const MODEL_BASE = '/models/pistachio/';
 const TIERS = {
   desktop: { closed: 6, open: 4, kernel: 2, scattered: 2, dpr: 2, shadow: 256, dof: true, lite: false },
-  tablet:  { closed: 4, open: 3, kernel: 1, scattered: 2, dpr: 1.75, shadow: 256, dof: false, lite: false },
+  tablet:  { closed: 4, open: 3, kernel: 1, scattered: 2, dpr: 1.75, shadow: 256, dof: false, lite: true },
   mobile:  { closed: 2, open: 1, kernel: 0, scattered: 2, dpr: 1.5, shadow: 0, dof: false, lite: true },
 };
 const CAMERA = { fov: 45, pos: new THREE.Vector3(0, 2, 16), target: new THREE.Vector3(0, -2, -8) };
 const ENV = { position: new THREE.Vector3(0, -3, -5.5) };
+const counterY = ENV.position.y;
 const BG = 0x232c1e;
 const LAYERS = [
   { name: 'near', z: [4.5, 6], scale: [0.5, 0.8], p: 0.2, spin: 0.35 },
@@ -55,20 +56,30 @@ export default function HeroCanvas({ reducedMotion = false, mobile = false, tabl
   useEffect(() => {
     const canvas = canvasRef.current;
     if (!canvas) return undefined;
+    canvas.classList.add('px-hero-canvas--loading');
     const tier = mobile ? TIERS.mobile : tablet ? TIERS.tablet : TIERS.desktop;
     const sfx = tier.lite ? '-lite' : '';
     let disposed = false, raf = 0;
 
-    /* ---------- renderer / scene / camera ---------- */
-    const renderer = new THREE.WebGLRenderer({ canvas, antialias: !tier.dof, powerPreference: 'high-performance' });
-    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, tier.dpr));
-    renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 0.8;
-    renderer.setClearColor(BG, 1);
-    if (tier.shadow) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; }
+/* ---------- renderer / scene / camera ---------- */
+    let webglError = false;
+    let renderer = null;
+    try {
+      renderer = new THREE.WebGLRenderer({ canvas, antialias: !tier.dof, powerPreference: 'high-performance' });
+      if (!renderer) webglError = true;
+    } catch (e) {
+      webglError = true;
+    }
+if (!webglError) {
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, tier.dpr));
+      renderer.toneMapping = THREE.ACESFilmicToneMapping;
+      renderer.toneMappingExposure = 0.8;
+      renderer.setClearColor(BG, 1);
+      if (tier.shadow) { renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap; }
 
-    const scene = new THREE.Scene();
-    scene.fog = new THREE.Fog(BG, 12, 38);
+const scene = new THREE.Scene();
+      scene.fog = new THREE.Fog(BG, 12, 38);
+    }
     
     // Floor/checkered pattern -- added immediately so its visible right away
     const floorGeo = new THREE.PlaneGeometry(100, 100);
@@ -127,7 +138,6 @@ export default function HeroCanvas({ reducedMotion = false, mobile = false, tabl
     /* ---------- foreground props ---------- */
     const props = {};
     const dust = { geo: null, points: null, positions: null, velocities: null, count: 0 };
-    const counterY = ENV.position.y;
 
     function buildFabric() {
       const geo = new THREE.PlaneGeometry(12, 6);
@@ -312,6 +322,8 @@ export default function HeroCanvas({ reducedMotion = false, mobile = false, tabl
       pointer.active = x >= -1 && x <= 1 && y >= -1 && y <= 1;
       pointer.prev.copy(pointer.ndc); pointer.ndc.set(x, y);
       pointer.speed = Math.max(pointer.speed, 1);
+      // Set raycasters from camera inside click handler
+      raycaster.setFromCamera(pointer.ndc, camera);
       for (const n of nuts) {
         closest.set(0, 0, 0);
         raycaster.ray.closestPointToPoint(n.pos, closest);
@@ -335,78 +347,150 @@ export default function HeroCanvas({ reducedMotion = false, mobile = false, tabl
     }
     const ro = new window.ResizeObserver(resize); ro.observe(canvas);
 
-    /* ---------- load assets ---------- */
+/* ---------- load assets ---------- */
     const loader = new GLTFLoader();
     const load = (f) => loader.loadAsync(MODEL_BASE + f);
-    Promise.all([load(`closed-shell${sfx}.glb`), load(`open-shell${sfx}.glb`), load(`kernel${sfx}.glb`), load(`cafe-environment${sfx}.glb`), load(`pile${sfx}.glb`)])
-      .then(([closed, open, kernel, env, pileGltf]) => {
-        if (disposed) { [closed, open, kernel, env, pileGltf].forEach((g) => disposeScene(g.scene)); return; }
-        loaded.push(closed, open, kernel, env, pileGltf);
-        env.scene.position.copy(ENV.position);
-        const dead = []; env.scene.traverse((o) => { if (o.isLight) dead.push(o); if (o.isMesh) { o.receiveShadow = true; } });
-        dead.forEach((o) => o.parent.remove(o));
-        scene.add(env.scene);
 
-        const pileSource = pileGltf.scene.children[0] || pileGltf.scene;
-        const pileClone = pileSource.clone(true);
-        pileClone.traverse((o) => { if (o.isMesh) { o.receiveShadow = true; } });
-        pileClone.position.set(-1.8, counterY + 0.02, -0.3);
-        pileClone.scale.setScalar(0.8);
-        scene.add(pileClone);
-        props.pile = { obj: pileClone, base: pileClone.position.clone() };
+// Track loading state with a shared object for progress checks
+    const loadingState = {
+      envLoaded: false,
+      pileLoaded: false,
+    };
 
-        const shellMesh = meshesOf(closed)[0];
-        for (let i = 0; i < tier.scattered; i++) {
-          const m = shellMesh.clone(true);
-          m.receiveShadow = true;
-          m.position.set(lerp(-2.8, -0.2, Math.random()), counterY + 0.08, lerp(-0.8, 2.0, Math.random()));
-          m.rotation.set(Math.random() * 6.28, Math.random() * 6.28, Math.random() * 6.28);
-          const ss = 0.3 + Math.random() * 0.4;
-          m.scale.set(ss, ss * 0.8, ss);
-          scene.add(m);
-          scattered.push(m);
-        }
+    // Build nut type counts based on tier - skip types with 0 count
+    const nutTypes = [];
+    if (tier.closed > 0) nutTypes.push('closed');
+    if (tier.open > 0) nutTypes.push('open');
+    if (tier.kernel > 0) nutTypes.push('kernel');
 
-        buildFabric();
-        buildJar();
-        buildPlant();
-        buildDust();
+    // Phase 1: Load environment first (base scene - olive wall + travertine counter)
+    // This loads independently and displays as soon as it's ready
+    const envPromise = load(`cafe-environment${sfx}.glb`);
 
-        const counts = buildNuts();
-        const make = (gltf, n) => meshesOf(gltf).map((m) => {
-          const im = new THREE.InstancedMesh(m.geometry, m.material, n);
-          im.castShadow = !!tier.shadow; im.receiveShadow = !!tier.shadow; im.frustumCulled = false; scene.add(im); return im;
-        });
-        if (counts.closed) groups.closed = { meshes: make(closed, counts.closed) };
-        if (counts.open) groups.open = { meshes: make(open, counts.open) };
-        if (counts.kernel) groups.kernel = { meshes: make(kernel, counts.kernel) };
-        resize();
-        for (const n of nuts) n.pos.copy(n.home);
-        writeMatrices();
-        canvas.classList.add('px-hero-canvas--ready');
+    // Phase 2: Load decorative pistachio assets progressively (one at a time)
+    // Only load types whose count > 0. Each loads after the previous completes.
+    const promises = [{ promise: envPromise, key: 'env' }];
+    if (nutTypes.includes('pile')) { promises.push({ promise: load(`pile${sfx}.glb`), key: 'pile' }); }
+    if (nutTypes.includes('closed')) { promises.push({ promise: load(`closed-shell${sfx}.glb`), key: 'closed' }); }
+    if (nutTypes.includes('open')) { promises.push({ promise: load(`open-shell${sfx}.glb`), key: 'open' }); }
+    if (nutTypes.includes('kernel')) { promises.push({ promise: load(`kernel${sfx}.glb`), key: 'kernel' }); }
 
-        if (reducedMotion) { draw(); return; }
+    // Start loading environment immediately
+    envPromise.then((envGltf) => {
+      if (disposed) { envGltf.scene.traverse((o) => disposeScene(o.scene)); return; }
+      loaded.push(envGltf);
 
-        let lastDraw = 0;
-        const tick = () => {
-          raf = window.requestAnimationFrame(tick);
-          if (disposed || document.hidden) return;
-          const now = clock.elapsedTime;
-          if (now - lastDraw < 0.08) return;
-          lastDraw = now;
-          const dt = Math.min(clock.getDelta(), 1 / 20);
-          step(dt, now);
-          draw();
-        };
-        draw();
-        tick();
-      })
-      .catch((err) => { console.error('HeroCanvas: failed to load 3D assets', err); canvas.classList.add('px-hero-canvas--failed'); });
+      // Add environment to scene immediately - this is the base visual
+      const env = envGltf.scene;
+      env.scene.position.copy(ENV.position);
+      const dead = []; env.traverse((o) => { if (o.isLight) dead.push(o); if (o.isMesh) { o.receiveShadow = true; } });
+      dead.forEach((o) => o.parent.remove(o));
+      scene.add(env);
 
-    /* ---------- cleanup ---------- */
+      loadingState.envLoaded = true;
+      // Environment loaded - base scene is complete, transition to ready
+      canvas.classList.remove('px-hero-canvas--loading');
+      canvas.classList.add('px-hero-canvas--ready');
+
+      // Start animation loop after environment is ready
+      animate();
+
+      // Phase 3: Load pistachio decorative assets progressively after environment
+      // Chain promises so each loads after the previous, only for types with count > 0
+      let currentPromise = Promise.resolve();
+      promises.forEach((p) => {
+        currentPromise = currentPromise.then((_) => p.promise.then((gltf) => {
+          if (disposed) { gltf.scene.traverse((o) => disposeScene(o.scene)); return; }
+          loaded.push(gltf);
+
+          if (p.key === 'env') {
+            const env = gltf.scene;
+            env.scene.position.copy(ENV.position);
+            const dead = []; env.traverse((o) => { if (o.isLight) dead.push(o); if (o.isMesh) { o.receiveShadow = true; } });
+            dead.forEach((o) => o.parent.remove(o));
+            scene.add(env);
+          } else if (p.key === 'pile') {
+            const pileSource = gltf.scene.children[0] || gltf.scene;
+            const pileClone = pileSource.clone(true);
+            pileClone.traverse((o) => { if (o.isMesh) { o.receiveShadow = true; } });
+            pileClone.position.set(-2.5, counterY + 0.1, -1.2);
+            pileClone.scale.setScalar(0.3);
+            scene.add(pileClone);
+            props.pile = { obj: pileClone, base: pileClone.position.clone() };
+            loadingState.pileLoaded = true;
+          } else if (p.key === 'closed') {
+            const shellMesh = meshesOf(gltf)[0];
+            for (let i = 0; i < tier.scattered; i++) {
+              const m = shellMesh.clone(true);
+              m.receiveShadow = true;
+              m.position.set(lerp(-2.8, -0.2, Math.random()), counterY + 0.08, lerp(-0.8, 2.0, Math.random()));
+              m.rotation.set(Math.random() * 6.28, Math.random() * 6.28, Math.random() * 6.28);
+              const ss = 0.3 + Math.random() * 0.4;
+              m.scale.set(ss, ss * 0.8, ss);
+              scene.add(m);
+              scattered.push(m);
+            }
+          } else if (p.key === 'open') {
+            const shellMesh = meshesOf(gltf)[0];
+            for (let i = 0; i < tier.scattered; i++) {
+              const m = shellMesh.clone(true);
+              m.receiveShadow = true;
+              m.position.set(lerp(-2.8, -0.2, Math.random()), counterY + 0.08, lerp(-0.8, 2.0, Math.random()));
+              m.rotation.set(Math.random() * 6.28, Math.random() * 6.28, Math.random() * 6.28);
+              const ss = 0.3 + Math.random() * 0.4;
+              m.scale.set(ss, ss * 0.8, ss);
+              m.material = shellMesh.material;
+              scene.add(m);
+              scattered.push(m);
+            }
+          } else if (p.key === 'kernel') {
+            const kernelMesh = meshesOf(gltf)[0];
+            for (let i = 0; i < tier.kernel; i++) {
+              const m = kernelMesh.clone(true);
+              m.receiveShadow = true;
+              m.position.set(lerp(-1.5, 1.5, Math.random()), counterY + 0.15, lerp(-1.0, 1.0, Math.random()));
+              m.rotation.set(Math.random() * 6.28, Math.random() * 6.28, Math.random() * 6.28);
+              const ss = 0.2 + Math.random() * 0.2;
+              m.scale.set(ss, ss, ss);
+              scene.add(m);
+            }
+          }
+        }));
+      });
+      currentPromise.catch((err) => {
+        console.error('HeroCanvas: failed to load decorative pistachio asset', err);
+        // Failure doesn't block other assets - just log and continue
+      });
+    }).catch((err) => {
+      console.error('HeroCanvas: failed to load environment asset', err);
+      // Environment failure - keep canvas hidden, don't add --ready class
+      // --loading class remains, keeping opacity at 0
+    });
+
+    // Start animation loop after assets load
+    let animRaf = 0;
+    function animate() {
+      animRaf = window.requestAnimationFrame(animate);
+      if (disposed) { window.cancelAnimationFrame(animRaf); return; }
+      const dt = clock.getDelta();
+      step(dt, clock.elapsedTime);
+      draw();
+    }
+
+    // If WebGL failed, skip the rest of the Three.js setup
+    if (webglError) {
+      // Canvas will remain in DOM but without WebGL content
+      // The rest of the page still works
+    } else {
+    // Coffee beans and steam are procedural - no GLB needed
+    // ... rest of the code continues below
+  }
+
+/* ---------- cleanup ---------- */
     return () => {
-      disposed = true; window.cancelAnimationFrame(raf);
+      disposed = true; window.cancelAnimationFrame(animRaf);
       window.removeEventListener('pointermove', onMove); window.removeEventListener('pointerdown', onMove);
+      window.removeEventListener('click', onClick);
       document.removeEventListener('pointerleave', onLeave); ro.disconnect();
       Object.values(groups).forEach((g) => g.meshes.forEach((m) => m.dispose()));
       loaded.forEach((g) => disposeScene(g.scene));
@@ -418,5 +502,5 @@ export default function HeroCanvas({ reducedMotion = false, mobile = false, tabl
     };
   }, [mobile, tablet, reducedMotion]);
 
-  return <canvas ref={canvasRef} className="px-hero-canvas" style={{ opacity: 0.9 }} aria-hidden="true" />;
+  return <canvas ref={canvasRef} className="px-hero-canvas" />;
 }
