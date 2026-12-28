@@ -140,8 +140,8 @@ export default function DishDetailModal({ open, dish, onClose, onAdd }) {
             </div>
 
             <div className="dish-detail-field">
-              <label>Special instructions</label>
-              <textarea value={notes} onChange={(e) => setNotes(e.target.value)} rows={3} />
+              <label htmlFor="dish-detail-instructions">Special instructions</label>
+              <textarea id="dish-detail-instructions" value={notes} onChange={(e) => setNotes(e.target.value)} rows={3} />
             </div>
           </div>
         </div>
