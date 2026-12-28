@@ -33,7 +33,7 @@ export default function CartDrawer({ open, onClose }) {
         {items.length === 0 ? (
           <div className="sf-cart-empty">
             <p className="sf-cart-empty-title">Your basket is empty</p>
-            <p className="sf-cart-empty-desc">Add something from the menu and check out when you\u2019re ready.</p>
+            <p className="sf-cart-empty-desc">Add something from the menu and check out when you are ready.</p>
             <button type="button" className="sf-btn sf-btn-primary sf-btn-block" onClick={() => { onClose(); navigate('/menu'); }}>
               Browse the menu
             </button>
