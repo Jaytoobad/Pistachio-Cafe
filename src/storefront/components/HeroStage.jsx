@@ -60,9 +60,9 @@ export default function HeroStage() {
         n.vy = (n.vy - n.y * 14 * dt) * Math.exp(-2.6 * dt);
         n.vr = (n.vr - n.r * 10 * dt) * Math.exp(-2.2 * dt);
         n.x += n.vx * dt; n.y += n.vy * dt; n.r += n.vr * dt;
-        const bx = Math.cos(t * 0.5 + n.phase) * 6;
-        const by = Math.sin(t * 0.8 + n.phase) * 11;
-        const br = Math.sin(t * 0.4 + n.phase * 2) * 9;
+        const bx = Math.cos(t * 0.7 + n.phase) * 16;
+        const by = Math.sin(t * 1.15 + n.phase) * 28;
+        const br = Math.sin(t * 0.6 + n.phase * 2) * 18;
         n.el.style.transform = `translate3d(${n.x + bx}px, ${n.y + by}px, 0) rotate(${n.r + br}deg)`;
       }
     };
@@ -103,7 +103,6 @@ export default function HeroStage() {
       }}
     />
   )));
-
   return (
     <>
       <div ref={backRef} className="px-stage" aria-hidden="true">
