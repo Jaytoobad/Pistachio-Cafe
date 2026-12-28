@@ -568,22 +568,13 @@
   background: rgba(26, 26, 26, 0.45);
 }
 
-/* Slide-in animation for the drawer. */
 @keyframes drawer-slide-in {
   from { transform: translateX(-100%); }
   to { transform: translateX(0); }
 }
-@keyframes drawer-slide-out {
-  from { transform: translateX(0); }
-  to { transform: translateX(-100%); }
-}
 @keyframes drawer-fade-in {
   from { opacity: 0; }
   to { opacity: 1; }
-}
-@keyframes drawer-fade-out {
-  from { opacity: 1; }
-  to { opacity: 0; }
 }
 
 .sf-hamburger-drawer {
@@ -598,8 +589,8 @@
   max-width: 100%;
   padding: var(--space-6) var(--space-5)
     calc(var(--space-6) + var(--safe-area-bottom));
-  background: var(--color-espresso);
-  color: var(--color-cream);
+  background: var(--color-cream);
+  color: var(--color-charcoal);
   box-shadow: var(--shadow-lg);
   overflow-y: auto;
   animation: drawer-slide-in var(--transition-base) ease-out,
@@ -632,7 +623,7 @@
 .sf-drawer-logo svg {
   width: 32px;
   height: 32px;
-  color: var(--color-cream);
+  color: var(--color-charcoal);
 }
 
 .sf-drawer-close {
@@ -644,16 +635,16 @@
   height: var(--tap-min);
   min-width: var(--tap-min);
   min-height: var(--tap-min);
-  border: 1px solid color-mix(in srgb, var(--color-cream) 35%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-charcoal) 35%, transparent);
   border-radius: var(--radius-sm);
   background: transparent;
-  color: var(--color-cream);
+  color: var(--color-charcoal);
   cursor: pointer;
   flex-shrink: 0;
 }
 
 .sf-drawer-close:hover {
-  background: color-mix(in srgb, var(--color-cream) 14%, transparent);
+  background: color-mix(in srgb, var(--color-charcoal) 12%, transparent);
 }
 
 .sf-drawer-nav {
@@ -669,25 +660,23 @@
   display: flex;
   align-items: center;
   width: 100%;
-  min-height: 52px;
+  min-height: 56px;
   padding: 0 var(--space-4);
   border-radius: var(--radius-md);
   font-size: 1rem;
   font-weight: 500;
-  color: var(--color-cream);
+  color: var(--color-charcoal);
   border: 0;
   background: transparent;
   cursor: pointer;
 }
 
 .sf-drawer-link:hover {
-  background: color-mix(in srgb, var(--color-cream) 12%, transparent);
+  background: color-mix(in srgb, var(--color-charcoal) 10%, transparent);
 }
 
 .sf-drawer-link--active {
   font-weight: 600;
-  background: color-mix(in srgb, var(--color-pistachio) 18%, transparent);
-  color: var(--color-cream);
   position: relative;
 }
 
@@ -702,57 +691,14 @@
   content: '';
 }
 
-.sf-drawer-status {
+.sf-drawer-bottom {
   display: flex;
   flex-direction: column;
-  gap: 4px;
+  gap: var(--space-3);
   margin-top: var(--space-8);
-  padding: var(--space-4) var(--space-5);
-  border-radius: var(--radius-lg);
-  background: color-mix(in srgb, var(--color-cream) 10%, transparent);
-}
-
-.sf-drawer-status-badge {
-  align-self: flex-start;
-  padding: 4px 12px;
-  border-radius: 999px;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-}
-
-.sf-drawer-status-open {
-  background: color-mix(in srgb, var(--color-pistachio) 20%, transparent);
-  color: var(--color-pistachio);
-}
-
-.sf-drawer-status-closed {
-  background: color-mix(in srgb, var(--color-muted) 25%, transparent);
-  color: var(--color-muted);
-}
-
-.sf-drawer-status-hours {
-  font-size: 0.85rem;
-  color: color-mix(in srgb, var(--color-cream) 70%, transparent);
-}
-
-.sf-drawer-contacts {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-5);
-  margin-top: var(--space-6);
   padding-left: var(--space-5);
   padding-right: var(--space-5);
-}
-
-.sf-drawer-contact {
-  font-size: 0.95rem;
-  color: var(--color-cream);
-}
-
-.sf-drawer-contact:hover {
-  color: var(--color-pistachio);
+  padding-bottom: var(--space-5);
 }
 
 .sf-drawer-order {
@@ -760,13 +706,12 @@
   align-items: center;
   justify-content: center;
   width: 100%;
-  min-height: 52px;
-  margin-top: var(--space-6);
+  min-height: 56px;
   padding: 0 var(--space-5);
   border: 0;
   border-radius: var(--radius-md);
-  background: var(--color-pistachio);
-  color: #fff;
+  background: var(--color-espresso);
+  color: var(--color-cream);
   font-size: 1rem;
   font-weight: 600;
   cursor: pointer;
@@ -775,6 +720,27 @@
 
 .sf-drawer-order:hover {
   background: var(--color-sage-dark);
+}
+
+.sf-drawer-instagram {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  margin-left: auto;
+  margin-right: auto;
+  font-size: 0.95rem;
+  color: var(--color-charcoal);
+  text-decoration: none;
+}
+
+.sf-drawer-instagram svg {
+  width: 20px;
+  height: 20px;
+  color: var(--color-charcoal);
+}
+
+.sf-drawer-instagram:hover {
+  color: var(--color-pistachio);
 }
 
 /* Cart drawer */
