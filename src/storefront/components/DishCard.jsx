@@ -32,10 +32,11 @@ function badgesFor(dish) {
 // shows the chosen size's price and adds that exact dish to the cart.
 // `compact` renders a single row (photo, name, price, add) for phone menus.
 export default function DishCard({ dish, variants = null, sizeLabel = null, displayName = null, onAdd, onQuickView, compact = false }) {
-  if (!dish || !dish.id) return null;
   const { items, updateQty, remove } = useCart();
   const [photoBroken, setPhotoBroken] = useState(false);
   const [chosen, setChosen] = useState(0);
+
+  if (!dish || !dish.id) return null;
 
   const active = variants ? variants[Math.min(chosen, variants.length - 1)].dish : dish;
   const soldOut = active.is_available === false;

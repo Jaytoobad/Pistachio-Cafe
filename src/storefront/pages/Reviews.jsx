@@ -12,6 +12,7 @@ export default function Reviews() {
     <div className="reviews-page" style={{ minHeight: '100dvh' }}>
       <section className="section">
         <div className="container">
+          <h1 className="text-charcoal font-serif">Customer reviews</h1>
           <SectionHeading title="Customer reviews" subtitle="What our guests are saying" />
           {reviews.length === 0 ? (
             <p className="text-muted text-sm" style={{ textAlign: 'center' }}>No approved reviews yet.</p>

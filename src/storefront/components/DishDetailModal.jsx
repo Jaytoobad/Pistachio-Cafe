@@ -7,12 +7,13 @@ import { imageExists } from '../lib/images';
 import { photoSet } from '../lib/menuGroups';
 
 export default function DishDetailModal({ open, dish, onClose, onAdd }) {
-  if (!open || !dish) return null;
   const [qty, setQty] = useState(1);
   const [notes, setNotes] = useState('');
   const [extras, setExtras] = useState([]);
   const [chosen, setChosen] = useState(0);
   const sheetRef = useRef(null);
+
+  if (!open || !dish) return null;
 
   const active = dish.variants ? dish.variants[Math.min(chosen, dish.variants.length - 1)].dish : dish;
   const price = Number(active.price || 0);
@@ -21,7 +22,6 @@ export default function DishDetailModal({ open, dish, onClose, onAdd }) {
   const photoData = active.image_url && imageExists(active.image_url) ? photoSet(active.image_url) : null;
 
   useEffect(() => {
-    if (!open) return undefined;
     document.body.style.overflow = 'hidden';
     const el = sheetRef.current;
     if (el) {
@@ -36,7 +36,6 @@ export default function DishDetailModal({ open, dish, onClose, onAdd }) {
   }, [open]);
 
   useEffect(() => {
-    if (!open) return undefined;
     function onKeyDown(event) {
       if (event.key === 'Escape') { event.stopPropagation(); onClose(); }
     }

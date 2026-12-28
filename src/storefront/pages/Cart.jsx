@@ -2,12 +2,14 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { useToast } from '../../lib/context/ToastContext';
+import useDocumentTitle from '../../lib/hooks/useDocumentTitle';
 import { formatMoney } from '../../lib/format';
 import { DELIVERY_ZONES, DEFAULT_DELIVERY_ZONE } from '../config';
 import SafeImg from '../components/SafeImg';
 import PlaceholderImage from '../components/PlaceholderImage';
 
 export default function Cart() {
+  useDocumentTitle('Cart | Pistachio Caf\u00e9');
   const { items, updateQty, remove, subtotal, count } = useCart();
   const { showToast } = useToast();
   const [zoneId, setZoneId] = useState(DEFAULT_DELIVERY_ZONE.id);

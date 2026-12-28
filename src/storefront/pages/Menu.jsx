@@ -3,6 +3,7 @@ import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { Link, useSearchParams } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 import { useToast } from '../../lib/context/ToastContext';
+import useDocumentTitle from '../../lib/hooks/useDocumentTitle';
 import { useDishes } from '../hooks/useDishes';
 import { useMenus } from '../hooks/useMenus';
 import { formatMoney } from '../../lib/format';
@@ -27,6 +28,7 @@ function InStoreCard({ item }) {
 }
 
 export default function Menu() {
+  useDocumentTitle('Menu | Pistachio Caf\u00e9');
   const { add, count, subtotal } = useCart();
   const { showToast } = useToast();
   const [searchParams, setSearchParams] = useSearchParams();
