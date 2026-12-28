@@ -102,11 +102,11 @@ export default function Riders() {
               const dels = activeDeliveries(r.id);
               return (
                 <tr key={r.id}>
-                  <td className="cell-primary">{r.name}</td>
-                  <td className="cell-muted">{r.phone || '\u2014'}</td>
-                  <td>{r.is_active ? 'Yes' : 'No'}</td>
-                  <td>{dels.length}</td>
-                  <td className="table-actions">
+                  <td className="cell-primary" data-label="Name">{r.name}</td>
+                  <td className="cell-muted" data-label="Phone">{r.phone || '\u2014'}</td>
+                  <td data-label="Active">{r.is_active ? 'Yes' : 'No'}</td>
+                  <td data-label="Active deliveries">{dels.length}</td>
+                  <td className="table-actions" data-label="Actions">
                     <button className="btn btn-sm btn-outline" onClick={() => setEditing(r)}>Edit</button>
                     {dels.length > 0 && r.phone && /[1-9]/.test(String(r.phone).replace(/\D/g, '')) && (
                       <a href={`https://wa.me/${String(r.phone).replace(/\D/g, '')}?text=${encodeURIComponent(`Hi ${r.name}, here are your active deliveries: ${dels.map((o) => o.order_code).join(', ')}`)}`} target="_blank" rel="noopener noreferrer" className="btn btn-sm btn-outline">Send to rider</a>

@@ -850,6 +850,7 @@
     letter-spacing: 0.06em;
     text-transform: uppercase;
     color: var(--color-text-muted);
+    content: attr(data-label);
   }
   .table-actions {
     flex-direction: column;

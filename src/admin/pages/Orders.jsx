@@ -367,14 +367,14 @@ export default function Orders() {
             <tbody>
               {historyOrders.map((o) => (
                 <tr key={o.id} className={isSelected(o.id) ? 'selected' : ''} onClick={(e) => { if (e.target.tagName !== 'BUTTON') toggleSelect(o.id); }}>
-                  <td className="cell-primary">{o.order_code}</td>
-                  <td>{o.customer_name}</td>
-                  <td>{o.phone}</td>
-                  <td className="cell-muted" style={{ fontSize: 0.85 }}>{(o.order_items || []).map((i) => `${i.qty != null ? i.qty : i.quantity}\u00d7`).join(' ')}</td>
-                  <td>{formatMoney(o.total)}</td>
-                  <td><span className={`pill ${o.status}`}>{STATUS_LABELS[o.status] || o.status}</span></td>
-                  <td className="cell-muted">{new Date(o.created_at).toLocaleString()}</td>
-                  <td className="table-actions">
+                  <td className="cell-primary" data-label="Order">{o.order_code}</td>
+                  <td data-label="Customer">{o.customer_name}</td>
+                  <td data-label="Phone">{o.phone}</td>
+                  <td className="cell-muted" data-label="Items" style={{ fontSize: 0.85 }}>{(o.order_items || []).map((i) => `${i.qty != null ? i.qty : i.quantity}\u00d7`).join(' ')}</td>
+                  <td data-label="Total">{formatMoney(o.total)}</td>
+                  <td data-label="Status"><span className={`pill ${o.status}`}>{STATUS_LABELS[o.status] || o.status}</span></td>
+                  <td className="cell-muted" data-label="Placed">{new Date(o.created_at).toLocaleString()}</td>
+                  <td className="table-actions" data-label="Actions">
                     <button className="btn btn-sm btn-outline" onClick={() => openDrawer(o.id)}>Open</button>
                   </td>
                 </tr>

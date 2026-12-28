@@ -13,12 +13,13 @@ import { useToast } from '../../lib/context/ToastContext';
 
 const GROUPS = [
   {
-    label: 'Overview',
-    icon: 'dashboard',
+    label: 'Orders',
+    icon: 'orders',
     items: [
       { to: '/admin/today', label: 'Today', icon: 'dashboard' },
       { to: '/admin/orders', label: 'Orders', icon: 'orders' },
       { to: '/admin/report', label: 'Reports', icon: 'report' },
+      { to: '/admin/riders', label: 'Riders', icon: 'riders' },
     ],
   },
   {
@@ -27,16 +28,6 @@ const GROUPS = [
     items: [
       { to: '/admin/menu', label: 'Menus', icon: 'menu' },
       { to: '/admin/dishes', label: 'Dishes', icon: 'dishes' },
-      { to: '/admin/addons', label: 'Add-ons', icon: 'addon' },
-      { to: '/admin/86', label: '86 board', icon: 'tag' },
-    ],
-  },
-  {
-    label: 'Delivery',
-    icon: 'riders',
-    items: [
-      { to: '/admin/riders', label: 'Riders', icon: 'riders' },
-      { to: '/admin/zones', label: 'Delivery zones', icon: 'zones' },
     ],
   },
   {
@@ -44,20 +35,20 @@ const GROUPS = [
     icon: 'star',
     items: [
       { to: '/admin/events', label: 'Events', icon: 'star' },
+      { to: '/admin/reviews', label: 'Reviews', icon: 'reviews' },
+      { to: '/admin/subscribers', label: 'Subscribers', icon: 'subscribers' },
     ],
   },
   {
-    label: 'Guests & team',
+    label: 'Team',
     icon: 'customers',
     items: [
       { to: '/admin/customers', label: 'Customers', icon: 'customers' },
-      { to: '/admin/reviews', label: 'Reviews', icon: 'reviews' },
-      { to: '/admin/subscribers', label: 'Subscribers', icon: 'subscribers' },
       { to: '/admin/staff', label: 'Staff', icon: 'staff' },
     ],
   },
   {
-    label: 'Cafe operations',
+    label: 'Settings',
     icon: 'settings',
     items: [
       { to: '/admin/hours', label: 'Opening hours', icon: 'hours' },
@@ -73,10 +64,7 @@ const PAGE_TITLES = {
   '/admin/orders': 'Orders',
   '/admin/menu': 'Menus',
   '/admin/dishes': 'Dishes',
-  '/admin/addons': 'Add-ons',
-  '/admin/86': '86 board',
   '/admin/riders': 'Riders',
-  '/admin/zones': 'Delivery zones',
   '/admin/events': 'Events',
   '/admin/customers': 'Customers',
   '/admin/reviews': 'Reviews',

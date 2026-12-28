@@ -3,7 +3,7 @@ import { useNavigate, useLocation } from 'react-router-dom';
 import { signIn } from '../../lib/services/auth';
 import PasswordInput from '../../lib/components/PasswordInput';
 import { useToast } from '../../lib/context/ToastContext';
-import SeedIcon from '../../storefront/components/SeedIcon';
+import HeroStage from '../../storefront/components/HeroStage';
 
 export default function Login() {
   const [email, setEmail] = useState('');
@@ -36,17 +36,9 @@ export default function Login() {
   return (
     <div className="auth-page">
       <meta name="robots" content="noindex" />
-      <aside className="auth-art" aria-hidden="true">
-        <div className="auth-arch">
-          <img src="/images/hero/hero-pistachio-cup.jpg" alt="" width="768" height="768" />
-        </div>
-        <SeedIcon className="auth-seed s1" size={34} />
-        <SeedIcon className="auth-seed s2" size={22} />
-        <SeedIcon className="auth-seed s3" size={44} />
-        <SeedIcon className="auth-seed s4" size={26} />
-        <p className="auth-art-line">Elegance you can taste</p>
-      </aside>
-
+      <div className="auth-stage-wrap" style={{ position: 'fixed', inset: 0, zIndex: 0, overflow: 'hidden' }}>
+        <HeroStage />
+      </div>
       <form className="auth-form" onSubmit={handleSubmit} noValidate>
         <img className="auth-logo-img" src="/images/brand/logo.svg" alt="Pistachio Caf&eacute;" />
         <h1>Welcome back</h1>

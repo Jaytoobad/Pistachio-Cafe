@@ -107,17 +107,17 @@ export default function MenuSections() {
           <tbody>
             {menus.map((c, index) => (
               <tr key={c.id}>
-                <td style={{ width: 52 }}>
+                <td data-label="#" style={{ width: 52 }}>
                   <span className="cell-muted">{c.sort_order}</span>
                   <div style={{ display: 'flex', gap: 4, marginTop: 4 }}>
                     <button className="btn btn-xs btn-outline" onClick={() => moveMenu(c, 'up')} disabled={index === 0 || reordering}>&uarr;</button>
                     <button className="btn btn-xs btn-outline" onClick={() => moveMenu(c, 'down')} disabled={index === menus.length - 1 || reordering}>&darr;</button>
                   </div>
                 </td>
-                <td className="cell-primary">{c.name}</td>
-                <td className="cell-muted">{c.slug}</td>
-                <td>{dishCounts[c.id] || 0}</td>
-                <td className="table-actions">
+                <td className="cell-primary" data-label="Name">{c.name}</td>
+                <td className="cell-muted" data-label="Slug">{c.slug}</td>
+                <td data-label="Dishes">{dishCounts[c.id] || 0}</td>
+                <td className="table-actions" data-label="Actions">
                   <button className="btn btn-sm btn-outline" onClick={() => setEditing(c)}>Edit</button>
                   <button className="btn btn-sm btn-outline" onClick={() => requestDelete(c)}>Delete</button>
                 </td>

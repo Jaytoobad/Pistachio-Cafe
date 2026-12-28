@@ -175,19 +175,19 @@ export default function Reviews() {
           <tbody>
             {reviews.map((r) => (
               <tr key={r.id} className={isSelected(r.id) ? 'selected' : ''} onClick={(e) => { if (e.target.tagName !== 'BUTTON') toggleSelect(r.id); }}>
-                <td style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
+                <td style={{ display: 'flex', alignItems: 'center', gap: 6 }} data-label="Customer">
                   <input type="checkbox" checked={isSelected(r.id)} onChange={() => toggleSelect(r.id)} style={{ width: 18, height: 18 }} />
                   {r.name || r.email || '\u2014'}
                 </td>
-                <td className="cell-muted">{r.dish_name || r.name || '\u2014'}</td>
-                <td><RatingStars rating={r.rating} /></td>
-                <td className="cell-muted" style={{ maxWidth: 300, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{r.quote || ''}</td>
-                <td>
+                <td className="cell-muted" data-label="Product">{r.dish_name || r.name || '\u2014'}</td>
+                <td data-label="Rating"><RatingStars rating={r.rating} /></td>
+                <td className="cell-muted" data-label="Quote" style={{ maxWidth: 300, overflow: 'hidden', textOverflow: 'ellipsis', whiteSpace: 'nowrap' }}>{r.quote || ''}</td>
+                <td data-label="Approved">
                   <button className={`btn btn-sm ${r.is_approved ? 'btn-outline' : 'btn-primary'}`} onClick={() => toggleApproved(r)}>
                     {r.is_approved ? 'Approved' : 'Approve'}
                   </button>
                 </td>
-                <td className="table-actions">
+                <td className="table-actions" data-label="Actions">
                   <button className="btn btn-sm btn-outline" onClick={() => requestDelete(r)}>Delete</button>
                 </td>
               </tr>

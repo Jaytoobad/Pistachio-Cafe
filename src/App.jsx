@@ -16,18 +16,14 @@ const AdminToday = lazy(() => import('./admin/pages/Today'));
 const AdminOrders = lazy(() => import('./admin/pages/Orders'));
 const AdminMenuSections = lazy(() => import('./admin/pages/MenuSections'));
 const AdminDishes = lazy(() => import('./admin/pages/Dishes'));
-const AdminAddOns = lazy(() => import('./admin/pages/AddOns'));
 const AdminRiders = lazy(() => import('./admin/pages/Riders'));
-const AdminZones = lazy(() => import('./admin/pages/Zones'));
 const AdminEvents = lazy(() => import('./admin/pages/Events'));
 const AdminCustomers = lazy(() => import('./admin/pages/Customers'));
 const AdminReviews = lazy(() => import('./admin/pages/Reviews'));
 const AdminSubscribers = lazy(() => import('./admin/pages/Subscribers'));
 const AdminSettings = lazy(() => import('./admin/pages/Settings'));
 const AdminStaff = lazy(() => import('./admin/pages/Staff'));
-const AdminHours = lazy(() => import('./admin/pages/Hours'));
 const AdminReport = lazy(() => import('./admin/pages/Report'));
-const AdminEightySix = lazy(() => import('./admin/pages/EightySix'));
 
 // Storefront (customer-facing)
 const StoreHome = lazy(() => import('./storefront/pages/Home'));
@@ -76,18 +72,14 @@ export default function App() {
                   <Route path="orders" element={<AdminOrders />} />
                   <Route path="menu" element={<AdminMenuSections />} />
                   <Route path="dishes" element={<AdminDishes />} />
-                  <Route path="addons" element={<AdminAddOns />} />
                   <Route path="riders" element={<AdminRiders />} />
-                  <Route path="zones" element={<AdminZones />} />
                   <Route path="events" element={<AdminEvents />} />
                   <Route path="customers" element={<AdminCustomers />} />
                   <Route path="reviews" element={<AdminReviews />} />
                   <Route path="subscribers" element={<AdminSubscribers />} />
                   <Route path="settings" element={<AdminSettings />} />
                   <Route path="staff" element={<AdminStaff />} />
-                  <Route path="hours" element={<AdminHours />} />
                   <Route path="report" element={<AdminReport />} />
-                  <Route path="86" element={<AdminEightySix />} />
                   <Route
                     path="*"
                     element={
