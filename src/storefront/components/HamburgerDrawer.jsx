@@ -1,9 +1,9 @@
 import { useEffect, useRef, useState } from 'react';
-import { Link, NavLink } from 'react-router-dom';
+import { Link, NavLink, useLocation } from 'react-router-dom';
 import { useStoreStatus } from '../hooks/useStoreStatus';
 import { BRAND, CONTACT, HAS_PHONE, HAS_WHATSAPP } from '../config';
 import { HERO_HOURS_TEXT } from '../data/content';
-import { CLOSE_SVG } from './icons';
+import { CLOSE_SVG, LOGO_SVG } from './icons';
 
 const navLinks = [
   { to: '/menu', label: 'Menu' },
@@ -19,6 +19,7 @@ export default function HamburgerDrawer({ open, onClose }) {
   const status = useStoreStatus();
   const [openNow, setOpenNow] = useState(status.startsWith('Open now'));
   const drawerRef = useRef(null);
+  const { pathname } = useLocation();
 
   useEffect(() => {
     setOpenNow(status.startsWith('Open now'));
@@ -79,9 +80,14 @@ export default function HamburgerDrawer({ open, onClose }) {
         aria-modal="true"
         aria-label="Site menu"
       >
-        <button type="button" className="sf-drawer-close" onClick={onClose} aria-label="Close menu">
-          {CLOSE_SVG}
-        </button>
+        <div className="sf-drawer-header">
+          <Link to="/" className="sf-drawer-logo" aria-label="Pistachio Caf&eacute; home">
+            {LOGO_SVG}
+          </Link>
+          <button type="button" className="sf-drawer-close" onClick={onClose} aria-label="Close menu">
+            {CLOSE_SVG}
+          </button>
+        </div>
 
         <nav className="sf-drawer-nav" aria-label="Main">
           {navLinks.map((link) => (
@@ -90,6 +96,7 @@ export default function HamburgerDrawer({ open, onClose }) {
               to={link.to}
               className={({ isActive }) => `sf-drawer-link${isActive ? ' sf-drawer-link--active' : ''}`}
               onClick={onClose}
+              end={link.to === '/'}
             >
               {link.label}
             </NavLink>

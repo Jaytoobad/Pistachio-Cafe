@@ -8,6 +8,14 @@ export const CLOSE_SVG = (
   </svg>
 );
 
+export const LOGO_SVG = (
+  <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <path d="M12 2L2 7l10 5 10-5-10-5z" />
+    <path d="M2 17l10 5 10-5" />
+    <circle cx="12" cy="13" r="3" />
+  </svg>
+);
+
 export const INSTAGRAM_SVG = (
   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true">
     <rect x="2" y="2" width="20" height="20" rx="5" />
