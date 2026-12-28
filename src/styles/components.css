@@ -760,6 +760,12 @@
   overflow-y: auto;
 }
 
+.sf-cart-drawer > .sf-drawer-close {
+  position: absolute;
+  top: var(--space-3);
+  right: var(--space-3);
+}
+
 .sf-cart-drawer-head {
   padding-right: var(--tap-min);
   margin-bottom: var(--space-4);
