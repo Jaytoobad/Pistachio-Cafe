@@ -624,30 +624,105 @@
 
 /* --- Sign-in --------------------------------------------------------------- */
 
-.auth-page { display: grid; min-height: 100svh; grid-template-columns: 1fr; background: var(--color-bg); }
-.auth-art { position: relative; display: none; overflow: hidden; align-items: center; justify-content: center; background: radial-gradient(70% 60% at 60% 40%, color-mix(in srgb, var(--color-pistachio) 50%, transparent), transparent 70%), var(--color-sage-dark); }
-.auth-arch { width: min(340px, 62%); aspect-ratio: 3 / 4; overflow: hidden; border-radius: 999px 999px 28px 28px; box-shadow: var(--shadow-lg); }
-.auth-arch img { width: 100%; height: 100%; object-fit: cover; }
-.auth-art-line { position: absolute; right: 0; bottom: var(--space-10); left: 0; margin: 0; text-align: center; font-family: var(--font-display); font-size: var(--text-3xl); color: var(--color-cream); }
-.auth-seed { position: absolute; color: var(--color-cream-dim); opacity: 0.9; animation: auth-float 7s ease-in-out infinite; }
-.auth-seed.s1 { top: 14%; left: 16%; transform: rotate(-24deg); }
-.auth-seed.s2 { top: 26%; right: 14%; transform: rotate(30deg); animation-delay: -2s; }
-.auth-seed.s3 { bottom: 24%; left: 10%; transform: rotate(18deg); animation-delay: -4s; }
-.auth-seed.s4 { bottom: 30%; right: 18%; transform: rotate(-40deg); animation-delay: -1s; }
-@keyframes auth-float { 50% { translate: 0 -14px; } }
+.auth-page {
+  position: relative;
+  min-height: 100svh;
+  background: var(--color-bg);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: var(--space-6);
+  overflow-x: hidden;
+}
 
-.auth-form { display: flex; flex-direction: column; justify-content: center; gap: var(--space-4); width: min(420px, 100%); margin: 0 auto; padding: var(--space-8) var(--space-5); }
-.auth-logo-img { width: 150px; height: auto; margin-bottom: var(--space-2); }
-.auth-form h1 { margin: 0; font-family: var(--font-display); font-size: var(--text-4xl); font-weight: 600; line-height: 1.05; }
-.auth-lead { margin: 0 0 var(--space-2); color: var(--color-text-muted); }
-.auth-form .btn-primary { min-height: 50px; border: 0; border-radius: 12px; background: var(--color-sage-dark); color: var(--color-cream); font-weight: 600; cursor: pointer; }
-.auth-form .btn-primary:hover { background: var(--color-espresso); }
-.auth-form .field-input { min-height: 48px; border: 1px solid var(--color-border); border-radius: 12px; }
-.auth-hint { margin: 0; text-align: center; font-size: var(--text-sm); color: var(--color-text-muted); }
+.auth-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.auth-form {
+  position: relative;
+  z-index: 5;
+  width: min(440px, 100%);
+  max-width: 440px;
+  padding: var(--space-10);
+  background: var(--color-cream);
+  color: var(--color-charcoal);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  box-shadow: var(--shadow-lg);
+}
+
+.auth-logo-img {
+  width: 150px;
+  height: auto;
+  margin-bottom: var(--space-4);
+}
+
+.auth-form h1 {
+  margin: 0 0 var(--space-2);
+  font-family: var(--font-display);
+  font-size: var(--text-3xl);
+  font-weight: 600;
+  line-height: 1.05;
+  color: var(--color-charcoal);
+}
+
+.auth-lead {
+  margin: 0 0 var(--space-4);
+  color: var(--color-text-muted);
+}
+
+.auth-form .btn-primary {
+  min-height: 48px;
+  border: 0;
+  border-radius: var(--radius-md);
+  background: var(--color-sage-dark);
+  color: var(--color-cream);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.auth-form .btn-primary:hover {
+  background: var(--color-espresso);
+}
+
+.auth-form .field-input {
+  min-height: 48px;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+}
+
+.auth-hint {
+  margin: 0;
+  text-align: center;
+  font-size: var(--text-sm);
+  color: var(--color-text-muted);
+}
+
+.form-error {
+  margin: 0 0 var(--space-3);
+  font-size: var(--text-sm);
+  color: var(--color-error);
+}
+
+@media (max-width: 899px) {
+  .auth-page {
+    justify-content: center;
+    padding: var(--space-4);
+  }
+  .auth-form {
+    padding: var(--space-6);
+  }
+}
 
 @media (min-width: 900px) {
-  .auth-page { grid-template-columns: 1.05fr 1fr; }
-  .auth-art { display: flex; }
+  .auth-page {
+    justify-content: flex-end;
+    padding: 0 clamp(24px, 10vw, 160px) 0 0;
+  }
 }
 
 /* --- Layout fixes: content sits beside the sidebar, never beneath it ------- */
