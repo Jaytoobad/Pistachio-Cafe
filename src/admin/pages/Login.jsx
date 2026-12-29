@@ -36,7 +36,7 @@ export default function Login() {
   return (
     <div className="auth-page">
       <meta name="robots" content="noindex" />
-      <div className="auth-stage-wrap" style={{ position: 'fixed', inset: 0, zIndex: 0, overflow: 'hidden' }}>
+      <div className="auth-stage" style={{ position: 'fixed', inset: 0, zIndex: 0, overflow: 'hidden' }}>
         <HeroStage />
       </div>
       <form className="auth-form" onSubmit={handleSubmit} noValidate>

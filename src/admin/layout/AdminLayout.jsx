@@ -14,7 +14,7 @@ import { useToast } from '../../lib/context/ToastContext';
 const GROUPS = [
   {
     label: 'Orders',
-    icon: 'orders',
+    icon: 'dashboard',
     items: [
       { to: '/admin/today', label: 'Today', icon: 'dashboard' },
       { to: '/admin/orders', label: 'Orders', icon: 'orders' },
@@ -51,7 +51,6 @@ const GROUPS = [
     label: 'Settings',
     icon: 'settings',
     items: [
-      { to: '/admin/hours', label: 'Opening hours', icon: 'hours' },
       { to: '/admin/settings', label: 'Settings', icon: 'settings' },
     ],
   },
@@ -70,7 +69,6 @@ const PAGE_TITLES = {
   '/admin/reviews': 'Reviews',
   '/admin/subscribers': 'Subscribers',
   '/admin/staff': 'Staff',
-  '/admin/hours': 'Opening hours',
   '/admin/report': 'Reports',
   '/admin/settings': 'Settings',
 };
