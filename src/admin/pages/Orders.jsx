@@ -337,7 +337,7 @@ export default function Orders() {
                     </div>
                   </div>
                 ))}
-                {colOrders.length === 0 && <div className="col-empty">\u2014</div>}
+                {colOrders.length === 0 && <div className="col-empty">&mdash;</div>}
               </div>
             </div>
           );

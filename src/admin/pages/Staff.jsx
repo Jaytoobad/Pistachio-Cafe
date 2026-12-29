@@ -107,10 +107,10 @@ export default function Staff() {
               const isLastAdmin = adminCount <= 1 && isAdmin;
               return (
                 <tr key={s.id}>
-                  <td className="cell-muted" style={{ fontSize: '0.85rem' }}>{s.user_id}</td>
-                  <td className="cell-muted">{s.role || 'staff'}</td>
-                  <td className="cell-muted" style={{ fontSize: '0.8rem', maxWidth: 260 }}>{roleDesc(s.role || 'staff')}</td>
-                  <td>
+                  <td data-label="User ID" className="cell-muted" style={{ fontSize: '0.85rem' }}>{s.user_id}</td>
+                  <td data-label="Role" className="cell-muted">{s.role || 'staff'}</td>
+                  <td data-label="What they can do" className="cell-muted" style={{ fontSize: '0.8rem', maxWidth: 260 }}>{roleDesc(s.role || 'staff')}</td>
+                  <td data-label="Active">
                     {editingId === s.id ? (
                       <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
                         <input type="checkbox" checked={editActive} onChange={(e) => setEditActive(e.target.checked)} />
@@ -120,8 +120,8 @@ export default function Staff() {
                       <span style={{ fontSize: '0.8rem' }}>{s.is_active ? 'Yes' : 'No'}</span>
                     )}
                   </td>
-                  <td className="cell-muted">{s.created_at ? new Date(s.created_at).toLocaleDateString() : '\u2014'}</td>
-                  <td className="table-actions">
+                  <td data-label="Added" className="cell-muted">{s.created_at ? new Date(s.created_at).toLocaleDateString() : '\u2014'}</td>
+                  <td data-label="Actions" className="table-actions">
                     {editingId === s.id ? (
                       <>
                         <select value={editRole} onChange={(e) => setEditRole(e.target.value)} style={{ padding: '4px 8px', fontSize: '0.8rem', border: '1px solid var(--color-border)', borderRadius: 'var(--radius-sm)' }}>

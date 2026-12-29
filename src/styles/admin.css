@@ -752,3 +752,17 @@
 .admin-shell .page-header { text-align: left; }
 .admin-shell .page-header > div:first-child { flex: 1 1 220px; min-width: 0; }
 
+
+/* --- Phones ---------------------------------------------------------------- */
+@media (max-width: 699px) {
+  .admin-shell .page-header { flex-direction: column; align-items: stretch; gap: var(--space-3); text-align: left; }
+  .admin-shell .page-header > div:first-child { flex: 0 0 auto; }
+  .admin-shell .page-header h1 { font-size: var(--text-2xl); margin: 0; }
+  .admin-shell .page-header .btn { align-self: stretch; justify-content: center; }
+  .admin-shell input:is([type="date"], [type="time"], [type="number"], [type="search"], [type="text"]), .admin-shell select {
+    min-height: 44px; max-width: 100%; padding: 0 12px; background: #fff;
+    border: 1px solid var(--color-border); border-radius: var(--radius-md); font: inherit;
+  }
+  .admin-shell input[type="checkbox"] { width: 22px; height: 22px; accent-color: var(--color-sage-dark); }
+  .admin-shell label:has(+ div > input[type="checkbox"]) + div { justify-content: flex-start; }
+}

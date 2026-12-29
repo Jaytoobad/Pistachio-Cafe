@@ -70,12 +70,12 @@ export default function Customers() {
           <tbody>
             {filtered.map((c) => (
               <tr key={c.name + c.phone + c.email}>
-                <td className="cell-primary">{c.name}</td>
-                <td className="cell-muted">{c.phone || '\u2014'}</td>
-                <td className="cell-muted">{c.email || '\u2014'}</td>
-                <td>{c.orders.length}</td>
-                <td>{formatMoney(c.totalSpent)}</td>
-                <td className="cell-muted">{c.lastOrder ? formatAccra(c.lastOrder.created_at) : '\u2014'}</td>
+                <td data-label="Name" className="cell-primary">{c.name}</td>
+                <td data-label="Phone" className="cell-muted">{c.phone || '\u2014'}</td>
+                <td data-label="Email" className="cell-muted">{c.email || '\u2014'}</td>
+                <td data-label="Orders">{c.orders.length}</td>
+                <td data-label="Total spent">{formatMoney(c.totalSpent)}</td>
+                <td data-label="Last order" className="cell-muted">{c.lastOrder ? formatAccra(c.lastOrder.created_at) : '\u2014'}</td>
               </tr>
             ))}
             {filtered.length === 0 && (

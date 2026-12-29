@@ -115,16 +115,16 @@ export default function Events() {
           <p>Add your first event, then publish it when it is ready.</p>
         </div>
       ) : (
-        <div className="table-wrap">
-          <table>
+        <div className="data-table-wrap">
+          <table className="data-table">
             <thead><tr><th>Event</th><th>When</th><th>Status</th><th>Actions</th></tr></thead>
             <tbody>
               {events.map((e) => (
                 <tr key={e.id}>
-                  <td><strong>{e.title}</strong>{e.is_featured && <span className="pill" style={{ marginLeft: 8 }}>Featured</span>}</td>
-                  <td>{formatAccra(e.starts_at, { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}</td>
-                  <td><span className={`pill ${e.status === 'cancelled' ? 'cancelled' : ''}`}>{STATUS_LABEL[e.status]}</span></td>
-                  <td style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
+                  <td data-label="Event"><strong>{e.title}</strong>{e.is_featured && <span className="pill" style={{ marginLeft: 8 }}>Featured</span>}</td>
+                  <td data-label="When">{formatAccra(e.starts_at, { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit' })}</td>
+                  <td data-label="Status"><span className={`pill ${e.status === 'cancelled' ? 'cancelled' : ''}`}>{STATUS_LABEL[e.status]}</span></td>
+                  <td data-label="Actions" style={{ display: 'flex', flexWrap: 'wrap', gap: 6 }}>
                     <button className="btn btn-sm btn-outline" onClick={() => openEdit(e)}>Edit</button>
                     {e.status === 'draft' && <button className="btn btn-sm btn-outline" onClick={() => quickStatus(e, 'published')}>Publish</button>}
                     {e.status === 'published' && <button className="btn btn-sm btn-outline" onClick={() => quickStatus(e, 'draft')}>Unpublish</button>}
