@@ -6,6 +6,9 @@ import PageLoader from '../../lib/components/PageLoader';
 import { AdminErrorState } from '../components/States';
 import Icon from '../components/Icon';
 
+const DAYS = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
+const dayHours = (settings, day) => ({ open: '08:00', close: '23:00', closed: false, ...settings?.hours?.[day] });
+
 export default function Settings() {
   const [settings, setSettings] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -13,8 +16,6 @@ export default function Settings() {
   const [saving, setSaving] = useState(false);
   const [dirty, setDirty] = useState(false);
   const { showToast } = useToast();
-
-  const DAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
   const load = useCallback(async () => {
     setLoading(true); setError(false);
@@ -24,15 +25,8 @@ export default function Settings() {
 
   useEffect(() => { load(); }, [load]);
 
-  const HOURS_KEY = 'opening_hours';
-  const savedHours = settings && settings[HOURS_KEY] ? settings[HOURS_KEY] : {};
-  const [hours, setHours] = useState(DAYS.reduce((acc, day, i) => {
-    acc[i] = { open: (savedHours[i] && savedHours[i].open) || '09:00', close: (savedHours[i] && savedHours[i].close) || '17:00', closed: !!(savedHours[i] && savedHours[i].closed) };
-    return acc;
-  }, {}));
-
   const handleHourChange = (day, field, value) => {
-    setHours((cur) => { const next = { ...cur, [day]: { ...cur[day], [field]: value } }; return next; });
+    setSettings((cur) => ({ ...cur, hours: { ...cur.hours, [day]: { ...dayHours(cur, day), [field]: value } } }));
     setDirty(true);
   };
 
@@ -64,7 +58,7 @@ export default function Settings() {
         else if (f.type === 'number') payload[f.key] = v == null || v === '' ? '' : Number(v);
         else payload[f.key] = v == null ? '' : v;
       });
-      payload[HOURS_KEY] = hours;
+      payload.hours = Object.fromEntries(DAYS.map((day) => [day, dayHours(settings, day)]));
       await updateSettings(payload);
       showToast('Settings saved');
       setDirty(false);
@@ -84,10 +78,10 @@ export default function Settings() {
           <h1>Settings</h1>
           <p className="page-sub">Shop settings and trading controls</p>
         </div>
-        <button className="btn btn-primary" onClick={handleSave} disabled={saving || !dirty}>{saving ? 'Saving&hellip;' : 'Save changes'}</button>
+        <button className="btn btn-primary" onClick={handleSave} disabled={saving || !dirty}>{saving ? 'Saving\u2026' : 'Save changes'}</button>
       </div>
 
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 20 }}>
+      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fit, minmax(min(280px, 100%), 1fr))', gap: 20 }}>
         <div>
           <h3 style={{ fontSize: '0.9rem', color: 'var(--color-text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 10 }}>Quick controls</h3>
           <form onSubmit={handleSave} style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
@@ -129,27 +123,27 @@ export default function Settings() {
       <h3 style={{ fontSize: '0.9rem', color: 'var(--color-text-muted)', textTransform: 'uppercase', letterSpacing: '0.08em', marginBottom: 10 }}>Opening hours</h3>
         <p className="page-sub" style={{ marginBottom: 'var(--space-4)' }}>Set when the cafe is open each day. Closed days are hidden from the storefront.</p>
         <form onSubmit={handleSave} style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-6)' }}>
-        {DAYS.map((day, i) => (
-          <div key={i} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 'var(--space-4)' }}>
-            <label style={{ fontWeight: 600, fontSize: '0.9rem', color: 'var(--color-ink)', margin: 0 }}>{day}</label>
+        {DAYS.map((day) => { const h = dayHours(settings, day); return (
+          <div key={day} style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', flexWrap: 'wrap', gap: 'var(--space-4)' }}>
+            <label style={{ fontWeight: 600, fontSize: '0.9rem', color: 'var(--color-ink)', margin: 0, textTransform: 'capitalize' }}>{day}</label>
             <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-3)' }}>
-              <input type="checkbox" checked={hours[i].closed === true} onChange={(e) => { handleHourChange(i, 'closed', e.target.checked); }} style={{ width: 'var(--tap-min)', height: 'var(--tap-min)' }} />
-              <span style={{ fontSize: '0.85rem', color: 'var(--color-text-muted)' }}>{hours[i].closed === true ? 'Closed' : 'Open'}</span>
+              <input type="checkbox" checked={h.closed === true} onChange={(e) => { handleHourChange(day, 'closed', e.target.checked); }} style={{ width: 'var(--tap-min)', height: 'var(--tap-min)' }} />
+              <span style={{ fontSize: '0.85rem', color: 'var(--color-text-muted)' }}>{h.closed === true ? 'Closed' : 'Open'}</span>
             </div>
-            {!hours[i].closed && (
+            {!h.closed && (
               <div style={{ display: 'flex', gap: 'var(--space-3)' }}>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-1)' }}>
                   <label style={{ fontSize: '0.8rem', color: 'var(--color-text-muted)' }}>Opens</label>
-                  <input type="time" value={hours[i].open} onChange={(e) => handleHourChange(i, 'open', e.target.value)} className="field-input" style={{ minHeight: 'var(--tap-min)' }} />
+                  <input type="time" value={h.open} onChange={(e) => handleHourChange(day, 'open', e.target.value)} className="field-input" style={{ minHeight: 'var(--tap-min)' }} />
                 </div>
                 <div style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-1)' }}>
                   <label style={{ fontSize: '0.8rem', color: 'var(--color-text-muted)' }}>Closes</label>
-                  <input type="time" value={hours[i].close} onChange={(e) => handleHourChange(i, 'close', e.target.value)} className="field-input" style={{ minHeight: 'var(--tap-min)' }} />
+                  <input type="time" value={h.close} onChange={(e) => handleHourChange(day, 'close', e.target.value)} className="field-input" style={{ minHeight: 'var(--tap-min)' }} />
                 </div>
               </div>
             )}
           </div>
-        ))}
+        ); })}
         <div style={{ marginTop: 'var(--space-3)', fontSize: '0.85rem', color: 'var(--color-text-muted)' }}>
           Hours are saved together with the other settings.
         </div>
