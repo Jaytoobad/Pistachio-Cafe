@@ -2049,7 +2049,7 @@ export const PISTACHIO_DISHES = [
   "slug": "cheddar-dip",
   "menu_id": "m-starters",
   "name": "Cheddar Dip",
-  "description": "Creamy melted cheddar cheese dip Instagram Phone Address Spintex, Accra, Ghana \u00a9 2026 Pistachio Ghana. All rights reserved.",
+  "description": "Creamy melted cheddar cheese dip",
   "price": 20.0,
   "image_url": "/images/menu/cheddar-dip-960.webp",
   "is_available": true,

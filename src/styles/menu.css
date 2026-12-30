@@ -119,3 +119,7 @@
 .menu-empty { padding: var(--space-10) var(--space-4); text-align: center; }
 .menu-empty h2 { font-size: var(--text-xl); }
 .menu-empty p { color: var(--color-text-muted); }
+
+.dish-card:not(.dish-card--compact) .dish-desc { display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow: hidden; }
+.dish-card:not(.dish-card--compact) .dish-desc.is-open { -webkit-line-clamp: unset; line-clamp: unset; }
+.dish-more { align-self: flex-start; min-height: 32px; padding: 0; background: none; border: 0; font: inherit; font-size: var(--text-sm); font-weight: 600; color: var(--color-sage-dark); text-decoration: underline; cursor: pointer; }

@@ -35,6 +35,7 @@ export default function DishCard({ dish, variants = null, sizeLabel = null, disp
   const { items, updateQty, remove } = useCart();
   const [photoBroken, setPhotoBroken] = useState(false);
   const [chosen, setChosen] = useState(0);
+  const [expanded, setExpanded] = useState(false);
 
   if (!dish || !dish.id) return null;
 
@@ -97,7 +98,21 @@ export default function DishCard({ dish, variants = null, sizeLabel = null, disp
 
       <div className="dish-body">
         <h3 className="dish-name">{name}</h3>
-        {active.description && !compact && <p className="dish-desc">{active.description}</p>}
+        {active.description && !compact && (
+          <>
+            <p className={`dish-desc${expanded ? ' is-open' : ''}`}>{active.description}</p>
+            {active.description.length > 60 && (
+              <button
+                type="button"
+                className="dish-more"
+                onClick={() => (onQuickView ? onQuickView(active) : setExpanded(!expanded))}
+                aria-label={`${expanded ? 'Show less about' : 'Read more about'} ${name}`}
+              >
+                {expanded ? 'Show less' : 'Read more'}
+              </button>
+            )}
+          </>
+        )}
 
         {variants && !compact && (
           <div className="dish-sizes" role="radiogroup" aria-label={`Size for ${name}`}>

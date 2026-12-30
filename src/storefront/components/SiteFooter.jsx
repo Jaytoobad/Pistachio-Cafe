@@ -1,7 +1,9 @@
+import { hoursSummary } from '../config';
+import { useHours } from '../hooks/useHours';
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BRAND, CONTACT, HAS_PHONE, HAS_WHATSAPP, IMAGES } from '../config';
-import { FOOTER_LINES, HERO_HOURS_TEXT } from '../data/content';
+import { FOOTER_LINES } from '../data/content';
 import { subscribeNewsletter } from '../services/newsletter';
 import { INSTAGRAM_SVG, WHATSAPP_SVG } from './icons';
 import SafeImg from './SafeImg';
@@ -21,6 +23,7 @@ const legalLinks = [
 ];
 
 export default function SiteFooter() {
+  useHours();
   const [email, setEmail] = useState('');
   const [message, setMessage] = useState('');
   const [busy, setBusy] = useState(false);
@@ -106,7 +109,7 @@ export default function SiteFooter() {
             <h2 className="footer-heading">Visit</h2>
             <ul className="footer-links">
               <li>{CONTACT.address}</li>
-              <li>{HERO_HOURS_TEXT}</li>
+              <li>{hoursSummary()}</li>
               {HAS_PHONE && CONTACT.phone && (
                 <li>
                   <a href={`tel:${CONTACT.phone}`}>{CONTACT.phone}</a>

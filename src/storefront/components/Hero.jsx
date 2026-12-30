@@ -25,7 +25,7 @@ export default function Hero({ status, todayHours }) {
         <div className="px-hero-copy">
           <p className="px-hero-status">
             <span className={`px-dot${status.isOpen ? ' is-open' : ''}`} aria-hidden="true" />
-            {status.isOpen ? 'Open now' : 'Closed'}, today {formatClock(todayHours.open)} to {formatClock(todayHours.close)}
+            {todayHours.closed ? 'Closed today' : `${status.isOpen ? 'Open now' : 'Closed'}, today ${formatClock(todayHours.open)} to ${formatClock(todayHours.close)}`}
           </p>
 
           <h1 id="px-hero-title" className="px-hero-title" aria-label={HEADLINE_LINES.join(' ')}>

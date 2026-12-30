@@ -1,8 +1,10 @@
+import { useHours } from '../../hooks/useHours';
 import React from 'react';
-import { CONTACT, HOURS, DAY_LABELS, formatClock } from '../../config';
+import { CONTACT, hoursForDay, DAY_LABELS, formatClock } from '../../config';
 import Seo from '../../components/Seo';
 
 export default function DeliveryInfo() {
+  useHours();
   const days = [1,2,3,4,5,6,0];
   return (
     <div className="sf-container" style={{ maxWidth: 720, margin: '0 auto', padding: '2rem 1rem' }}>
@@ -20,11 +22,11 @@ export default function DeliveryInfo() {
             <h2 style={{ margin: '0 0 8px', fontSize: '1.1rem' }}>Hours</h2>
             <div style={{ display: 'grid', gap: 6 }}>
               {days.map((d) => {
-                const h = d === 0 || d === 6 ? HOURS.weekend : HOURS.weekday;
+                const h = hoursForDay(d);
                 return (
                   <div key={d} style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--color-text-muted)' }}>
                     <span>{DAY_LABELS[d]}</span>
-                    <span>{formatClock(h.open)} &ndash; {formatClock(h.close)}</span>
+                    <span>{h.closed ? 'Closed' : `${formatClock(h.open)} \u2013 ${formatClock(h.close)}`}</span>
                   </div>
                 );
               })}

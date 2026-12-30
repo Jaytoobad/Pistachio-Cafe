@@ -1,8 +1,10 @@
+import { useHours } from '../hooks/useHours';
 import React from 'react';
-import { CONTACT, HOURS, DAY_LABELS, formatClock } from '../config';
+import { CONTACT, hoursForDay, DAY_LABELS, formatClock } from '../config';
 import Seo from '../components/Seo';
 
 export default function Visit() {
+  useHours();
   const days = [1, 2, 3, 4, 5, 6, 0];
   return (
     <div className="visit-page">
@@ -19,11 +21,11 @@ export default function Visit() {
                 <h2 style={{ margin: '0 0 var(--space-3)', fontSize: 'var(--text-xl)' }}>Opening hours</h2>
                 <ul className="list-nudge" style={{ display: 'grid', gap: 6, maxWidth: 420, listStyle: 'none', padding: 0, margin: 0 }}>
                   {days.map((d) => {
-                    const h = d === 0 || d === 6 ? HOURS.weekend : HOURS.weekday;
+                    const h = hoursForDay(d);
                     return (
                       <li key={d} style={{ display: 'flex', justifyContent: 'space-between', color: 'var(--color-text-muted)', padding: '6px 0' }}>
                         <span>{DAY_LABELS[d]}</span>
-                        <span>{formatClock(h.open)} &ndash; {formatClock(h.close)}</span>
+                        <span>{h.closed ? 'Closed' : `${formatClock(h.open)} \u2013 ${formatClock(h.close)}`}</span>
                       </li>
                     );
                   })}
