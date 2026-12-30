@@ -73,7 +73,8 @@
 .home-menu-tile-name { font-family: var(--font-display); font-size: var(--text-lg); font-weight: 600; line-height: 1.2; }
 .home-menu-tile-count { font-size: var(--text-sm); color: var(--color-text-muted); }
 
-.js-reveal .home-section { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.home-section { opacity: 1; transform: none; transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1); }
+.js-reveal .home-section { opacity: 1; transform: none; }
 .js-reveal .home-section.is-in { opacity: 1; transform: none; }
 
 /* Leave room for the fixed pay bar so it never hides the footer. */
