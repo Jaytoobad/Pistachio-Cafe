@@ -327,8 +327,11 @@
     margin-left: auto;
   }
 
-  .sf-root {
-    padding-bottom: calc(78px + var(--safe-area-bottom));
+  /* The room for the order bar sits inside the dark footer, and only on
+     pages that show the bar, so no pale strip is left underneath. */
+  .sf-root { padding-bottom: 0; }
+  .sf-root:has(.px-orderbar) footer.site-footer {
+    padding-bottom: calc(96px + var(--safe-area-bottom));
   }
 
   .sf-root .sf-whatsapp-fab {

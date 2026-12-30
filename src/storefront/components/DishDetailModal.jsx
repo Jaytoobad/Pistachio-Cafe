@@ -5,6 +5,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { formatMoney } from '../../lib/format';
 import { imageExists } from '../lib/images';
 import { photoSet } from '../lib/menuGroups';
+import './dish-detail.css';
 
 export default function DishDetailModal({ open, dish, onClose, onAdd }) {
   const [qty, setQty] = useState(1);
@@ -13,15 +14,8 @@ export default function DishDetailModal({ open, dish, onClose, onAdd }) {
   const [chosen, setChosen] = useState(0);
   const sheetRef = useRef(null);
 
-  if (!open || !dish) return null;
-
-  const active = dish.variants ? dish.variants[Math.min(chosen, dish.variants.length - 1)].dish : dish;
-  const price = Number(active.price || 0);
-  const total = price * qty;
-  const soldOut = active.is_available === false;
-  const photoData = active.image_url && imageExists(active.image_url) ? photoSet(active.image_url) : null;
-
   useEffect(() => {
+    if (!open) return undefined;
     document.body.style.overflow = 'hidden';
     const el = sheetRef.current;
     if (el) {
@@ -42,6 +36,17 @@ export default function DishDetailModal({ open, dish, onClose, onAdd }) {
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
   }, [open, onClose]);
+
+  // Start fresh each time a different meal is opened.
+  useEffect(() => { setQty(1); setNotes(''); setExtras([]); setChosen(0); }, [open, dish?.id]);
+
+  if (!open || !dish) return null;
+
+  const active = dish.variants ? dish.variants[Math.min(chosen, dish.variants.length - 1)].dish : dish;
+  const price = Number(active.price || 0);
+  const total = price * qty;
+  const soldOut = active.is_available === false;
+  const photoData = active.image_url && imageExists(active.image_url) ? photoSet(active.image_url) : null;
 
   const toggleExtra = (e) => {
     if (extras.includes(e)) setExtras(extras.filter((x) => x !== e));
@@ -108,52 +113,33 @@ export default function DishDetailModal({ open, dish, onClose, onAdd }) {
           </svg>
         </button>
 
-        <div className="dish-detail-body">
-          <div className="dish-detail-media">{photo}</div>
+        <div className="dish-detail-media">{photo}</div>
 
+        <div className="dish-detail-main">
           <div className="dish-detail-info">
-            <h2 className="dish-detail-name">{dish.name}</h2>
-            {variantPicker}
-            <p className="dish-detail-price">{formatMoney(price)}</p>
-            {dish.description && <p className="dish-detail-desc">{dish.description}</p>}
-
-            <div className="dish-detail-qty">
-              <span className="dish-detail-qty-label">Qty</span>
-              <div className="dish-detail-qty-controls">
-                <button
-                  type="button"
-                  onClick={() => setQty((q) => Math.max(1, q - 1))}
-                  disabled={qty <= 1}
-                  aria-label="Decrease quantity"
-                >
-                  &minus;
-                </button>
-                <span className="dish-detail-qty-value">{qty}</span>
-                <button
-                  type="button"
-                  onClick={() => setQty((q) => q + 1)}
-                  aria-label="Increase quantity"
-                >
-                  +
-                </button>
-              </div>
+            <div className="dish-detail-head">
+              <h2 className="dish-detail-name">{dish.name}</h2>
+              <p className="dish-detail-price">{formatMoney(price)}</p>
             </div>
-
+            {dish.description && <p className="dish-detail-desc">{dish.description}</p>}
+            {variantPicker}
             <div className="dish-detail-field">
               <label htmlFor="dish-detail-instructions">Special instructions</label>
-              <textarea id="dish-detail-instructions" value={notes} onChange={(e) => setNotes(e.target.value)} rows={3} />
+              <textarea id="dish-detail-instructions" value={notes} onChange={(e) => setNotes(e.target.value)} rows={2} placeholder="e.g. no olives" />
             </div>
           </div>
-        </div>
 
-        <button
-          type="button"
-          className={`dish-detail-add${soldOut ? ' dish-detail-add--soldout' : ''}`}
-          onClick={handleAdd}
-          disabled={soldOut}
-        >
-          {soldOut ? 'Sold out' : `Add to cart  \u2022  ${formatMoney(total)}`}
-        </button>
+          <div className="dish-detail-actions">
+            <div className="dish-detail-qty-controls" role="group" aria-label="Quantity">
+              <button type="button" onClick={() => setQty((q) => Math.max(1, q - 1))} disabled={qty <= 1} aria-label="Decrease quantity">&minus;</button>
+              <span className="dish-detail-qty-value" aria-live="polite">{qty}</span>
+              <button type="button" onClick={() => setQty((q) => q + 1)} aria-label="Increase quantity">+</button>
+            </div>
+            <button type="button" className="dish-detail-add" onClick={handleAdd} disabled={soldOut}>
+              {soldOut ? 'Sold out' : `Add to cart \u2022 ${formatMoney(total)}`}
+            </button>
+          </div>
+        </div>
       </div>
     </div>
   );
