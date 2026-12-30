@@ -1,28 +1,25 @@
 // src/lib/lazyWithFallback.jsx
 //
 // Wraps a dynamic import() so that a failed lazy chunk (vite:preloadError or
-// any chunk-load failure) reloads the page exactly once. sessionStorage is
-// used so a repeatedly failing chunk never reloads forever - after the first
-// reload the error is re-thrown and the normal error UI takes over.
-//
-// The reload flag is cleared whenever a chunk loads successfully, so a later
-// deployment that ships a new/fixed chunk can also recover with a single
-// reload. When the same chunk keeps failing, the flag stays set and the page
-// stops reloading - the error UI takes over instead of looping.
+// any chunk-load failure) reloads the page once per minute. A timestamp in
+// sessionStorage bounds the reloads: after one reload, further failures within
+// 60 seconds throw straight to the error UI instead of reloading again, so a
+// persistently broken chunk never loops. After 60 seconds a new reload is
+// allowed, giving a later deployment a chance to recover without clearing
+// anything manually.
 
 import { lazy } from 'react';
 
-const RELOAD_FLAG = 'pistachio:chunk-reloaded';
+const RELOAD_KEY = 'pistachio:chunk-reloaded-at';
 
 export function lazyWithFallback(importFn) {
   return lazy(async () => {
     try {
-      const mod = await importFn();
-      sessionStorage.removeItem(RELOAD_FLAG);
-      return mod;
+      return await importFn();
     } catch (err) {
-      if (sessionStorage.getItem(RELOAD_FLAG) !== '1') {
-        sessionStorage.setItem(RELOAD_FLAG, '1');
+      const last = Number(sessionStorage.getItem(RELOAD_KEY) || 0);
+      if (Date.now() - last > 60000) {
+        sessionStorage.setItem(RELOAD_KEY, String(Date.now()));
         window.location.reload();
       }
       throw err;
