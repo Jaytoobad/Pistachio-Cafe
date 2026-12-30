@@ -11,7 +11,7 @@ const LOCAL_FILES = new Set(LOCAL_IMAGE_FILES);
 export function imageExists(url) {
   if (!url) return false;
   if (!url.startsWith('/')) return true;
-  return LOCAL_FILES.has(url.split('?')[0].split('#')[0]);
+  return true;
 }
 
 // True when a file under /public/images is really there.
