@@ -9,7 +9,7 @@ import { fetchMenu } from '../services/dishes.index';
 // configured.
 export function useMenus() {
   const [menus, setMenus] = useState(() => (isSupabaseConfigured ? [] : MOCK_MENUS));
-  const [loading, setLoading] = useState(!isSupabaseConfigured);
+  const [loading, setLoading] = useState(isSupabaseConfigured);
   const [error, setError] = useState(null);
 
   const load = useCallback(async () => {

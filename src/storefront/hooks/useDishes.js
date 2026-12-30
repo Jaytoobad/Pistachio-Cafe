@@ -9,7 +9,7 @@ import { fetchAvailableDishes, fetchAvailableDishesBySlug } from '../services/di
 // configured.
 export function useDishes(menuSlug = null) {
   const [dishes, setDishes] = useState(() => (isSupabaseConfigured ? [] : filterBySlug(MOCK_DISHES, menuSlug)));
-  const [loading, setLoading] = useState(!isSupabaseConfigured);
+  const [loading, setLoading] = useState(isSupabaseConfigured);
   const [error, setError] = useState(null);
 
   const load = useCallback(async () => {
