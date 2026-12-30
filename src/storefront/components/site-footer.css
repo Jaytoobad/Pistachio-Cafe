@@ -14,8 +14,17 @@ footer.site-footer { padding: 28px 0 20px; }
 .site-footer .pf-bottom div { display: flex; flex-wrap: wrap; gap: 16px; }
 
 @media (max-width: 899px) {
-  .site-footer .pf-top { grid-template-columns: 1fr; gap: 16px; }
-  .site-footer .pf-brand { flex-direction: row; align-items: center; justify-content: space-between; }
-  .site-footer .pf-nav { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; column-gap: 12px; }
-  .site-footer .pf-info { margin-top: 14px; padding-top: 12px; }
+  footer.site-footer { padding: 36px 0 28px; text-align: center; }
+  .site-footer .pf-top { display: flex; flex-direction: column; align-items: center; gap: 0; }
+  /* Instagram moves below the sign-up so the top holds only logo and links. */
+  .site-footer .pf-brand { display: contents; }
+  .site-footer .pf-brand .social-row { order: 1; margin-top: 20px; justify-content: center; }
+  .site-footer .pf-join { align-self: stretch; }
+  .site-footer .pf-nav { justify-content: center; gap: 4px 28px; margin-top: 20px; }
+  .site-footer .pf-nav a { min-height: 44px; }
+  .site-footer .pf-join { margin-top: 24px; padding-top: 24px; border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
+  .site-footer .pf-join p { margin-bottom: 12px; }
+  .site-footer .pf-info { flex-direction: column; align-items: center; gap: 8px; margin-top: 24px; padding-top: 24px; }
+  .site-footer .pf-bottom { flex-direction: column-reverse; align-items: center; gap: 14px; margin-top: 24px; }
+  .site-footer .pf-bottom div { justify-content: center; gap: 24px; }
 }
