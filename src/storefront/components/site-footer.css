@@ -1,0 +1,21 @@
+/* Compact footer: brand, links and sign-up on one row, details underneath. */
+footer.site-footer { padding: 28px 0 20px; }
+.site-footer .pf-top { display: grid; grid-template-columns: auto 1fr minmax(260px, 340px); gap: 32px; align-items: center; }
+.site-footer .pf-brand { display: flex; flex-direction: column; align-items: flex-start; gap: 10px; }
+.site-footer .pf-brand .footer-brand-logo { width: 140px; height: auto; margin: 0; }
+.site-footer .pf-brand .social-row { margin: 0; }
+.site-footer .pf-nav { display: flex; flex-wrap: wrap; justify-content: center; column-gap: 24px; }
+.site-footer .pf-nav a { display: inline-flex; align-items: center; min-height: 40px; }
+.site-footer .pf-join p { margin: 0 0 8px; font-size: var(--text-sm); }
+.site-footer .pf-join .newsletter-form { margin: 0; }
+.site-footer .pf-info, .site-footer .pf-bottom { display: flex; flex-wrap: wrap; gap: 6px 20px; font-size: var(--text-sm); }
+.site-footer .pf-info { margin-top: 20px; padding-top: 16px; border-top: 1px solid color-mix(in srgb, currentColor 18%, transparent); }
+.site-footer .pf-bottom { justify-content: space-between; margin-top: 10px; opacity: 0.8; }
+.site-footer .pf-bottom div { display: flex; flex-wrap: wrap; gap: 16px; }
+
+@media (max-width: 899px) {
+  .site-footer .pf-top { grid-template-columns: 1fr; gap: 16px; }
+  .site-footer .pf-brand { flex-direction: row; align-items: center; justify-content: space-between; }
+  .site-footer .pf-nav { display: grid; grid-template-columns: repeat(3, auto); justify-content: space-between; column-gap: 12px; }
+  .site-footer .pf-info { margin-top: 14px; padding-top: 12px; }
+}
