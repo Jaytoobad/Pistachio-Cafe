@@ -19,6 +19,7 @@ import { imageExists, localImageExists } from '../lib/images';
 import { useDishes } from '../hooks/useDishes';
 import { useMenus } from '../hooks/useMenus';
 import { useReviews } from '../hooks/useReviews';
+import { useHours } from '../hooks/useHours';
 import { currentStoreStatus } from '../hooks/useStoreStatus';
 import { submitReview } from '../services/reviews';
 import DishCard from '../components/DishCard';
@@ -53,6 +54,7 @@ export default function Home() {
   const now = accraNow();
   const status = currentStoreStatus();
   const todayIndex = now.getDay();
+  useHours();
   const todayHours = hoursForDay(todayIndex);
 
   const storyPhoto = imageExists(IMAGES.homeStory) ? IMAGES.homeStory : null;

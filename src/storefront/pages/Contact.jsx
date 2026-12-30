@@ -1,9 +1,11 @@
+import { useHours } from '../hooks/useHours';
 import React from 'react';
 import useDocumentTitle from '../../lib/hooks/useDocumentTitle';
-import { BRAND, HOURS, CONTACT, HAS_PHONE, HAS_WHATSAPP, HAS_EMAIL } from '../config';
+import { BRAND, hoursSummary, CONTACT, HAS_PHONE, HAS_WHATSAPP, HAS_EMAIL } from '../config';
 import { CONTACT_INTRO } from '../data/content';
 
 export default function Contact() {
+  useHours();
   useDocumentTitle('Contact | Pistachio Caf\u00e9');
   return (
     <div className="contact-page">
@@ -49,14 +51,7 @@ export default function Contact() {
           <div className="card-lift" style={{ background: 'var(--color-surface)', border: '1px solid var(--color-border)', borderRadius: 'var(--radius-md)', padding: 24 }}>
             <h3 style={{ margin: '0 0 16px' }}>Opening hours</h3>
             <ul className="list-nudge" style={{ listStyle: 'none', padding: 0, margin: 0, color: 'var(--color-text-muted)' }}>
-              <li style={{ display: 'flex', justifyContent: 'space-between', padding: '6px 0' }}>
-                <span>Weekdays</span>
-                <strong>{HOURS.weekday.open} &ndash; {HOURS.weekday.close}</strong>
-              </li>
-              <li style={{ display: 'flex', justifyContent: 'space-between', padding: '6px 0' }}>
-                <span>Weekends</span>
-                <strong>{HOURS.weekend.open} &ndash; {HOURS.weekend.close}</strong>
-              </li>
+              <li style={{ padding: '6px 0' }}><strong>{hoursSummary()}</strong></li>
             </ul>
             <p style={{ margin: '12px 0 0', color: 'var(--color-text-muted)', fontSize: '0.85rem' }}>Location: {CONTACT.address}.</p>
           </div>

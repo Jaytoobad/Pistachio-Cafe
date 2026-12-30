@@ -7,7 +7,7 @@ import { AdminErrorState } from '../components/States';
 import Icon from '../components/Icon';
 
 const DAYS = ['monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'];
-const dayHours = (settings, day) => ({ open: '08:00', close: '23:00', closed: false, ...settings?.hours?.[day] });
+const dayHours = (settings, day) => ({ open: '08:00', close: ['saturday', 'sunday'].includes(day) ? '00:00' : '23:00', closed: false, ...settings?.hours?.[day] });
 
 export default function Settings() {
   const [settings, setSettings] = useState(null);

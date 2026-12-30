@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { accraNow, hoursForDay } from '../config';
+import { useHours } from './useHours';
 
 // Live open/closed status from HOURS, in Africa/Accra time.
 //
@@ -18,17 +19,18 @@ export function currentStoreStatus() {
   let closes = closeHour * 60 + closeMinute;
   if (closes <= opens) closes = 24 * 60;
 
-  const isOpen = now >= opens && now < closes;
+  const isOpen = !hours.closed && now >= opens && now < closes;
   const closeLabel = closeHour === 0 && closeMinute === 0 ? 'midnight' : hours.close;
 
   return {
     isOpen,
     hours,
-    label: isOpen ? `Open now \u00b7 closes ${closeLabel}` : `Closed \u00b7 opens ${hours.open}`,
+    label: hours.closed ? 'Closed today' : isOpen ? `Open now \u00b7 closes ${closeLabel}` : `Closed \u00b7 opens ${hours.open}`,
   };
 }
 
 export function useStoreStatus() {
+  const version = useHours();
   const [status, setStatus] = useState(() => currentStoreStatus().label);
 
   useEffect(() => {
@@ -38,7 +40,7 @@ export function useStoreStatus() {
 
     const timer = setInterval(compute, 60 * 1000);
     return () => clearInterval(timer);
-  }, []);
+  }, [version]);
 
   return status;
 }

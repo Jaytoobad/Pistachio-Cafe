@@ -34,9 +34,38 @@ export const HOURS = {
 // Date.getDay() (0 = Sunday).
 export const DAY_LABELS = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
-// Saturday and Sunday run the weekend hours, every other day is a weekday.
+// Hours saved in admin (Settings) replace the defaults above, day by day.
+const DAY_KEYS = ['sunday', 'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday'];
+let savedHours = null;
+let hoursVersion = 0;
+const listeners = new Set();
+
+export function applyHours(saved) {
+  if (!saved || typeof saved !== 'object') return;
+  savedHours = saved;
+  hoursVersion += 1;
+  listeners.forEach((listener) => listener());
+}
+export const subscribeHours = (listener) => { listeners.add(listener); return () => listeners.delete(listener); };
+export const getHoursVersion = () => hoursVersion;
+
 export function hoursForDay(dayIndex) {
-  return dayIndex === 0 || dayIndex === 6 ? HOURS.weekend : HOURS.weekday;
+  const fallback = dayIndex === 0 || dayIndex === 6 ? HOURS.weekend : HOURS.weekday;
+  const day = savedHours?.[DAY_KEYS[dayIndex]];
+  return day?.open && day?.close ? day : fallback;
+}
+
+// "Mon\u2013Fri 8AM\u201311PM \u00b7 Sat\u2013Sun 8AM\u201312AM"
+export function hoursSummary() {
+  const groups = [];
+  for (const d of [1, 2, 3, 4, 5, 6, 0]) {
+    const h = hoursForDay(d);
+    const text = h.closed ? 'Closed' : `${formatClock(h.open)}\u2013${formatClock(h.close)}`;
+    const last = groups[groups.length - 1];
+    if (last && last.text === text) last.to = DAY_LABELS[d];
+    else groups.push({ from: DAY_LABELS[d], to: DAY_LABELS[d], text });
+  }
+  return groups.map((g) => `${g.from === g.to ? g.from : `${g.from}\u2013${g.to}`} ${g.text}`).join(' \u00b7 ');
 }
 
 // "08:00" -> "8AM", "23:00" -> "11PM", "00:00" -> "12AM".
