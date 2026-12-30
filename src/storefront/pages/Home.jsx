@@ -27,6 +27,7 @@ import DishDetailModal from '../components/DishDetailModal';
 import ReviewCard from '../components/ReviewCard';
 import StarRating from '../components/StarRating';
 import useDocumentTitle from '../../lib/hooks/useDocumentTitle';
+import PageLoader from '../../lib/components/PageLoader';
 
 // Monday first, then Sunday last, the way a cafe hours board reads.
 
@@ -35,9 +36,12 @@ export default function Home() {
 
   const { add } = useCart();
   const { showToast } = useToast();
-  const { dishes } = useDishes();
-  const { menus } = useMenus();
+  const { dishes, loading: dishesLoading, error: dishesError, retry: retryDishes } = useDishes();
+  const { menus, loading: menusLoading, error: menusError, retry: retryMenus } = useMenus();
   const { reviews } = useReviews();
+
+  const loading = dishesLoading || menusLoading;
+  const error = dishesError || menusError;
 
   const [quickView, setQuickView] = useState(null);
   const [reviewName, setReviewName] = useState('');
@@ -184,6 +188,16 @@ export default function Home() {
       setReviewBusy(false);
     }
   };
+
+  if (error) {
+    return (
+      <div className="page">
+        <div className="page-header"><h1>Pistachio Caf\u00e9</h1></div>
+        <p className="empty-state">We couldn't load the menu. <button className="btn btn-outline" onClick={() => { retryDishes(); retryMenus(); }}>Try again</button></p>
+      </div>
+    );
+  }
+  if (loading) return <PageLoader />;
 
   return (
     <div className="home-page">
