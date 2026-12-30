@@ -26,7 +26,7 @@ export default function PreviewModal({ isOpen, onClose, src, alt }) {
       const newScale = getScale(naturalWidth, naturalHeight);
       setScale(newScale);
     }
-  }, [isOpen]);
+  }, [isOpen, imgRef]);
 
   const handleClose = () => onClose();
   const handleButtonClick = (e) => {
