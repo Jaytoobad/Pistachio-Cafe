@@ -77,19 +77,24 @@ export async function fetchFeaturedDishes() {
       })
       .filter(Boolean);
   }
-  const [cats, dishes] = await Promise.all([fetchMenu(), fetchAvailableDishes()]);
-  const byCat = {};
-  (dishes || []).forEach((p) => {
-    const key = p.menu_id;
-    if (!byCat[key]) byCat[key] = [];
-    byCat[key].push(p);
-  });
-  return (cats || [])
-    .map((c) => {
-      const list = byCat[c.id] || [];
-      const featured = list.find((p) => p.is_featured) || list[0];
-      if (!featured) return null;
-      return { ...featured, menu_name: c.name };
-    })
-    .filter(Boolean);
+  try {
+    const [cats, dishes] = await Promise.all([fetchMenu(), fetchAvailableDishes()]);
+    const byCat = {};
+    (dishes || []).forEach((p) => {
+      const key = p.menu_id;
+      if (!byCat[key]) byCat[key] = [];
+      byCat[key].push(p);
+    });
+    return (cats || [])
+      .map((c) => {
+        const list = byCat[c.id] || [];
+        const featured = list.find((p) => p.is_featured) || list[0];
+        if (!featured) return null;
+        return { ...featured, menu_name: c.name };
+      })
+      .filter(Boolean);
+  } catch (err) {
+    if (import.meta.env.DEV) console.warn('fetchFeaturedDishes failed:', err);
+    return [];
+  }
 }

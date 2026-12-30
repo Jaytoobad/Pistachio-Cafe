@@ -16,7 +16,8 @@ export function useHours() {
         let value = data?.value;
         if (typeof value === 'string') { try { value = JSON.parse(value); } catch { return; } }
         applyHours(value);
-      });
+      })
+      .catch(() => { requested = false; });
   }, []);
   return useSyncExternalStore(subscribeHours, getHoursVersion);
 }
