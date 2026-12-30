@@ -4,7 +4,7 @@
 // shared client in src/lib/supabase.js. RLS + is_staff() enforce access - this
 // layer never checks membership itself, it trusts the database.
 
-import { supabase } from '../../lib/supabase';
+import { supabase, withReadTimeout } from '../../lib/supabase';
 
 // Canonical order lifecycle.
 export const ORDER_STATUSES = ['received', 'confirmed', 'preparing', 'ready', 'out_for_delivery', 'delivered', 'completed', 'cancelled'];
@@ -34,23 +34,23 @@ export async function fetchOrders({ paymentStatus, status, search, dateFrom, dat
   const term = search ? String(search).replace(/[,()%*]/g, ' ').trim() : '';
   if (term) q = q.or(`order_code.ilike.%${term}%,customer_name.ilike.%${term}%,phone.ilike.%${term}%`);
 
-  const { data, error } = await q;
+  const { data, error } = await withReadTimeout(q);
   if (error) throw error;
   return data || [];
 }
 
 export async function fetchOrderById(id) {
-  const { data, error } = await supabase.from('orders').select('*, order_items(*)').eq('id', id).single();
+  const { data, error } = await withReadTimeout(supabase.from('orders').select('*, order_items(*)').eq('id', id).single());
   if (error) throw error;
   return data;
 }
 
 export async function fetchOrderHistory(orderId) {
-  const { data, error } = await supabase
+  const { data, error } = await withReadTimeout(supabase
     .from('order_status_history')
     .select('status, note, created_at')
     .eq('order_id', orderId)
-    .order('created_at', { ascending: true });
+    .order('created_at', { ascending: true }));
   if (error) throw error;
   return data || [];
 }
@@ -94,7 +94,7 @@ export async function setRider(orderId, riderId) {
 }
 
 export async function fetchRiders() {
-  const { data, error } = await supabase.from('riders').select('*').order('name');
+  const { data, error } = await withReadTimeout(supabase.from('riders').select('*').order('name'));
   if (error) throw error;
   return data || [];
 }
@@ -119,7 +119,7 @@ export async function deleteRider(id) {
 // --- Menu / dishes ----------------------------------------------------------
 
 export async function fetchMenus() {
-  const { data, error } = await supabase.from('menus').select('*').order('sort_order');
+  const { data, error } = await withReadTimeout(supabase.from('menus').select('*').order('sort_order'));
   if (error) throw error;
   return data || [];
 }
@@ -147,7 +147,7 @@ export async function reorderMenus(orderedIds) {
 }
 
 export async function fetchDishes() {
-  const { data, error } = await supabase.from('dishes').select('*, menus(name)').order('sort_order');
+  const { data, error } = await withReadTimeout(supabase.from('dishes').select('*, menus(name)').order('sort_order'));
   if (error) throw error;
   return data || [];
 }
@@ -248,7 +248,7 @@ export async function uploadDishImage(file, dishId, folder = 'dishes') {
 export const EVENT_STATUSES = ['draft', 'published', 'completed', 'cancelled'];
 
 export async function fetchEvents() {
-  const { data, error } = await supabase.from('events').select('*').order('starts_at', { ascending: false });
+  const { data, error } = await withReadTimeout(supabase.from('events').select('*').order('starts_at', { ascending: false }));
   if (error) throw error;
   return data || [];
 }
@@ -278,7 +278,7 @@ export const reorderMenuSections = reorderMenus;
 // --- Add-ons -----------------------------------------------------------------
 
 export async function fetchDishAddons() {
-  const { data, error } = await supabase.from('dish_addons').select('*').order('sort_order');
+  const { data, error } = await withReadTimeout(supabase.from('dish_addons').select('*').order('sort_order'));
   if (error) throw error;
   return data || [];
 }
@@ -303,7 +303,7 @@ export async function deleteDishAddon(id) {
 // --- Settings ----------------------------------------------------------------
 
 export async function fetchSettings() {
-  const { data, error } = await supabase.from('site_settings').select('key,value');
+  const { data, error } = await withReadTimeout(supabase.from('site_settings').select('key,value'));
   if (error) throw error;
   const out = {};
   (data || []).forEach((r) => { if (r && r.key != null) out[r.key] = r.value; });
@@ -320,7 +320,7 @@ export async function updateSettings(settings) {
 // --- Staff -------------------------------------------------------------------
 
 export async function fetchStaff() {
-  const { data, error } = await supabase.from('staff').select('*').order('created_at', { ascending: false });
+  const { data, error } = await withReadTimeout(supabase.from('staff').select('*').order('created_at', { ascending: false }));
   if (error) throw error;
   return data || [];
 }
@@ -346,7 +346,7 @@ export async function removeStaff(id) {
 // --- Reviews -----------------------------------------------------------------
 
 export async function fetchReviews() {
-  const { data, error } = await supabase.from('reviews').select('*').order('created_at', { ascending: false });
+  const { data, error } = await withReadTimeout(supabase.from('reviews').select('*').order('created_at', { ascending: false }));
   if (error) throw error;
   return data || [];
 }
@@ -364,7 +364,7 @@ export async function deleteReview(id) {
 // --- Subscribers -------------------------------------------------------------
 
 export async function fetchSubscribers() {
-  const { data, error } = await supabase.from('newsletter_subscribers').select('*').order('created_at', { ascending: false });
+  const { data, error } = await withReadTimeout(supabase.from('newsletter_subscribers').select('*').order('created_at', { ascending: false }));
   if (error) throw error;
   return data || [];
 }
@@ -382,11 +382,11 @@ export async function fetchDashboardStats() {
   const sevenDaysAgo = new Date(today);
   sevenDaysAgo.setDate(sevenDaysAgo.getDate() - 6);
 
-  const { data: orders, error } = await supabase
+  const { data: orders, error } = await withReadTimeout(supabase
     .from('orders')
     .select('id, order_code, total, payment_status, status, created_at, order_items(name, qty, unit_price)')
     .gte('created_at', sevenDaysAgo.toISOString())
-    .order('created_at', { ascending: false });
+    .order('created_at', { ascending: false }));
   if (error) throw error;
 
   const rows = orders || [];
@@ -452,7 +452,7 @@ function isSameDayAccra(iso, ref) {
 // --- Customers (built from orders) ------------------------------------------
 
 export async function fetchCustomers() {
-  const { data: orders, error } = await supabase.from('orders').select('customer_name, phone, email, total, payment_status, created_at, fulfilment').order('created_at', { ascending: false });
+  const { data: orders, error } = await withReadTimeout(supabase.from('orders').select('customer_name, phone, email, total, payment_status, created_at, fulfilment').order('created_at', { ascending: false }));
   if (error) throw error;
   const byKey = {};
   (orders || []).forEach((o) => {
@@ -473,7 +473,7 @@ export async function fetchReport({ dateFrom, dateTo }) {
   let q = supabase.from('orders').select('id, order_code, total, payment_status, status, created_at, order_items(name, qty, unit_price)');
   if (dateFrom) q = q.gte('created_at', `${dateFrom}T00:00:00`);
   if (dateTo) q = q.lte('created_at', `${dateTo}T23:59:59`);
-  const { data, error } = await q.order('created_at', { ascending: true });
+  const { data, error } = await withReadTimeout(q.order('created_at', { ascending: true }));
   if (error) throw error;
   const rows = data || [];
 

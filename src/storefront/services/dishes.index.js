@@ -1,4 +1,4 @@
-import { isSupabaseConfigured, supabase } from '../../lib/supabase';
+import { isSupabaseConfigured, supabase, withReadTimeout } from '../../lib/supabase';
 import { MOCK_MENUS, MOCK_DISHES } from '../data/mockData';
 
 // Mock-first fetch: return mock data immediately, then try Supabase in the
@@ -7,7 +7,7 @@ import { MOCK_MENUS, MOCK_DISHES } from '../data/mockData';
 export async function fetchMenu() {
   if (!isSupabaseConfigured || !supabase) return MOCK_MENUS;
   try {
-    const { data, error } = await supabase.from('menus').select('*').order('sort_order');
+    const { data, error } = await withReadTimeout(supabase.from('menus').select('*').order('sort_order'));
     if (error) throw error;
     if (data && data.length > 0) return data;
   } catch (err) {
@@ -19,7 +19,7 @@ export async function fetchMenu() {
 export async function fetchDishes() {
   if (!isSupabaseConfigured || !supabase) return MOCK_DISHES;
   try {
-    const { data, error } = await supabase.from('dishes').select('*, menus(name)').order('sort_order');
+    const { data, error } = await withReadTimeout(supabase.from('dishes').select('*, menus(name)').order('sort_order'));
     if (error) throw error;
     if (data && data.length > 0) return data;
   } catch (err) {
@@ -41,7 +41,7 @@ export async function fetchAvailableDishes(menuId = null) {
       .eq('is_available', true)
       .order('sort_order');
     if (menuId) q = q.eq('menu_id', menuId);
-    const { data, error } = await q;
+    const { data, error } = await withReadTimeout(q);
     if (error) throw error;
     if (data && data.length > 0) return data;
   } catch (err) {
@@ -68,12 +68,12 @@ export async function fetchAvailableDishesBySlug(slug) {
     const menus = await fetchMenu();
     const menu = menus.find((m) => m.slug === slug);
     if (!menu) return mockItems();
-    const { data, error } = await supabase
+    const { data, error } = await withReadTimeout(supabase
       .from('dishes')
       .select('*, menus(name)')
       .eq('is_available', true)
       .eq('menu_id', menu.id)
-      .order('sort_order');
+      .order('sort_order'));
     if (error) throw error;
     if (data && data.length > 0) return data;
   } catch (err) {
