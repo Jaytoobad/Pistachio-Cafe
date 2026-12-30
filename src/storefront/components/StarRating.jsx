@@ -15,7 +15,7 @@ function Star({ filled, onClick, label, disabled }) {
         width="20"
         height="20"
         viewBox="0 0 24 24"
-        fill={filled ? 'currentColor' : 'none'}
+        fill={filled ? 'currentColor' : 'var(--color-cream-dim)'}
         stroke="currentColor"
         strokeWidth="1.6"
         strokeLinejoin="round"
