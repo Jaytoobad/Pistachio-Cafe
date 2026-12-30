@@ -2418,9 +2418,9 @@
   cursor: pointer;
 }
 
-.sf-stars button.sf-on {
-  color: var(--color-logo-ink);
-}
+ .sf-stars button.sf-on {
+   color: var(--color-gold);
+ }
 
 .sf-stepper {
   display: flex;
