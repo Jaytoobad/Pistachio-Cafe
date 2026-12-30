@@ -91,6 +91,10 @@
   --color-ink-soft: var(--color-muted);
   --color-forest: var(--color-espresso);
   --color-pistachio: #7FA356;
+  /* The logo green for dark backgrounds, and a deeper shade of it that
+     stays readable as text on cream. */
+  --color-logo: #9DBF7C;
+  --color-logo-ink: #54742F;
   /* A pale tint of the pistachio green. Used for the flat photo placeholders
      (menu tiles and dishes whose photo has not been uploaded yet). */
   --color-pistachio-tint: #E9EFDD;

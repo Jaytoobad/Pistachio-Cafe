@@ -85,7 +85,7 @@
   font-size: var(--text-xs);
   font-weight: 600;
   letter-spacing: 0.12em;
-  color: var(--color-ochre-dark);
+  color: var(--color-logo-ink);
 }
 
 .page-hero-title {
@@ -248,7 +248,7 @@
 }
 
 .text-amber-700 {
-  color: var(--color-ochre-dark);
+  color: var(--color-logo-ink);
 }
 
 .text-xs {

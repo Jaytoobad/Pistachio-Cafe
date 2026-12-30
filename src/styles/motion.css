@@ -327,8 +327,11 @@
     margin-left: auto;
   }
 
-  .sf-root {
-    padding-bottom: calc(78px + var(--safe-area-bottom));
+  /* The room for the order bar sits inside the dark footer, and only on
+     pages that show the bar, so no pale strip is left underneath. */
+  .sf-root { padding-bottom: 0; }
+  .sf-root:has(.px-orderbar) footer.site-footer {
+    padding-bottom: calc(96px + var(--safe-area-bottom));
   }
 
   .sf-root .sf-whatsapp-fab {
@@ -339,3 +342,7 @@
     bottom: calc(150px + var(--safe-area-bottom));
   }
 }
+
+/* Nav links: logo green on hover, focus and the current page. */
+.site-nav-link:hover, .site-nav-link:focus-visible, .site-nav-link.active, .nav-link:hover, .nav-link.active { color: var(--color-logo-ink); }
+.site-header--over .site-nav-link:hover, .site-header--over .site-nav-link:focus-visible, footer.site-footer a:hover { color: var(--color-logo); }

@@ -1,3 +1,4 @@
+import ImageViewer from './ImageViewer';
 import React, { useEffect, useState } from 'react';
 import { Outlet, useLocation } from 'react-router-dom';
 
@@ -60,7 +61,8 @@ export default function StorefrontLayout() {
 
       <main id="main" className="site-main">
         <ErrorBoundary location={location}>
-          <Outlet />
+          <ImageViewer />
+        <Outlet />
         </ErrorBoundary>
       </main>
 

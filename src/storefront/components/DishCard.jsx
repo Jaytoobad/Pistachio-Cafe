@@ -32,7 +32,7 @@ function badgesFor(dish) {
 // `variants` (optional) is a list of { dish, label } size choices. The card
 // shows the chosen size's price and adds that exact dish to the cart.
 // `compact` renders a single row (photo, name, price, add) for phone menus.
-export default function DishCard({ dish, variants = null, sizeLabel = null, displayName = null, onAdd, onQuickView, onPreview, compact = false }) {
+export default function DishCard({ dish, variants = null, sizeLabel = null, displayName = null, onAdd, onQuickView, compact = false }) {
   const { items, updateQty, remove } = useCart();
   const [photoBroken, setPhotoBroken] = useState(false);
   const [chosen, setChosen] = useState(0);
@@ -72,7 +72,6 @@ export default function DishCard({ dish, variants = null, sizeLabel = null, disp
       alt=""
       loading="lazy"
       decoding="async"
-      onPreview={(src, label) => onPreview && onPreview(src, label)}
     />
   ) : (
     <span className="dish-photo-missing" aria-hidden="true"><DishIcon /></span>

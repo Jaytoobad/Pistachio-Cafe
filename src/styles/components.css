@@ -243,11 +243,11 @@
 }
 
 .site-nav-link:hover {
-  color: var(--color-ochre-dark);
+  color: var(--color-logo-ink);
 }
 
 .site-nav-link--active {
-  color: var(--color-ochre-dark);
+  color: var(--color-logo-ink);
   font-weight: 600;
 }
 
@@ -924,7 +924,7 @@
 }
 
 .sf-cart-minimum-text--gap {
-  color: var(--color-ochre-dark);
+  color: var(--color-logo-ink);
 }
 
 .sf-cart-actions {
@@ -1843,7 +1843,7 @@
   width: 28px;
   height: 28px;
   margin-bottom: var(--space-3);
-  color: var(--color-ochre-dark);
+  color: var(--color-logo-ink);
 }
 
 .value-card h3 {
@@ -1880,7 +1880,7 @@
 .faq-item summary::after {
   content: '+';
   font-size: 1.2rem;
-  color: var(--color-ochre-dark);
+  color: var(--color-logo-ink);
 }
 
 .faq-item[open] summary::after {
@@ -2322,7 +2322,7 @@
   font-weight: 600;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--color-ochre-dark);
+  color: var(--color-logo-ink);
 }
 
 .sf-section {
@@ -2384,7 +2384,7 @@
 
 .sf-review-stars {
   margin-bottom: 8px;
-  color: var(--color-warn);
+  color: var(--color-logo-ink);
 }
 
 .sf-review-quote {
@@ -2419,7 +2419,7 @@
 }
 
 .sf-stars button.sf-on {
-  color: var(--color-warn);
+  color: var(--color-logo-ink);
 }
 
 .sf-stepper {
@@ -2950,7 +2950,7 @@
 }
 
 .tracker-id strong {
-  color: var(--color-ochre-dark);
+  color: var(--color-logo-ink);
 }
 
 .steps {
@@ -4099,7 +4099,7 @@
     display: none;
   }
   .mobile-tabbar .tab-link.active {
-    color: var(--color-primary);
+    color: var(--color-logo-ink);
   }
 }
 
@@ -4219,7 +4219,7 @@
 }
 
 .tab-active {
-  color: var(--color-primary);
+  color: var(--color-logo-ink);
 }
 
 .age {
@@ -4227,7 +4227,7 @@
 }
 
 .age-warn {
-  color: var(--color-warn);
+  color: var(--color-logo-ink);
 }
 
 .age-critical {
@@ -4791,7 +4791,7 @@
 }
 
 .tab-link.active {
-  color: var(--color-primary);
+  color: var(--color-logo-ink);
 }
 
 .tab-icon {
