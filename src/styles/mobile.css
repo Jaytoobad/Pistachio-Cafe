@@ -669,7 +669,7 @@
   }
   .track-illustration {
     max-width: 160px;
-    margin: 0 auto var(--space-3);
+    margin: var(--space-3) 0 0 var(--space-4);
     display: block;
   }
 }

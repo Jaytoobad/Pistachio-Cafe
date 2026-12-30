@@ -3,6 +3,7 @@ import { formatMoney } from '../../lib/format';
 import { imageExists } from '../lib/images';
 import { photoSet, tagsOf } from '../lib/menuGroups';
 import { useCart } from '../context/CartContext';
+import SafeImg from './SafeImg';
 
 // One small icon for the "no photo" tile. No words: the tile is a
 // placeholder, not a sentence.
@@ -31,7 +32,7 @@ function badgesFor(dish) {
 // `variants` (optional) is a list of { dish, label } size choices. The card
 // shows the chosen size's price and adds that exact dish to the cart.
 // `compact` renders a single row (photo, name, price, add) for phone menus.
-export default function DishCard({ dish, variants = null, sizeLabel = null, displayName = null, onAdd, onQuickView, compact = false }) {
+export default function DishCard({ dish, variants = null, sizeLabel = null, displayName = null, onAdd, onQuickView, onPreview, compact = false }) {
   const { items, updateQty, remove } = useCart();
   const [photoBroken, setPhotoBroken] = useState(false);
   const [chosen, setChosen] = useState(0);
@@ -63,7 +64,7 @@ export default function DishCard({ dish, variants = null, sizeLabel = null, disp
   };
 
   const photo = photoData ? (
-    <img
+    <SafeImg
       className="dish-image"
       src={photoData.src}
       srcSet={photoData.srcSet}
@@ -71,7 +72,7 @@ export default function DishCard({ dish, variants = null, sizeLabel = null, disp
       alt=""
       loading="lazy"
       decoding="async"
-      onError={() => setPhotoBroken(true)}
+      onPreview={(src, label) => onPreview && onPreview(src, label)}
     />
   ) : (
     <span className="dish-photo-missing" aria-hidden="true"><DishIcon /></span>

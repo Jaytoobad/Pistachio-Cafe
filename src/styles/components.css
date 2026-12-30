@@ -2526,6 +2526,8 @@
   width: min(100%, 220px);
   height: auto;
   margin-top: var(--space-3);
+  margin-left: var(--space-4);
+  background: none;
 }
 
 .track-form {
@@ -2662,6 +2664,7 @@
   .track-illustration {
     width: 240px;
     margin-top: var(--space-5);
+    margin-left: var(--space-4);
   }
 
   .track-form {

@@ -25,6 +25,7 @@ import { submitReview } from '../services/reviews';
 import DishCard from '../components/DishCard';
 import Hero from '../components/Hero';
 import DishDetailModal from '../components/DishDetailModal';
+import PreviewModal from '../components/PreviewModal';
 import ReviewCard from '../components/ReviewCard';
 import StarRating from '../components/StarRating';
 import useDocumentTitle from '../../lib/hooks/useDocumentTitle';
@@ -45,7 +46,12 @@ export default function Home() {
   const error = dishesError || menusError;
 
   const [quickView, setQuickView] = useState(null);
+  const [previewImage, setPreviewImage] = useState(null);
   const [reviewName, setReviewName] = useState('');
+
+  const handlePreview = (src, label) => {
+    setPreviewImage({ src, label });
+  };
   const [reviewRating, setReviewRating] = useState(0);
   const [reviewText, setReviewText] = useState('');
   const [reviewBusy, setReviewBusy] = useState(false);
@@ -273,7 +279,7 @@ export default function Home() {
           </div>
           <div className="dish-grid">
             {featured.map((dish) => (
-              <DishCard key={dish.id} dish={dish} onAdd={handleAdd} onQuickView={setQuickView} />
+              <DishCard key={dish.id} dish={dish} onAdd={handleAdd} onQuickView={setQuickView} onPreview={handlePreview} />
             ))}
           </div>
         </div>
@@ -361,6 +367,9 @@ export default function Home() {
             handleAdd(dish, qty);
           }}
         />
+      )}
+      {previewImage && (
+        <PreviewModal isOpen={true} onClose={() => setPreviewImage(null)} src={previewImage.src} alt={previewImage.label} />
       )}
     </div>
   );

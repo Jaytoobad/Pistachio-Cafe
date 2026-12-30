@@ -14,7 +14,7 @@ export default function Visit() {
         <div className="container">
           <div className="visit-grid">
             <div className="visit-content">
-              <h1 className="page-hero-title" style={{ color: 'var(--color-ochre-dark)' }}>Visit us</h1>
+              <h1 className="page-hero-title" style={{ color: '#9FBE7E' }}>Visit us</h1>
               <p className="page-hero-desc">{CONTACT.address}</p>
 
               <div style={{ marginTop: 'var(--space-8)' }}>

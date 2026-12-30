@@ -11,6 +11,7 @@ import { groupDishes } from '../lib/menuGroups';
 import { PISTACHIO_IN_STORE } from '../data/pistachioMenu';
 import DishCard from '../components/DishCard';
 import DishDetailModal from '../components/DishDetailModal';
+import PreviewModal from '../components/PreviewModal';
 import PageLoader from '../../lib/components/PageLoader';
 
 const IN_STORE_BY_SLUG = { kernels: 'Kernels', 'assorted-chocolates': 'Assorted Chocolates' };
@@ -35,6 +36,10 @@ export default function Menu() {
   const [searchParams, setSearchParams] = useSearchParams();
   const [query, setQuery] = useState('');
   const [quickView, setQuickView] = useState(null);
+  const [previewImage, setPreviewImage] = useState(null);
+  const handlePreview = (src, label) => {
+    setPreviewImage({ src, label });
+  };
   const tabsRef = useRef(null);
   const [activeTab, setActiveTab] = useState('all');
 
@@ -153,15 +158,16 @@ export default function Menu() {
               )}
               <div className="dish-grid">
                 {entries.map((entry) => (
-                  <DishCard
-                    key={entry.key}
-                    dish={entry.dish}
-                    variants={entry.variants}
-                    sizeLabel={entry.sizeLabel}
-                    displayName={entry.variants || entry.sizeLabel ? entry.base : null}
-                    onAdd={addToCart}
-                    onQuickView={setQuickView}
-                  />
+<DishCard
+                  key={entry.key}
+                  dish={entry.dish}
+                  variants={entry.variants}
+                  sizeLabel={entry.sizeLabel}
+                  displayName={entry.variants || entry.sizeLabel ? entry.base : null}
+                  onAdd={addToCart}
+                  onQuickView={setQuickView}
+                  onPreview={handlePreview}
+                />
                 ))}
                 {entries.length === 0 && PISTACHIO_IN_STORE.filter((x) => x.name && IN_STORE_BY_SLUG[menu.slug] && x.menu_id === `m-${menu.slug}`).map((item) => (
                   <InStoreCard key={item.name} item={item} />
@@ -182,6 +188,9 @@ export default function Menu() {
 
       {quickView && (
         <DishDetailModal open={!!quickView} dish={quickView} menuName={menuNameFor(quickView)} onClose={() => setQuickView(null)} onAdd={addToCart} />
+      )}
+      {previewImage && (
+        <PreviewModal isOpen={true} onClose={() => setPreviewImage(null)} src={previewImage.src} alt={previewImage.label} />
       )}
 
       {count > 0 && (
