@@ -11,6 +11,7 @@ import { groupDishes } from '../lib/menuGroups';
 import { PISTACHIO_IN_STORE } from '../data/pistachioMenu';
 import DishCard from '../components/DishCard';
 import DishDetailModal from '../components/DishDetailModal';
+import PageLoader from '../../lib/components/PageLoader';
 
 const IN_STORE_BY_SLUG = { kernels: 'Kernels', 'assorted-chocolates': 'Assorted Chocolates' };
 
@@ -37,8 +38,9 @@ export default function Menu() {
   const tabsRef = useRef(null);
   const [activeTab, setActiveTab] = useState('all');
 
-  const { dishes } = useDishes(null);
-  const { menus } = useMenus();
+  const { dishes, loading: dishesLoading, error: dishesError, retry: retryDishes } = useDishes(null);
+  const { menus, loading: menusLoading, error: menusError, retry: retryMenus } = useMenus();
+
   const category = searchParams.get('category') || 'all';
 
   const sortedMenus = useMemo(
@@ -99,6 +101,19 @@ export default function Menu() {
     const m = menus.find((x) => x.id === dish.menu_id);
     return m ? m.name : '';
   };
+
+  const loading = dishesLoading || menusLoading;
+  const error = dishesError || menusError;
+
+  if (error) {
+    return (
+      <div className="page">
+        <div className="page-header"><h1>Our menu</h1></div>
+        <p className="empty-state">We couldn't load the menu. <button className="btn btn-outline" onClick={() => { retryDishes(); retryMenus(); }}>Try again</button></p>
+      </div>
+    );
+  }
+  if (loading) return <PageLoader />;
 
   return (
     <div className={`min-h-dvh menu-page${count > 0 ? ' has-cart' : ''}`}>

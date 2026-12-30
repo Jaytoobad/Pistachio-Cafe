@@ -1,6 +1,5 @@
 import { lazy, Suspense, useCallback } from 'react';
 import { Routes, Route, Navigate, useLocation } from 'react-router-dom';
-import ErrorBoundary from './lib/components/ErrorBoundary';
 import { AuthProvider } from './lib/context/AuthContext';
 import { ToastProvider } from './lib/context/ToastContext';
 import { CartProvider } from './storefront/context/CartContext';
@@ -8,39 +7,40 @@ import { SettingsProvider } from './storefront/context/SettingsContext';
 import PageLoader from './lib/components/PageLoader';
 import ProtectedAdminRoute from './lib/components/ProtectedAdminRoute';
 import StorefrontLayout from './storefront/components/StorefrontLayout';
+import { lazyWithFallback } from './lib/lazyWithFallback';
 
 // Admin
-const AdminLogin = lazy(() => import('./admin/pages/Login'));
-const AdminLayout = lazy(() => import('./admin/layout/AdminLayout'));
-const AdminToday = lazy(() => import('./admin/pages/Today'));
-const AdminOrders = lazy(() => import('./admin/pages/Orders'));
-const AdminMenuSections = lazy(() => import('./admin/pages/MenuSections'));
-const AdminDishes = lazy(() => import('./admin/pages/Dishes'));
-const AdminRiders = lazy(() => import('./admin/pages/Riders'));
-const AdminEvents = lazy(() => import('./admin/pages/Events'));
-const AdminCustomers = lazy(() => import('./admin/pages/Customers'));
-const AdminReviews = lazy(() => import('./admin/pages/Reviews'));
-const AdminSubscribers = lazy(() => import('./admin/pages/Subscribers'));
-const AdminSettings = lazy(() => import('./admin/pages/Settings'));
-const AdminStaff = lazy(() => import('./admin/pages/Staff'));
-const AdminReport = lazy(() => import('./admin/pages/Report'));
+const AdminLogin = lazyWithFallback(() => import('./admin/pages/Login'));
+const AdminLayout = lazyWithFallback(() => import('./admin/layout/AdminLayout'));
+const AdminToday = lazyWithFallback(() => import('./admin/pages/Today'));
+const AdminOrders = lazyWithFallback(() => import('./admin/pages/Orders'));
+const AdminMenuSections = lazyWithFallback(() => import('./admin/pages/MenuSections'));
+const AdminDishes = lazyWithFallback(() => import('./admin/pages/Dishes'));
+const AdminRiders = lazyWithFallback(() => import('./admin/pages/Riders'));
+const AdminEvents = lazyWithFallback(() => import('./admin/pages/Events'));
+const AdminCustomers = lazyWithFallback(() => import('./admin/pages/Customers'));
+const AdminReviews = lazyWithFallback(() => import('./admin/pages/Reviews'));
+const AdminSubscribers = lazyWithFallback(() => import('./admin/pages/Subscribers'));
+const AdminSettings = lazyWithFallback(() => import('./admin/pages/Settings'));
+const AdminStaff = lazyWithFallback(() => import('./admin/pages/Staff'));
+const AdminReport = lazyWithFallback(() => import('./admin/pages/Report'));
 
 // Storefront (customer-facing)
-const StoreHome = lazy(() => import('./storefront/pages/Home'));
-const StoreMenu = lazy(() => import('./storefront/pages/Menu'));
-const StoreCart = lazy(() => import('./storefront/pages/Cart'));
-const StoreCheckout = lazy(() => import('./storefront/pages/Checkout'));
-const StoreTrack = lazy(() => import('./storefront/pages/Track'));
-const StoreVisit = lazy(() => import('./storefront/pages/Visit'));
-const StoreGallery = lazy(() => import('./storefront/pages/Gallery'));
-const StoreReviews = lazy(() => import('./storefront/pages/Reviews'));
-const StoreContact = lazy(() => import('./storefront/pages/Contact'));
-const StoreNotFound = lazy(() => import('./storefront/pages/NotFound'));
-const StoreAbout = lazy(() => import('./storefront/pages/About'));
-const StoreEvents = lazy(() => import('./storefront/pages/Events'));
-const StorePrivacy = lazy(() => import('./storefront/pages/policy/Privacy'));
-const StoreTerms = lazy(() => import('./storefront/pages/policy/Terms'));
-const StoreDeliveryInfo = lazy(() => import('./storefront/pages/policy/DeliveryInfo'));
+const StoreHome = lazyWithFallback(() => import('./storefront/pages/Home'));
+const StoreMenu = lazyWithFallback(() => import('./storefront/pages/Menu'));
+const StoreCart = lazyWithFallback(() => import('./storefront/pages/Cart'));
+const StoreCheckout = lazyWithFallback(() => import('./storefront/pages/Checkout'));
+const StoreTrack = lazyWithFallback(() => import('./storefront/pages/Track'));
+const StoreVisit = lazyWithFallback(() => import('./storefront/pages/Visit'));
+const StoreGallery = lazyWithFallback(() => import('./storefront/pages/Gallery'));
+const StoreReviews = lazyWithFallback(() => import('./storefront/pages/Reviews'));
+const StoreContact = lazyWithFallback(() => import('./storefront/pages/Contact'));
+const StoreNotFound = lazyWithFallback(() => import('./storefront/pages/NotFound'));
+const StoreAbout = lazyWithFallback(() => import('./storefront/pages/About'));
+const StoreEvents = lazyWithFallback(() => import('./storefront/pages/Events'));
+const StorePrivacy = lazyWithFallback(() => import('./storefront/pages/policy/Privacy'));
+const StoreTerms = lazyWithFallback(() => import('./storefront/pages/policy/Terms'));
+const StoreDeliveryInfo = lazyWithFallback(() => import('./storefront/pages/policy/DeliveryInfo'));
 
 export default function App() {
   const location = useLocation();
@@ -55,8 +55,7 @@ export default function App() {
       <ToastProvider>
         <CartProvider>
           <Suspense fallback={<PageLoader />}>
-            <ErrorBoundary>
-              <Routes>
+            <Routes>
                 {/* Admin routes - unchanged */}
                 <Route path="/admin/login" element={<AdminLogin />} />
                 <Route
@@ -111,7 +110,6 @@ export default function App() {
                   <Route path="*" element={<StoreNotFound />} />
                 </Route>
               </Routes>
-            </ErrorBoundary>
           </Suspense>
         </CartProvider>
       </ToastProvider>

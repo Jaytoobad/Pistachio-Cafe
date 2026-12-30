@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from 'react';
-import { Outlet } from 'react-router-dom';
+import { Outlet, useLocation } from 'react-router-dom';
 
 import AnnouncementBar from './AnnouncementBar';
 import SiteHeader from './SiteHeader';
@@ -8,11 +8,14 @@ import CartDrawer from './CartDrawer';
 import FloatingWhatsapp from './FloatingWhatsapp';
 import SiteFooter from './SiteFooter';
 import MobileOrderBar from './MobileOrderBar';
+import ErrorBoundary from '../../lib/components/ErrorBoundary';
+import { OfflineBanner } from '../../lib/components/OfflineBanner';
 
 import { useCart } from '../context/CartContext';
 
 export default function StorefrontLayout() {
   const { count } = useCart();
+  const location = useLocation();
 
   const [menuOpen, setMenuOpen] = useState(false);
   const [cartOpen, setCartOpen] = useState(false);
@@ -47,6 +50,7 @@ export default function StorefrontLayout() {
         onToggleCart={() => setCartOpen((value) => !value)}
         cartCount={count}
       />
+      <OfflineBanner />
 
       <HamburgerDrawer open={menuOpen} onClose={closeAll} />
       <CartDrawer open={cartOpen} onClose={closeAll} />
@@ -55,7 +59,9 @@ export default function StorefrontLayout() {
       <MobileOrderBar onOpenCart={() => setCartOpen(true)} />
 
       <main id="main" className="site-main">
-        <Outlet />
+        <ErrorBoundary location={location}>
+          <Outlet />
+        </ErrorBoundary>
       </main>
 
       <SiteFooter />

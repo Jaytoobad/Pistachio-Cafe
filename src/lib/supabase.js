@@ -28,3 +28,16 @@ export const supabase = isSupabaseConfigured
       realtime: { params: { events: 'INSERT,UPDATE,DELETE' } },
     })
   : null;
+
+// Wrap a database read promise with a 15s timeout. Uploads and writes are
+// intentionally NOT wrapped here - callers apply this only to read queries,
+// and writes are never automatically retried.
+export function withReadTimeout(promise, ms = 15000) {
+  let timer;
+  const timeout = new Promise((_, reject) => {
+    timer = setTimeout(() => {
+      reject(new Error(`Database read timed out after ${ms}ms`));
+    }, ms);
+  });
+  return Promise.race([promise, timeout]).finally(() => clearTimeout(timer));
+}

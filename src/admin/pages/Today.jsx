@@ -67,7 +67,7 @@ function OrderCard({ order, onAdvance }) {
         <span className="tcard-total">{formatMoney(order.total)}</span>
       </footer>
       {action && (
-        <button type="button" className="tcard-go" onClick={() => onAdvance(order)}>
+        <button type="button" className="tcard-go" onClick={() => onAdvance(order)} disabled={saving}>
           {label}
         </button>
       )}
@@ -80,6 +80,7 @@ export default function Today() {
   const [dishes, setDishes] = useState([]);
   const [loading, setLoading] = useState(true);
   const [loadError, setLoadError] = useState(false);
+  const [saving, setSaving] = useState(false);
   const { showToast } = useToast();
 
   const load = useCallback(async (quiet = false) => {
@@ -134,29 +135,32 @@ export default function Today() {
 
   const advance = async (order) => {
     const action = ACTIONS[order.status];
-    if (!action) return;
+    if (!action || saving) return;
     const next = order.status === 'ready' && order.fulfilment === 'pickup' ? action.pickupTo : action.to;
     const before = orders;
     setOrders((rows) => rows.map((o) => (o.id === order.id ? { ...o, status: next } : o)));
+    setSaving(true);
     try {
       await updateOrderStatus(order.id, next, `Moved to ${STATUS_LABELS[next]}`);
       showToast(`${order.order_code} is now ${STATUS_LABELS[next].toLowerCase()}`);
     } catch (err) {
       setOrders(before);
       showToast(err?.message || 'Could not update that order.', 'error');
-    }
+    } finally { setSaving(false); }
   };
 
   const toggleDish = async (dish) => {
+    if (saving) return;
     const next = !dish.is_available;
     setDishes((rows) => rows.map((d) => (d.id === dish.id ? { ...d, is_available: next } : d)));
+    setSaving(true);
     try {
       await setDishAvailable(dish.id, next);
       showToast(next ? `${dish.name} is back on the menu` : `${dish.name} is sold out`);
     } catch {
       setDishes((rows) => rows.map((d) => (d.id === dish.id ? { ...d, is_available: !next } : d)));
       showToast('Could not change that dish.', 'error');
-    }
+    } finally { setSaving(false); }
   };
 
   const header = (
@@ -247,7 +251,7 @@ export default function Today() {
             {quickDishes.map((d) => (
               <li key={d.id}>
                 <span className={d.is_available ? '' : 'off'}>{d.name}</span>
-                <button type="button" role="switch" aria-checked={d.is_available} aria-label={`${d.name} available`} className={`sw${d.is_available ? ' on' : ''}`} onClick={() => toggleDish(d)} />
+                <button type="button" role="switch" aria-checked={d.is_available} aria-label={`${d.name} available`} className={`sw${d.is_available ? ' on' : ''}`} onClick={() => toggleDish(d)} disabled={saving} />
               </li>
             ))}
           </ul>

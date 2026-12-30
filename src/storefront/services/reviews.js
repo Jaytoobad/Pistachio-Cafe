@@ -1,14 +1,14 @@
-import { supabase } from '../../lib/supabase';
+import { supabase, withReadTimeout } from '../../lib/supabase';
 
 // Approved reviews are visible to everyone; the RLS policy
 // `reviews_public_select_approved` enforces this server-side, so the anon
 // client only ever sees approved rows.
 export async function fetchApprovedReviews() {
-  const { data, error } = await supabase
+  const { data, error } = await withReadTimeout(supabase
     .from('reviews')
     .select('*')
     .eq('is_approved', true)
-    .order('created_at', { ascending: false });
+    .order('created_at', { ascending: false }));
   if (error) throw error;
   return data || [];
 }

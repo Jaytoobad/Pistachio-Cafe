@@ -10,6 +10,8 @@ import MobileTabBar from './MobileTabBar';
 import CommandPalette from '../components/CommandPalette';
 import { playChime, isMuted, setMuted } from '../lib/alerts';
 import { useToast } from '../../lib/context/ToastContext';
+import ErrorBoundary from '../../lib/components/ErrorBoundary';
+import { OfflineBanner } from '../../lib/components/OfflineBanner';
 
 const GROUPS = [
   {
@@ -245,6 +247,7 @@ export default function AdminLayout() {
           </div>
         </div>
       </header>
+      <OfflineBanner />
       <aside className={`admin-sidebar ${sidebarCollapsed ? 'collapsed' : ''}`} aria-label="Admin navigation">
         <div className="admin-brand" onClick={() => setSidebarCollapsed((c) => !c)}>
           <img className="admin-brand-logo" src="/images/brand/logo.svg" alt="Pistachio" />
@@ -278,7 +281,11 @@ export default function AdminLayout() {
           <button className="admin-logout" onClick={handleLogout}><Icon name="logout" size="16" style={{ marginRight: 6 }} /> Sign out</button>
         </div>
       </aside>
-      <main className="admin-main"><Outlet /></main>
+      <main className="admin-main">
+        <ErrorBoundary location={location}>
+          <Outlet />
+        </ErrorBoundary>
+      </main>
 
       <div className={`drawer-overlay ${drawerOpen ? 'open' : ''}`} onClick={() => setDrawerOpen(false)}></div>
       <div className={`mobile-drawer ${drawerOpen ? 'open' : ''}`} onClick={(e) => e.stopPropagation()}>

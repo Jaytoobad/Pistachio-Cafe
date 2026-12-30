@@ -121,6 +121,7 @@ export default function Orders() {
   const [confirm, setConfirm] = useState(null);
   const [drawer, setDrawer] = useState({ open: false, id: null });
   const [selected, setSelected] = useState(new Set());
+  const [saving, setSaving] = useState(false);
   const channelRef = useRef(null);
   const badgeRef = useRef(null);
 
@@ -200,6 +201,7 @@ export default function Orders() {
   const bulkAdvance = async () => {
     const ids = [...selected];
     if (ids.length === 0) return;
+    setSaving(true);
     try {
       await Promise.all(ids.map((id) => {
         const order = orders.find((o) => o.id === id);
@@ -211,12 +213,13 @@ export default function Orders() {
       load();
     } catch (err) {
       showToast(err?.message || 'Could not update orders.', 'error');
-    }
+    } finally { setSaving(false); }
   };
 
   const bulkCancel = async () => {
     const ids = [...selected];
     if (ids.length === 0 || !window.confirm(`Cancel ${ids.length} selected orders?`)) return;
+    setSaving(true);
     try {
       await Promise.all(ids.map((id) => cancelOrder(id, 'Bulk cancelled from orders board.')));
       showToast(`${ids.length} order${ids.length > 1 ? 's' : ''} cancelled`);
@@ -224,7 +227,7 @@ export default function Orders() {
       load();
     } catch (err) {
       showToast(err?.message || 'Could not cancel orders.', 'error');
-    }
+    } finally { setSaving(false); }
   };
 
   const handleCancel = async () => {
@@ -270,8 +273,8 @@ export default function Orders() {
           <span className="bulk-count">{selected.size} order{selected.size > 1 ? 's' : ''} selected</span>
           <div className="bulk-actions">
             <button className="btn btn-outline btn-sm" onClick={() => selectAll(false)}>Clear selection</button>
-            <button className="btn btn-primary btn-sm" onClick={bulkAdvance} disabled={activeOrders.filter((o) => selected.has(o.id)).length === 0}>Advance selected</button>
-            <button className="btn btn-danger btn-sm" onClick={bulkCancel}>Cancel selected</button>
+            <button className="btn btn-primary btn-sm" onClick={bulkAdvance} disabled={saving || activeOrders.filter((o) => selected.has(o.id)).length === 0}>Advance selected</button>
+            <button className="btn btn-danger btn-sm" onClick={bulkCancel} disabled={saving}>Cancel selected</button>
           </div>
         </div>
       )}
