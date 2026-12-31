@@ -3,7 +3,7 @@ import './image-viewer.css';
 
 // Lets visitors open any page photo full screen. Meal photos are left alone:
 // they open the meal preview. Logos, links and hero scenery are skipped too.
-const SKIP = '.dish-card, .dish-detail-overlay, .cart-drawer, header, footer, .px-stage, a, button, .image-viewer';
+const SKIP = '.dish-card, .dish-detail-overlay, .cart-drawer, header, footer, .px-stage, .px-arch-img, .track-illustration, a, button, .image-viewer';
 const eligible = (img) => !img.closest(SKIP) && img.getBoundingClientRect().width >= 140;
 const pagePhotos = () => [...document.querySelectorAll('.sf-root img')].filter(eligible);
 

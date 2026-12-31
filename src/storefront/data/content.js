@@ -89,7 +89,7 @@ export const ABOUT_STORY = {
 
 export const EVENTS_PAGE = {
   eyebrow: 'Gather at Pistachio',
-  heading: 'Good food, good company, a little something extra',
+  heading: 'Events at Pistachio Cafe',
   intro: 'We host paint-and-sip evenings and other get-togethers at our cafe in Spintex. Follow us on Instagram for dates.',
   emptyHeading: 'No upcoming dates just yet',
   emptyBody: 'Follow us on Instagram to hear when the next evening is planned.',
