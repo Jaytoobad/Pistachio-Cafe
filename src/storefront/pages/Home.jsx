@@ -232,7 +232,7 @@ export default function Home() {
               // Prefer a photo made for the category, then the first dish photo in it.
               const dishPhoto = dishes ? (dishes.find((dish) => dish.menu_id === menu.id && dish.image_url) || {}).image_url : null;
               const smallDishPhoto = dishPhoto ? dishPhoto.replace('-960.webp', '-480.webp') : null;
-              const photo = localImageExists(photoPath) ? photoPath : (smallDishPhoto && localImageExists(smallDishPhoto) ? smallDishPhoto : null);
+              const photo = localImageExists(photoPath) ? photoPath : (smallDishPhoto && (smallDishPhoto.startsWith('/') ? localImageExists(smallDishPhoto) : true) ? smallDishPhoto : null);
               return (
                 <Link key={menu.id} to={`/menu?category=${menu.slug}`} className="home-menu-tile">
                   <span className="home-menu-tile-media">
