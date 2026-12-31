@@ -133,14 +133,14 @@
   transition: background var(--transition-fast), border-color var(--transition-fast);
 }
 
-.btn-cafe-primary {
-  background: var(--color-ochre);
-  color: #fff;
-}
+ .btn-cafe-primary {
+   background: var(--color-sage);
+   color: #fff;
+ }
 
-.btn-cafe-primary:hover {
-  background: var(--color-ochre-dark);
-}
+ .btn-cafe-primary:hover {
+   background: var(--color-sage-dark);
+ }
 
 .btn-cafe-outline {
   background: transparent;
@@ -2522,12 +2522,12 @@
   line-height: 1.65;
 }
 
-.track-illustration {
+ .track-illustration {
   width: min(100%, 220px);
   height: auto;
   margin-top: var(--space-3);
-  margin-left: var(--space-4);
-  background: none;
+  margin-left: var(--space-8);
+  background: var(--color-cream);
 }
 
 .track-form {
@@ -2664,7 +2664,7 @@
   .track-illustration {
     width: 240px;
     margin-top: var(--space-5);
-    margin-left: var(--space-4);
+    margin-left: var(--space-8);
   }
 
   .track-form {
