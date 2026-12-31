@@ -35,7 +35,7 @@ export default function SiteHeader({ menuOpen, onToggleMenu, onToggleCart, cartC
   const over = pathname === '/' && atTop && !menuOpen;
 
   return (
-    <header className={`site-header${over ? ' site-header--over' : ''}`}>
+    <header className={`site-header${over ? ' site-header--over' : ''}${menuOpen ? ' site-header--menu-open' : ''}`}>
       <div className="site-header-inner">
         <div className="site-header-start">
           <Link to="/" className="site-brand" aria-label="Pistachio Caf&eacute; home">

@@ -983,3 +983,13 @@
     z-index: 1;
   }
 }
+
+@media (max-width: 1023px) {
+  .site-header--menu-open .site-header-inner {
+    justify-content: center;
+  }
+  .site-header--menu-open .site-header-actions,
+  .site-header--menu-open .site-header-nav {
+    display: none;
+  }
+}
