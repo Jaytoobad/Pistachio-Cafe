@@ -47,7 +47,6 @@ export default function Hero({ status, todayHours }) {
           </div>
         </div>
       </div>
-      <span className="px-scroll" aria-hidden="true">Scroll</span>
     </section>
   );
 }
