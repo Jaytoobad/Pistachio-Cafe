@@ -255,6 +255,7 @@ export const LOCAL_IMAGE_FILES = [
   '/images/placeholder-cup-tile.jpg',
   '/images/poster-three-cups-wide.jpg',
   '/images/poster-three-cups.jpg',
+  '/images/track-illustration.png',
   '/images/track-order-hero.jpg',
   '/images/visit-illustration.webp',
 ];

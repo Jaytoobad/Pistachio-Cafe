@@ -66,8 +66,9 @@
     font-size: var(--text-sm);
     line-height: 1.5;
   }
-  .about-copy .page-hero-title,
-  .events-intro .page-hero-title {
+.about-copy .page-hero-title,
+.events-intro .page-hero-title,
+.menu-page .page-hero-title {
     font-size: var(--text-xl);
     line-height: 1.2;
   }

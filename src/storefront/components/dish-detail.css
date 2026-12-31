@@ -46,8 +46,6 @@ div.dish-detail-overlay { padding: 0; align-items: flex-end; background: rgba(26
   .dish-detail-sheet .dish-detail-info { width: auto; max-height: none; }
   .dish-detail-sheet .dish-detail-media { width: 46%; min-height: 0; max-height: none; }
 }
-<<<<<<< HEAD
-
 /* Framed photo, grab handle and a divider under the name. */
 .dish-detail-overlay .dish-detail-sheet .dish-detail-media { margin: 22px 12px 0; width: calc(100% - 24px); border-radius: 18px; overflow: hidden; }
 .dish-detail-overlay .dish-detail-sheet::before { content: ""; position: absolute; top: 9px; left: 50%; width: 40px; height: 4px; margin-left: -20px; border-radius: 4px; background: var(--color-border); }
@@ -59,5 +57,3 @@ div.dish-detail-overlay { padding: 0; align-items: flex-end; background: rgba(26
   .dish-detail-overlay .dish-detail-sheet .dish-detail-media { margin: 16px 0 16px 16px; width: 44%; height: calc(100% - 32px); }
   .dish-detail-sheet .dish-detail-close { top: 16px; right: 16px; box-shadow: none; }
 }
-=======
->>>>>>> footer-and-preview

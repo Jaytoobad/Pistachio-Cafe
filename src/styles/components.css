@@ -5361,11 +5361,14 @@
 }
 
 .about-copy .page-hero-title,
-.events-intro .page-hero-title {
+.events-intro .page-hero-title,
+.menu-page .page-hero-title {
+  position: relative;
   font-size: var(--text-4xl);
 }
 .about-copy .page-hero-title::after,
-.events-intro .page-hero-title::after {
+.events-intro .page-hero-title::after,
+.menu-page .page-hero-title::after {
   position: absolute;
   bottom: 0;
   left: 50%;
