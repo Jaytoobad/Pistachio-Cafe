@@ -2523,7 +2523,11 @@
 }
 
  .track-illustration {
-  display: none;
+  width: min(100%, 220px);
+  height: auto;
+  margin-top: var(--space-3);
+  margin-left: var(--space-8);
+  background: var(--color-cream);
 }
 
 .track-form {
