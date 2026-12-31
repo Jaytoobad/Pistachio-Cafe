@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { IMAGES } from '../config';
 import SafeImg from './SafeImg';
+import { BRAND } from '../config';
 import { CLOSE_SVG, INSTAGRAM_SVG } from './icons';
 
 const navLinks = [
