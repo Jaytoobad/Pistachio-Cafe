@@ -3676,7 +3676,7 @@
 }
 
 .home-review-form {
-  margin-top: var(--space-8);
+  margin: var(--space-8) auto 0;
   max-width: 620px;
   padding: var(--space-5);
   background: var(--color-bg);
