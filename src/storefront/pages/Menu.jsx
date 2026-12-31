@@ -119,7 +119,6 @@ export default function Menu() {
     <div className={`min-h-dvh menu-page${count > 0 ? ' has-cart' : ''}`}>
       <section className="page-hero">
         <div className="container">
-          <p className="page-hero-eyebrow">The full menu</p>
           <h1 className="page-hero-title">Our menu</h1>
           <p className="page-hero-desc">Breakfast, coffee, desserts, shisha and more. Order for pickup or delivery in Spintex.</p>
         </div>

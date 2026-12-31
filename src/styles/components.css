@@ -5364,6 +5364,18 @@
 .events-intro .page-hero-title {
   font-size: var(--text-4xl);
 }
+.about-copy .page-hero-title::after,
+.events-intro .page-hero-title::after {
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: 48px;
+  height: 3px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, var(--color-sage), var(--color-ochre));
+  content: '';
+  transform: translateX(-50%);
+}
 
 .about-copy .page-hero-desc,
 .events-intro .page-hero-desc {
