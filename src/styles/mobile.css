@@ -38,7 +38,10 @@
   }
 
   /* Headings: sentence case, left aligned, one type scale. */
-  .home-section-head,
+  .home-section-head {
+    text-align: center;
+    margin: 0 0 var(--space-5);
+  }
   .sf-section-head,
   .section-head {
     text-align: left;
@@ -47,16 +50,19 @@
   .home-section-head h2,
   .sf-section-head h2,
   .section-head h2,
-  .home-section-title,
   .page-hero-title {
     text-align: left;
     margin: 0 0 var(--space-3);
     font-size: var(--text-xl);
     line-height: 1.2;
   }
-  .home-section-title::after {
-    display: none;
+  .home-section-title {
+    text-align: center;
+    margin: 0 auto var(--space-3);
+    font-size: var(--text-xl);
+    line-height: 1.2;
   }
+
   .home-section-head p,
   .sf-section-head p,
   .section-head p,
