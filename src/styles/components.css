@@ -5396,6 +5396,7 @@
 .menu-page .page-hero-title {
   position: relative;
   font-size: var(--text-4xl);
+  padding-bottom: var(--space-3);
 }
 .menu-page .page-hero-title::after {
   position: absolute;
