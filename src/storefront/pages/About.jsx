@@ -8,7 +8,7 @@ export default function About() {
     <div>
       <Seo title="About Us | Pistachio Cafe" description="About Pistachio Cafe in Spintex, Accra." />
 
-      <section className="section">
+      <section className="section section-alt">
         <div className="container about-hero-grid">
           <div className="about-copy">
             <p className="page-hero-eyebrow">{ABOUT_HERO.eyebrow}</p>
@@ -24,7 +24,7 @@ export default function About() {
         </div>
       </section>
 
-      <section className="section section-alt">
+      <section className="section">
         <div className="container about-story-copy">
           <h2>{ABOUT_STORY.title}</h2>
           <p>{ABOUT_STORY.body}</p>
