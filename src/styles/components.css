@@ -5380,6 +5380,11 @@
   transform: translateX(-50%);
 }
 
+.menu-page .page-hero-title,
+.menu-page .page-hero-desc {
+  text-align: center;
+}
+
 .about-copy .page-hero-desc,
 .events-intro .page-hero-desc {
   font-size: var(--text-lg);

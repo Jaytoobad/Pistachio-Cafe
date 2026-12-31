@@ -9,6 +9,16 @@ export default function About() {
       <Seo title="About Us | Pistachio Cafe" description="About Pistachio Cafe in Spintex, Accra." />
 
       <section className="section">
+        <div className="container about-story-copy">
+          <h2>{ABOUT_STORY.title}</h2>
+          <p>{ABOUT_STORY.body}</p>
+          <p>{ABOUT_STORY.body2}</p>
+          <p>{ABOUT_STORY.body3}</p>
+          <p>{ABOUT_STORY.body4}</p>
+        </div>
+      </section>
+
+      <section className="section section-alt">
         <div className="container about-hero-grid">
           <div className="about-copy">
             <p className="page-hero-eyebrow">{ABOUT_HERO.eyebrow}</p>
@@ -21,16 +31,6 @@ export default function About() {
           <figure className="about-photo">
             <img src={IMAGES.story} alt="Pistachio Cafe coffee cups served with a cookie and pistachios." loading="eager" />
           </figure>
-        </div>
-      </section>
-
-      <section className="section section-alt">
-        <div className="container about-story-copy">
-          <h2>{ABOUT_STORY.title}</h2>
-          <p>{ABOUT_STORY.body}</p>
-          <p>{ABOUT_STORY.body2}</p>
-          <p>{ABOUT_STORY.body3}</p>
-          <p>{ABOUT_STORY.body4}</p>
         </div>
       </section>
 
