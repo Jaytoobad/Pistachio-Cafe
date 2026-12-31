@@ -1,5 +1,5 @@
 .px-stage { position: absolute; inset: 0; z-index: 0; overflow: hidden; pointer-events: none; container-type: size; }
-.px-stage-front { z-index: 4; }
+.px-stage-front { z-index: 1; }
 /* Same crop as the background (cover, anchored bottom centre), so nuts stay put. */
 .px-stage-fit {
   position: absolute; left: 50%; bottom: 0; transform: translateX(-50%);
