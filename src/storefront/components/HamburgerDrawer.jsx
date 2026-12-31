@@ -1,7 +1,8 @@
 import { useEffect, useRef } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
-import { LOGO_SVG, CLOSE_SVG, INSTAGRAM_SVG } from './icons';
-import { BRAND } from '../config';
+import { IMAGES } from '../config';
+import SafeImg from './SafeImg';
+import { CLOSE_SVG, INSTAGRAM_SVG } from './icons';
 
 const navLinks = [
   { to: '/menu', label: 'Menu' },
@@ -68,7 +69,12 @@ export default function HamburgerDrawer({ open, onClose }) {
       <div className="sf-hamburger-drawer" ref={drawerRef} role="dialog" aria-modal="true" aria-label="Site menu">
         <header className="sf-drawer-header">
           <Link to="/" className="sf-drawer-logo" aria-label="Pistachio Caf&eacute; home">
-            {LOGO_SVG}
+            <SafeImg
+              src={IMAGES.logo}
+              label="Pistachio Caf&eacute;"
+              alt="Pistachio Caf&eacute;"
+              className="site-brand-logo"
+            />
           </Link>
           <button type="button" className="sf-drawer-close" onClick={onClose} aria-label="Close menu">
             {CLOSE_SVG}
